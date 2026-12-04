@@ -5,18 +5,46 @@
  * An optional `language: de|en` header key selects the template.
  */
 
-const KEY_RE = /^[A-Za-z0-9_]+$/;
+import {
+	isBlankLine,
+	normalizeNewlines,
+	splitWords,
+	stripQuotes,
+} from "./string.js";
 
-/** Strip one pair of matching surrounding quotes, if present. */
-function stripQuotes(value: string): string {
-	if (
-		value.length >= 2 &&
-		((value.startsWith('"') && value.endsWith('"')) ||
-			(value.startsWith("'") && value.endsWith("'")))
-	) {
-		return value.slice(1, -1);
+const BODY_PARAGRAPH_PREFIX = "bodyParagraph";
+
+/** Header keys must be non-empty and consist of [A-Za-z0-9_] only. */
+function isValidKey(key: string): boolean {
+	if (key.length === 0) {
+		return false;
 	}
-	return value;
+	for (const char of key) {
+		const isLetter =
+			(char >= "A" && char <= "Z") || (char >= "a" && char <= "z");
+		const isDigit = char >= "0" && char <= "9";
+		if (!isLetter && !isDigit && char !== "_") {
+			return false;
+		}
+	}
+	return true;
+}
+
+/** True for keys like `bodyParagraph1`, `bodyParagraph42`, … */
+function isBodyParagraphKey(key: string): boolean {
+	if (
+		!key.startsWith(BODY_PARAGRAPH_PREFIX) ||
+		key.length === BODY_PARAGRAPH_PREFIX.length
+	) {
+		return false;
+	}
+	for (let i = BODY_PARAGRAPH_PREFIX.length; i < key.length; i++) {
+		const char = key[i] as string;
+		if (char < "0" || char > "9") {
+			return false;
+		}
+	}
+	return true;
 }
 
 /**
@@ -25,7 +53,7 @@ function stripQuotes(value: string): string {
  * and invalid `language` values.
  */
 export function parseJobText(text: string): Record<string, string> {
-	const lines = text.replace(/\r\n?/g, "\n").split("\n");
+	const lines = normalizeNewlines(text).split("\n");
 	if (lines[0]?.trim() !== "---") {
 		throw new Error('Job file must start with a "---" header fence');
 	}
@@ -51,10 +79,10 @@ export function parseJobText(text: string): Record<string, string> {
 			throw new Error(`Malformed header line (expected "key: value"): ${line}`);
 		}
 		const key = line.slice(0, colon).trim();
-		if (!KEY_RE.test(key)) {
+		if (!isValidKey(key)) {
 			throw new Error(`Malformed header key: ${key}`);
 		}
-		if (/^bodyParagraph\d+$/.test(key)) {
+		if (isBodyParagraphKey(key)) {
 			throw new Error(`"${key}" must come from the file body, not the header`);
 		}
 		if (Object.hasOwn(data, key)) {
@@ -63,14 +91,26 @@ export function parseJobText(text: string): Record<string, string> {
 		data[key] = stripQuotes(line.slice(colon + 1).trim());
 	}
 
-	const body = lines.slice(end + 1).join("\n");
-	const paragraphs = body
-		.split(/\n[ \t]*\n/)
-		.map((p) => p.split(/\s+/).filter(Boolean).join(" "))
-		.filter((p) => p !== "");
-	paragraphs.forEach((p, i) => {
-		data[`bodyParagraph${i + 1}`] = p;
-	});
+	// Group body lines into paragraphs separated by blank (space/tab-only)
+	// lines, collapsing all whitespace within each paragraph to single spaces.
+	const words: string[] = [];
+	let paragraphIndex = 0;
+	const flushParagraph = () => {
+		if (words.length > 0) {
+			paragraphIndex++;
+			data[`${BODY_PARAGRAPH_PREFIX}${paragraphIndex}`] = words.join(" ");
+			words.length = 0;
+		}
+	};
+	for (let i = end + 1; i < lines.length; i++) {
+		const line = lines[i] as string;
+		if (isBlankLine(line)) {
+			flushParagraph();
+		} else {
+			words.push(...splitWords(line));
+		}
+	}
+	flushParagraph();
 
 	if (
 		Object.hasOwn(data, "language") &&
