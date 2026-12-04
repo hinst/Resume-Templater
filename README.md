@@ -29,13 +29,6 @@ PDF export; ODT generation works without it.
   date is always the current date, formatted for the selected language
   (`1. Januar 2026` / `1 January 2026` style); a `date` header key is rejected.
 
-Substitution uses the [Eta](https://eta.js.org/) template engine
-(`<%= it.key %>` tags). Values are XML-escaped, newlines become
-`<text:line-break/>`; missing keys or malformed tags throw. See
-[src/templates/README.md](src/templates/README.md) for the placeholder list and
-template editing rules — **never re-save templates in LibreOffice**, it can
-split `<%= ... %>` tags across XML runs and break substitution.
-
 ## Scripts
 
 | Command         | Purpose                       |
