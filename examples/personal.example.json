@@ -1,0 +1,9 @@
+{
+	"firstName": "Erika",
+	"lastName": "Mustermann",
+	"city": "Berlin",
+	"country": "Germany",
+	"phone": "+49 30 1234567",
+	"email": "erika@example.com",
+	"linkedinUrl": "https://www.linkedin.com/in/erika-mustermann"
+}

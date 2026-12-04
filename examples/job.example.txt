@@ -1,0 +1,19 @@
+---
+
+companyName: Acme GmbH
+companyStreet: Beispielstraße 1
+companyPostalCode: "10115"
+companyCity: Berlin
+recipientName: Hiring Team
+date: Berlin, 1 January 2026
+jobTitle: Senior Software Engineer
+salutation: Dear Hiring Team,
+---
+
+I am writing to apply for the Senior Software Engineer position at Acme GmbH. With over eight years of experience in backend & platform engineering, I am confident I can contribute to your team.
+
+In my current role I lead a team of five engineers building distributed systems that process >1M events per day, with a focus on reliability and clean, well-tested code.
+
+What draws me to Acme is the combination of technical ambition and a strong engineering culture. I would welcome the chance to bring my experience in TypeScript, Node.js and "developer experience" tooling to your projects.
+
+I would be delighted to discuss how my background fits your needs in a personal interview. Thank you for your time & consideration.

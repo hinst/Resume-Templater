@@ -37,8 +37,16 @@ the position of") and closing ("Mit freundlichen Grüßen" / "Best regards,").
 
 Substitution is handled by `src/xmlTemplate.ts` (`renderTemplate`): values are
 XML-escaped (`& < > " '`), newlines become `<text:line-break/>`, and missing
-keys or malformed placeholders throw. Run the CLI with a JSON data file:
-`node dist/index.js examples/data.example.json`.
+keys or malformed placeholders throw.
+
+Run the CLI with two data files — personal data (flat JSON) and target-job
+data (plain text with a SKILL.md-style `---`-fenced `key: value` header —
+markdown in name only, the body is TXT — whose blank-line separated body
+paragraphs become `bodyParagraph1` … `bodyParagraph4`):
+`node dist/index.js examples/personal.example.json examples/job.example.txt`.
+Job data wins on overlapping keys. An optional `language: de|en` header key
+generates only that template; without it both language variants are built
+(so the job file must then also carry the de-only address keys).
 
 **Important:** substitution is a plain-text scan and requires each `${...}` to
 be intact in the XML. Never re-save these templates in LibreOffice — it may
