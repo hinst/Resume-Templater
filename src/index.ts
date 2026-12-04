@@ -33,7 +33,7 @@ function main(): void {
 	if (dataFile) {
 		const data = loadData(dataFile);
 		// Placeholders live in content.xml only; meta.xml mentions ${...}
-		// syntax in its description text and must not be substituted.
+		// syntax in its description text.
 		transform = (fileName, xml) =>
 			fileName === "content.xml" ? renderTemplate(xml, data) : xml;
 		console.log(`Substituting placeholders from ${dataFile}`);
