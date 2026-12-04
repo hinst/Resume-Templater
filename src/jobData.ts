@@ -7,15 +7,9 @@
  * An optional `language: de|en` header key selects the template.
  */
 
-import {
-	isBlankLine,
-	isDigit,
-	normalizeNewlines,
-	splitWords,
-	stripQuotes,
-} from "./string.js";
+import { isBlankLine, isDigit, normalizeNewlines, splitWords, stripQuotes } from './string.js';
 
-const BODY_PARAGRAPH_PREFIX = "bodyParagraph";
+const BODY_PARAGRAPH_PREFIX = 'bodyParagraph';
 
 /** Header keys must be non-empty and contain only letters, digits, and underscores. */
 function isValidKey(key: string): boolean {
@@ -23,9 +17,8 @@ function isValidKey(key: string): boolean {
 		return false;
 	}
 	for (const char of key) {
-		const isLetter =
-			(char >= "A" && char <= "Z") || (char >= "a" && char <= "z");
-		if (!isLetter && !isDigit(char) && char !== "_") {
+		const isLetter = (char >= 'A' && char <= 'Z') || (char >= 'a' && char <= 'z');
+		if (!isLetter && !isDigit(char) && char !== '_') {
 			return false;
 		}
 	}
@@ -34,10 +27,7 @@ function isValidKey(key: string): boolean {
 
 /** True for keys like `bodyParagraph1`, `bodyParagraph42`, … */
 function isBodyParagraphKey(key: string): boolean {
-	if (
-		!key.startsWith(BODY_PARAGRAPH_PREFIX) ||
-		key.length === BODY_PARAGRAPH_PREFIX.length
-	) {
+	if (!key.startsWith(BODY_PARAGRAPH_PREFIX) || key.length === BODY_PARAGRAPH_PREFIX.length) {
 		return false;
 	}
 	for (const char of key.slice(BODY_PARAGRAPH_PREFIX.length)) {
@@ -54,13 +44,13 @@ function isBodyParagraphKey(key: string): boolean {
  * and invalid `language` values.
  */
 export function parseJobText(text: string): Record<string, string> {
-	const lines = normalizeNewlines(text).split("\n");
-	if (lines[0]?.trim() !== "---") {
+	const lines = normalizeNewlines(text).split('\n');
+	if (lines[0]?.trim() !== '---') {
 		throw new Error('Job file must start with a "---" header fence');
 	}
 	let end = -1;
 	for (let i = 1; i < lines.length; i++) {
-		if (lines[i]?.trim() === "---") {
+		if (lines[i]?.trim() === '---') {
 			end = i;
 			break;
 		}
@@ -72,10 +62,10 @@ export function parseJobText(text: string): Record<string, string> {
 	const data: Record<string, string> = {};
 	for (let i = 1; i < end; i++) {
 		const line = (lines[i] as string).trim();
-		if (line === "") {
+		if (line === '') {
 			continue;
 		}
-		const colon = line.indexOf(":");
+		const colon = line.indexOf(':');
 		if (colon === -1) {
 			throw new Error(`Malformed header line (expected "key: value"): ${line}`);
 		}
@@ -97,7 +87,7 @@ export function parseJobText(text: string): Record<string, string> {
 	const flushParagraph = () => {
 		if (words.length > 0) {
 			paragraphIndex++;
-			data[`${BODY_PARAGRAPH_PREFIX}${paragraphIndex}`] = words.join(" ");
+			data[`${BODY_PARAGRAPH_PREFIX}${paragraphIndex}`] = words.join(' ');
 			words.length = 0;
 		}
 	};
@@ -111,14 +101,8 @@ export function parseJobText(text: string): Record<string, string> {
 	}
 	flushParagraph();
 
-	if (
-		Object.hasOwn(data, "language") &&
-		data.language !== "de" &&
-		data.language !== "en"
-	) {
-		throw new Error(
-			`Invalid language "${data.language}" (expected "de" or "en")`,
-		);
+	if (Object.hasOwn(data, 'language') && data.language !== 'de' && data.language !== 'en') {
+		throw new Error(`Invalid language "${data.language}" (expected "de" or "en")`);
 	}
 	return data;
 }

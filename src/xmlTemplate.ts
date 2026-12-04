@@ -6,23 +6,23 @@
 
 /** Escape a value so it is safe in XML text nodes and attribute values. */
 export function escapeXml(value: string): string {
-	let out = "";
+	let out = '';
 	for (const ch of value) {
 		switch (ch) {
-			case "&":
-				out += "&amp;";
+			case '&':
+				out += '&amp;';
 				break;
-			case "<":
-				out += "&lt;";
+			case '<':
+				out += '&lt;';
 				break;
-			case ">":
-				out += "&gt;";
+			case '>':
+				out += '&gt;';
 				break;
 			case '"':
-				out += "&quot;";
+				out += '&quot;';
 				break;
 			case "'":
-				out += "&apos;";
+				out += '&apos;';
 				break;
 			default:
 				out += ch;
@@ -56,32 +56,27 @@ function isPlainKey(key: string): boolean {
  * space in ODF).
  */
 function toOdfText(value: string): string {
-	const normalized = value.split("\r\n").join("\n").split("\r").join("\n");
-	return escapeXml(normalized).split("\n").join("<text:line-break/>");
+	const normalized = value.split('\r\n').join('\n').split('\r').join('\n');
+	return escapeXml(normalized).split('\n').join('<text:line-break/>');
 }
 
 /**
  * Replace every `${key}` in `xml` with the corresponding value from `data`.
  * Throws on malformed placeholders and on keys missing from `data`.
  */
-export function renderTemplate(
-	xml: string,
-	data: Record<string, string>,
-): string {
-	let out = "";
+export function renderTemplate(xml: string, data: Record<string, string>): string {
+	let out = '';
 	let rest = xml;
 	for (;;) {
-		const start = rest.indexOf("${");
+		const start = rest.indexOf('${');
 		if (start === -1) {
 			out += rest;
 			break;
 		}
 		out += rest.slice(0, start);
-		const end = rest.indexOf("}", start + 2);
+		const end = rest.indexOf('}', start + 2);
 		if (end === -1) {
-			throw new Error(
-				`Malformed placeholder (missing "}"): ${rest.slice(start, start + 40)}`,
-			);
+			throw new Error(`Malformed placeholder (missing "}"): ${rest.slice(start, start + 40)}`);
 		}
 		const key = rest.slice(start + 2, end);
 		if (!isPlainKey(key)) {

@@ -1,6 +1,6 @@
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, sep } from "node:path";
-import { deflateRawSync } from "node:zlib";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, sep } from 'node:path';
+import { deflateRawSync } from 'node:zlib';
 
 /**
  * Minimal ZIP writer for unpacked ODT packages.
@@ -35,7 +35,7 @@ function collectFiles(dir: string, base: string): string[] {
 		if (entry.isDirectory()) {
 			files.push(...collectFiles(fullPath, base));
 		} else {
-			files.push(relative(base, fullPath).split(sep).join("/"));
+			files.push(relative(base, fullPath).split(sep).join('/'));
 		}
 	}
 	return files;
@@ -43,14 +43,9 @@ function collectFiles(dir: string, base: string): string[] {
 
 function dosDateTime(date: Date): { time: number; date: number } {
 	return {
-		time:
-			(date.getHours() << 11) |
-			(date.getMinutes() << 5) |
-			(date.getSeconds() >> 1),
+		time: (date.getHours() << 11) | (date.getMinutes() << 5) | (date.getSeconds() >> 1),
 		date:
-			(Math.max(0, date.getFullYear() - 1980) << 9) |
-			((date.getMonth() + 1) << 5) |
-			date.getDate(),
+			(Math.max(0, date.getFullYear() - 1980) << 9) | ((date.getMonth() + 1) << 5) | date.getDate(),
 	};
 }
 
@@ -62,16 +57,12 @@ function dosDateTime(date: Date): { time: number; date: number } {
 export type XmlTransform = (fileName: string, xml: string) => string;
 
 /** Pack an unpacked ODT template directory into a valid `.odt` file. */
-export function packOdt(
-	templateDir: string,
-	outFile: string,
-	transform?: XmlTransform,
-): void {
+export function packOdt(templateDir: string, outFile: string, transform?: XmlTransform): void {
 	const files = collectFiles(templateDir, templateDir).sort();
-	if (!files.includes("mimetype")) {
+	if (!files.includes('mimetype')) {
 		throw new Error(`Not an ODT package (missing mimetype): ${templateDir}`);
 	}
-	const ordered = ["mimetype", ...files.filter((f) => f !== "mimetype")];
+	const ordered = ['mimetype', ...files.filter((f) => f !== 'mimetype')];
 
 	const { time, date } = dosDateTime(new Date());
 	const localParts: Buffer[] = [];
@@ -80,13 +71,13 @@ export function packOdt(
 
 	for (const name of ordered) {
 		let data = readFileSync(join(templateDir, name));
-		if (transform && name.endsWith(".xml")) {
-			data = Buffer.from(transform(name, data.toString("utf8")), "utf8");
+		if (transform && name.endsWith('.xml')) {
+			data = Buffer.from(transform(name, data.toString('utf8')), 'utf8');
 		}
-		const stored = name === "mimetype";
+		const stored = name === 'mimetype';
 		const payload = stored ? data : deflateRawSync(data, { level: 9 });
 		const crc = crc32(data);
-		const nameBuf = Buffer.from(name, "utf8");
+		const nameBuf = Buffer.from(name, 'utf8');
 		const method = stored ? 0 : 8;
 
 		const local = Buffer.alloc(30);

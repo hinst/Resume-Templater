@@ -4,22 +4,22 @@
 
 /** Normalize CRLF and lone CR line endings to LF. */
 export function normalizeNewlines(text: string): string {
-	return text.split("\r\n").join("\n").split("\r").join("\n");
+	return text.split('\r\n').join('\n').split('\r').join('\n');
 }
 
 /** True if the character is an ASCII space or tab only. */
 export function isSpaceOrTab(char: string): boolean {
-	return char === " " || char === "\t";
+	return char === ' ' || char === '\t';
 }
 
 /** True if the character is any Unicode whitespace. */
 export function isWhitespace(char: string): boolean {
-	return char.trim() === "";
+	return char.trim() === '';
 }
 
 /** True if the character is an ASCII digit. */
 export function isDigit(char: string): boolean {
-	return char.length === 1 && char >= "0" && char <= "9";
+	return char.length === 1 && char >= '0' && char <= '9';
 }
 
 /** True if the line contains only spaces and tabs (or is empty). */
@@ -35,18 +35,18 @@ export function isBlankLine(line: string): boolean {
 /** Split a string into whitespace-delimited words (collapsing runs of whitespace). */
 export function splitWords(text: string): string[] {
 	const words: string[] = [];
-	let word = "";
+	let word = '';
 	for (const char of text) {
 		if (isWhitespace(char)) {
-			if (word !== "") {
+			if (word !== '') {
 				words.push(word);
-				word = "";
+				word = '';
 			}
 		} else {
 			word += char;
 		}
 	}
-	if (word !== "") {
+	if (word !== '') {
 		words.push(word);
 	}
 	return words;
