@@ -29,8 +29,8 @@ body-paragraph loop).
 | `<%= it.phone %>` `<%= it.email %>`                                             | Sender contact                                | ✓   | ✓   |
 | `<%= it.linkedinUrl %>`                                                         | LinkedIn profile (footer hyperlink + label)   | ✓   | ✓   |
 | `<%= it.companyName %>`                                                         | Employer name                                 | ✓   | ✓   |
-| `<%= it.recipientName %>`                                                       | Contact person / team ("z. Hd." in de)        | ✓   | ✓   |
-| `<%= it.companyStreet %>` `<%= it.companyPostalCode %>` `<%= it.companyCity %>` | Employer address                              | ✓   | —   |
+| `<%= it.recipientName %>`                                                       | Contact person / team                         | ✓   | ✓   |
+| `<%= it.companyStreet %>` `<%= it.companyPostalCode %>` `<%= it.companyCity %>` | Employer address                              | ✓   | ✓   |
 | `<%= it.date %>`                                                                | Letter date, pre-formatted for the locale     | ✓   | ✓   |
 | `<%= it.jobTitle %>`                                                            | Position (subject line is fixed per language) | ✓   | ✓   |
 | `<%= it.salutation %>`                                                          | Greeting line                                 | ✓   | ✓   |
@@ -55,7 +55,6 @@ preserved verbatim (`autoTrim: false`) because it is significant inside
 `<text:p>`.
 
 See the [root README](../../README.md) for CLI usage and input file formats.
-The de template additionally needs the de-only address keys.
 
 **Important:** substitution requires each Eta tag (`<% ... %>` / `<%= ... %>`) to
 be intact in the XML. Never re-save these templates in LibreOffice — it may
