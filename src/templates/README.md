@@ -30,7 +30,7 @@ body-paragraph loop).
 | `<%= it.linkedinUrl %>`                                                         | LinkedIn profile (footer hyperlink + label)   | ✓   | ✓   |
 | `<%= it.companyName %>`                                                         | Employer name                                 | ✓   | ✓   |
 | `<%= it.recipientName %>`                                                       | Contact person / team                         | ✓   | ✓   |
-| `<%= it.address1 %>` `<%= it.address2 %>`                                       | Employer address (two lines)                  | ✓   | ✓   |
+| `<%= it.address1 %>` `<%= it.address2 %>`                                       | Employer address (two lines, **optional**)    | ✓   | ✓   |
 | `<%= it.date %>`                                                                | Localized date                                | ✓   | ✓   |
 | `<%= it.jobTitle %>`                                                            | Position (subject line is fixed per language) | ✓   | ✓   |
 | `<%= it.salutation %>`                                                          | Greeting line                                 | ✓   | ✓   |
@@ -43,6 +43,16 @@ Both templates loop over the `bodyParagraphs` array from the job file body:
 <text:p text:style-name="Body"><%= paragraph %></text:p>
 <% }) %>
 ```
+
+The address lines are optional: job ads often omit the company address, so
+both templates guard them with `Object.hasOwn` and skip the line (including
+its `<text:line-break/>`) when the key is absent:
+
+```xml
+<% if (Object.hasOwn(it, 'address1')) { %><text:line-break/><%= it.address1 %><% } %>
+```
+
+All other placeholders remain strict: a missing key throws.
 
 Fixed per-language text: subject prefix ("Bewerbung als" / "Application for
 the position of") and closing ("Mit freundlichen Grüßen" / "Best regards,").

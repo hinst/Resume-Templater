@@ -64,6 +64,13 @@ test('renderTemplate throws on missing keys', () => {
 	assert.throws(() => renderTemplate('<%= it.missing %>', {}), /Missing value for placeholder/);
 });
 
+test('renderTemplate supports Object.hasOwn guards for optional keys', () => {
+	const tpl =
+		"A<% if (Object.hasOwn(it, 'address1')) { %><text:line-break/><%= it.address1 %><% } %>B";
+	assert.equal(renderTemplate(tpl, {}), 'AB');
+	assert.equal(renderTemplate(tpl, { address1: 'X' }), 'A<text:line-break/>XB');
+});
+
 test('renderTemplate ignores extra data keys', () => {
 	assert.equal(renderTemplate('<%= it.a %>', { a: '1', unused: '2' }), '1');
 });
