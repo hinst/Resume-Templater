@@ -75,8 +75,9 @@ function main(): void {
 			...job.fields,
 			bodyParagraphs: job.bodyParagraphs,
 		};
-		// Placeholders live in content.xml only.
-		transform = (fileName, xml) => (fileName === 'content.xml' ? renderTemplate(xml, data) : xml);
+		// Placeholders live in content.xml and styles.xml (LinkedIn footer).
+		transform = (fileName, xml) =>
+			fileName === 'content.xml' || fileName === 'styles.xml' ? renderTemplate(xml, data) : xml;
 		console.log(`Substituting placeholders from ${personalFile} + ${jobFile}`);
 	} else {
 		console.log('No data files given; packing templates as-is.');

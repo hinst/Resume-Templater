@@ -7,7 +7,7 @@
   </office:font-face-decls>
   <office:automatic-styles>
     <style:style style:name="P1" style:family="paragraph" style:parent-style-name="Body">
-      <style:paragraph-properties fo:text-align="start" style:justify-single-word="false" loext:paragraph-composer="false"/>
+      <style:paragraph-properties loext:paragraph-composer="false"/>
     </style:style>
   </office:automatic-styles>
   <office:body>

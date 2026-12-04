@@ -12,6 +12,7 @@
 		"dev": "tsc --watch",
 		"start": "node dist/index.js",
 		"test": "tsc && node --test dist/",
+		"example": "tsc && node dist/index.js examples/personal.example.json examples/job.example.txt && node dist/index.js examples/personal.example.json examples/job.example.de.txt",
 		"lint": "biome lint .",
 		"format": "biome format --write .",
 		"check": "biome check --write ."

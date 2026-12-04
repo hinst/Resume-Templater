@@ -7,7 +7,7 @@
   </office:font-face-decls>
   <office:automatic-styles>
     <style:style style:name="P1" style:family="paragraph" style:parent-style-name="Body">
-      <style:paragraph-properties fo:text-align="start" style:justify-single-word="false" loext:paragraph-composer="false"/>
+      <style:paragraph-properties loext:paragraph-composer="false"/>
     </style:style>
   </office:automatic-styles>
   <office:body>
@@ -19,7 +19,7 @@
         <text:sequence-decl text:display-outline-level="0" text:name="Drawing"/>
         <text:sequence-decl text:display-outline-level="0" text:name="Figure"/>
       </text:sequence-decls>
-      <text:p text:style-name="Sender"><%= it.firstName %> <%= it.lastName %><text:line-break/><%= it.city %>, <%= it.country %><text:line-break/>Telefon: <%= it.phone %><text:line-break/>E-Mail: <%= it.email %><text:line-break/>LinkedIn: <text:a xlink:type="simple" xlink:href="<%= it.linkedinUrl %>" text:style-name="Internet_20_link"><%= it.linkedinUrl %></text:a></text:p>
+      <text:p text:style-name="Sender"><%= it.firstName %> <%= it.lastName %><text:line-break/><%= it.city %>, <%= it.country %><text:line-break/>Telefon: <%= it.phone %><text:line-break/>E-Mail: <%= it.email %></text:p>
       <text:p text:style-name="Recipient"><%= it.companyName %><text:line-break/>z. Hd. <%= it.recipientName %><text:line-break/><%= it.companyStreet %><text:line-break/><%= it.companyPostalCode %> <%= it.companyCity %></text:p>
       <text:p text:style-name="Date"><%= it.date %></text:p>
       <text:p text:style-name="Subject">Bewerbung als <%= it.jobTitle %></text:p>

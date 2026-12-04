@@ -27,7 +27,7 @@ body-paragraph loop).
 | `<%= it.firstName %>` `<%= it.lastName %>`                                      | Sender name (header + signature)              | ✓   | ✓   |
 | `<%= it.city %>` `<%= it.country %>`                                            | Sender location                               | ✓   | ✓   |
 | `<%= it.phone %>` `<%= it.email %>`                                             | Sender contact                                | ✓   | ✓   |
-| `<%= it.linkedinUrl %>`                                                         | LinkedIn profile (hyperlink + label)          | ✓   | —   |
+| `<%= it.linkedinUrl %>`                                                         | LinkedIn profile (footer hyperlink + label)   | ✓   | ✓   |
 | `<%= it.companyName %>`                                                         | Employer name                                 | ✓   | ✓   |
 | `<%= it.recipientName %>`                                                       | Contact person / team ("z. Hd." in de)        | ✓   | ✓   |
 | `<%= it.companyStreet %>` `<%= it.companyPostalCode %>` `<%= it.companyCity %>` | Employer address                              | ✓   | —   |
@@ -48,7 +48,8 @@ Fixed per-language text: subject prefix ("Bewerbung als" / "Application for
 the position of") and closing ("Mit freundlichen Grüßen" / "Best regards,").
 
 Substitution is handled by `src/xmlTemplate.ts` (`renderTemplate`, backed by
-Eta): interpolated values are XML-escaped (`& < > " '`), newlines become
+Eta) and applied to `content.xml` and `styles.xml` (the LinkedIn link lives
+in the master-page footer in `styles.xml`): interpolated values are XML-escaped (`& < > " '`), newlines become
 `<text:line-break/>`, and missing keys or malformed tags throw. Whitespace is
 preserved verbatim (`autoTrim: false`) because it is significant inside
 `<text:p>`.
