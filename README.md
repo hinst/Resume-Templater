@@ -12,8 +12,11 @@ npm run build
 node dist/index.js examples/personal.example.json examples/job.example.txt
 ```
 
-Output is written to `output/cover-letter-<language>.odt`. Running without
-arguments packs the templates as-is (no substitution).
+Output is written to `output/cover-letter-<language>.odt`. Use `-o <path>` /
+`--output <path>` to set the output `.odt` file path (the PDF, if exported,
+lands next to it). Running without arguments packs the templates as-is
+(no substitution, for debugging); this mode always writes to `./output` and
+rejects `--output`.
 
 LibreOffice (Windows, standard install locations) is auto-detected for future
 PDF export; ODT generation works without it.

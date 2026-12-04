@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { formatLetterDate } from './date.js';
@@ -28,7 +28,11 @@ function loadData(file: string): Record<string, string> {
 	return data;
 }
 
-const USAGE = 'Usage: resume-templater <personal.json> <job.txt>';
+const USAGE =
+	'Usage: resume-templater <personal.json> <job.txt> [-o <output.odt>]\n' +
+	'  -o, --output  Output .odt file path (requires data files).\n' +
+	'                Defaults to output/cover-letter-<language>.odt in the current directory.\n' +
+	'                Without data files (debug packing) output always goes to ./output.';
 
 function parseCliArgs() {
 	try {
@@ -36,6 +40,7 @@ function parseCliArgs() {
 			allowPositionals: true,
 			options: {
 				help: { type: 'boolean', short: 'h' },
+				output: { type: 'string', short: 'o' },
 			},
 		});
 	} catch (err) {
@@ -98,10 +103,27 @@ function main(): void {
 
 	// Templates live in src/templates, one level above both src/ and dist/
 	const templatesDir = fileURLToPath(new URL('../src/templates/', import.meta.url));
-	const outputDir = join(process.cwd(), 'output');
+
+	// --output names a single .odt file and only applies when data files select
+	// exactly one template. Debug packing (no data files) always uses ./output.
+	const outputArg = values.output;
+	let outputDir = join(process.cwd(), 'output');
+	let singleOutFile: string | undefined;
+	if (outputArg !== undefined) {
+		if (templates.length !== 1) {
+			console.error('--output requires data files; debug packing always writes to ./output.');
+			process.exit(1);
+		}
+		if (extname(outputArg).toLowerCase() !== '.odt') {
+			console.error(`Output file must have an .odt extension: ${outputArg}`);
+			process.exit(1);
+		}
+		singleOutFile = resolve(outputArg);
+		outputDir = dirname(singleOutFile);
+	}
 
 	for (const name of templates) {
-		const outFile = join(outputDir, `${name}.odt`);
+		const outFile = singleOutFile ?? join(outputDir, `${name}.odt`);
 		packOdt(join(templatesDir, name), outFile, transform);
 		console.log(`Generated ${outFile}`);
 
