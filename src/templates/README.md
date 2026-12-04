@@ -18,19 +18,19 @@ line, because whitespace there is significant in ODF.
 
 ## Placeholders
 
-| Placeholder | Meaning | de | en |
-|---|---|---|---|
-| `${firstName}` `${lastName}` | Sender name (header + signature) | ✓ | ✓ |
-| `${city}` `${country}` | Sender location | ✓ | ✓ |
-| `${phone}` `${email}` | Sender contact | ✓ | ✓ |
-| `${linkedinUrl}` | LinkedIn profile (hyperlink + label) | ✓ | — |
-| `${companyName}` | Employer name | ✓ | ✓ |
-| `${recipientName}` | Contact person / team ("z. Hd." in de) | ✓ | ✓ |
-| `${companyStreet}` `${companyPostalCode}` `${companyCity}` | Employer address | ✓ | — |
-| `${date}` | Letter date, pre-formatted for the locale | ✓ | ✓ |
-| `${jobTitle}` | Position (subject line is fixed per language) | ✓ | ✓ |
-| `${salutation}` | Greeting line | ✓ | ✓ |
-| `${bodyParagraph1}` … `${bodyParagraph4}` | Body paragraphs | ✓ | ✓ |
+| Placeholder                                                | Meaning                                       | de  | en  |
+| ---------------------------------------------------------- | --------------------------------------------- | --- | --- |
+| `${firstName}` `${lastName}`                               | Sender name (header + signature)              | ✓   | ✓   |
+| `${city}` `${country}`                                     | Sender location                               | ✓   | ✓   |
+| `${phone}` `${email}`                                      | Sender contact                                | ✓   | ✓   |
+| `${linkedinUrl}`                                           | LinkedIn profile (hyperlink + label)          | ✓   | —   |
+| `${companyName}`                                           | Employer name                                 | ✓   | ✓   |
+| `${recipientName}`                                         | Contact person / team ("z. Hd." in de)        | ✓   | ✓   |
+| `${companyStreet}` `${companyPostalCode}` `${companyCity}` | Employer address                              | ✓   | —   |
+| `${date}`                                                  | Letter date, pre-formatted for the locale     | ✓   | ✓   |
+| `${jobTitle}`                                              | Position (subject line is fixed per language) | ✓   | ✓   |
+| `${salutation}`                                            | Greeting line                                 | ✓   | ✓   |
+| `${bodyParagraph1}` … `${bodyParagraph4}`                  | Body paragraphs                               | ✓   | ✓   |
 
 Fixed per-language text: subject prefix ("Bewerbung als" / "Application for
 the position of") and closing ("Mit freundlichen Grüßen" / "Best regards,").
