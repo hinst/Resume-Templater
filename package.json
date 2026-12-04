@@ -1,0 +1,26 @@
+{
+	"name": "resume-templater",
+	"version": "1.0.0",
+	"description": "Resume templating command line tool",
+	"type": "module",
+	"bin": {
+		"resume-templater": "dist/index.js"
+	},
+	"main": "dist/index.js",
+	"scripts": {
+		"build": "tsc",
+		"dev": "tsc --watch",
+		"start": "node dist/index.js",
+		"lint": "biome lint .",
+		"format": "biome format --write .",
+		"check": "biome check --write ."
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.10",
+		"@types/node": "^26.0.0",
+		"typescript": "^7.0.2"
+	}
+}
