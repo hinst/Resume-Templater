@@ -1,9 +1,9 @@
 /**
  * Target-job data lives in a plain-text file with a SKILL.md-style header:
  * `---`-fenced `key: value` lines on top, plain-text body below. Blank-line
- * separated body paragraphs become the `bodyParagraphs` array (templates
- * loop over it), with whitespace inside each paragraph collapsed to single
- * spaces. A blank line is one containing only spaces and tabs (or nothing).
+ * separated body paragraphs become the `bodyParagraphs` array, with
+ * whitespace inside each paragraph collapsed to single spaces.
+ * A blank line is one containing only spaces and tabs (or nothing).
  * A required `language: de|en` header key selects the template.
  */
 
@@ -25,19 +25,6 @@ function isValidKey(key: string): boolean {
 	for (const char of key) {
 		const isLetter = (char >= 'A' && char <= 'Z') || (char >= 'a' && char <= 'z');
 		if (!isLetter && !isDigit(char) && char !== '_') {
-			return false;
-		}
-	}
-	return true;
-}
-
-/** True for keys like `bodyParagraph1`, `bodyParagraph42`, … */
-function isBodyParagraphKey(key: string): boolean {
-	if (!key.startsWith(BODY_PARAGRAPH_PREFIX) || key.length === BODY_PARAGRAPH_PREFIX.length) {
-		return false;
-	}
-	for (const char of key.slice(BODY_PARAGRAPH_PREFIX.length)) {
-		if (!isDigit(char)) {
 			return false;
 		}
 	}
@@ -79,7 +66,7 @@ export function parseJobText(text: string): JobData {
 		if (!isValidKey(key)) {
 			throw new Error(`Malformed header key: ${key}`);
 		}
-		if (isBodyParagraphKey(key) || key === 'bodyParagraphs') {
+		if (key.startsWith(BODY_PARAGRAPH_PREFIX)) {
 			throw new Error(`"${key}" must come from the file body, not the header`);
 		}
 		if (Object.hasOwn(fields, key)) {

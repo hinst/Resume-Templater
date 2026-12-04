@@ -2,6 +2,9 @@ import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { escapeXml, renderTemplate } from './xmlTemplate.js';
 
+const PARAGRAPH_LOOP =
+	'<% it.bodyParagraphs.forEach(function (p) { %><text:p><%= p %></text:p><% }) %>';
+
 test('escapeXml escapes all five XML special characters', () => {
 	assert.equal(escapeXml(`&<>"'`), '&amp;&lt;&gt;&quot;&apos;');
 });
@@ -48,24 +51,13 @@ test('renderTemplate output is not re-scanned for tags', () => {
 
 test('renderTemplate loops over body paragraphs', () => {
 	assert.equal(
-		renderTemplate(
-			'<% it.bodyParagraphs.forEach(function (p) { %><text:p><%= p %></text:p><% }) %>',
-			{ bodyParagraphs: ['one', 'two & three'] },
-		),
+		renderTemplate(PARAGRAPH_LOOP, { bodyParagraphs: ['one', 'two & three'] }),
 		'<text:p>one</text:p><text:p>two &amp; three</text:p>',
 	);
 });
 
 test('renderTemplate renders nothing for an empty paragraph list', () => {
-	assert.equal(
-		renderTemplate(
-			'<% it.bodyParagraphs.forEach(function (p) { %><text:p><%= p %></text:p><% }) %>',
-			{
-				bodyParagraphs: [],
-			},
-		),
-		'',
-	);
+	assert.equal(renderTemplate(PARAGRAPH_LOOP, { bodyParagraphs: [] }), '');
 });
 
 test('renderTemplate throws on missing keys', () => {

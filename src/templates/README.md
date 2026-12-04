@@ -36,8 +36,7 @@ body-paragraph loop).
 | `<%= it.salutation %>`                                                          | Greeting line                                 | ✓   | ✓   |
 | `it.bodyParagraphs` (loop, see below)                                           | Body paragraphs, any number                   | ✓   | ✓   |
 
-Body paragraphs are not numbered placeholders anymore; both templates loop
-over the `bodyParagraphs` array from the job file body:
+Both templates loop over the `bodyParagraphs` array from the job file body:
 
 ```xml
 <% it.bodyParagraphs.forEach(function (paragraph) { %>
@@ -51,7 +50,7 @@ the position of") and closing ("Mit freundlichen Grüßen" / "Best regards,").
 Substitution is handled by `src/xmlTemplate.ts` (`renderTemplate`, backed by
 Eta): interpolated values are XML-escaped (`& < > " '`), newlines become
 `<text:line-break/>`, and missing keys or malformed tags throw. Whitespace is
-never auto-trimmed (`autoTrim: false`) because it is significant inside
+preserved verbatim (`autoTrim: false`) because it is significant inside
 `<text:p>`.
 
 See the [root README](../../README.md) for CLI usage and input file formats.

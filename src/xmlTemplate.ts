@@ -51,18 +51,14 @@ function toOdfText(value: unknown): string {
 export type TemplateData = Record<string, string | string[]>;
 
 const eta = new Eta({
-	autoEscape: true,
 	escapeFunction: toOdfText,
-	// Whitespace inside <text:p> is significant in ODF: never trim it.
+	// Whitespace inside <text:p> is significant in ODF; keep it verbatim.
 	autoTrim: false,
-	rmWhitespace: false,
-	useWith: false,
-	varName: 'it',
 });
 
 /**
- * Wrap the data so that reading a key it does not own throws instead of
- * yielding `undefined` (or an inherited property such as `constructor`).
+ * Proxy over `data`: own string keys resolve normally; reading any other
+ * key throws.
  */
 function strictData(data: TemplateData): TemplateData {
 	return new Proxy(data, {
@@ -76,8 +72,7 @@ function strictData(data: TemplateData): TemplateData {
 }
 
 /**
- * Render `xml` with Eta, exposing `data` as `it`. Interpolated values are
- * XML-escaped and newlines become `<text:line-break/>`. Throws on malformed
+ * Render `xml` with Eta, exposing `data` as `it`. Throws on malformed
  * template tags and on keys missing from `data`.
  */
 export function renderTemplate(xml: string, data: TemplateData): string {
