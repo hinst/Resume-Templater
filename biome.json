@@ -11,12 +11,24 @@
 	},
 	"formatter": {
 		"enabled": true,
-		"indentStyle": "tab"
+		"indentStyle": "tab",
+		"lineWidth": 100
 	},
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"preset": "recommended"
+			"preset": "recommended",
+			"style": {
+				"useTemplate": "off",
+				"useImportType": "off"
+			},
+			"nursery": {
+				"noFloatingPromises": "error"
+			},
+			"complexity": {
+				"useArrowFunction": "off"
+			},
+			"a11y": "off"
 		}
 	},
 	"overrides": [
@@ -33,7 +45,7 @@
 	],
 	"javascript": {
 		"formatter": {
-			"quoteStyle": "double"
+			"quoteStyle": "single"
 		}
 	},
 	"assist": {
