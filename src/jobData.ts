@@ -5,8 +5,6 @@
  * whitespace inside each paragraph collapsed to single spaces.
  * A blank line is one containing only spaces and tabs (or nothing).
  * A required `language: de|en` header key selects the template.
- * The letter date is not part of the job file: it is always generated
- * from the current date, so a `date` header key is rejected.
  */
 
 import { isBlankLine, isDigit, normalizeNewlines, splitWords, stripQuotes } from './string.js';

@@ -1,7 +1,4 @@
-/**
- * Letter-date formatting. The date placeholder is always filled with the
- * current date ("now"), formatted for the selected template language.
- */
+/** Letter-date formatting for the supported template languages. */
 
 const LOCALES: Record<string, string> = {
 	de: 'de-DE',

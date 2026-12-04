@@ -70,7 +70,6 @@ function main(): void {
 		// `language` is a required template selector; remove it from the substitution data.
 		const language = job.fields.language;
 		if (language === undefined) {
-			// Unreachable: parseJobText validates the required language key.
 			throw new Error(`${jobFile}: missing required header key "language"`);
 		}
 		delete job.fields.language;
@@ -79,7 +78,7 @@ function main(): void {
 			...loadData(personalFile),
 			...job.fields,
 			bodyParagraphs: job.bodyParagraphs,
-			// Always use the current date, formatted for the template language.
+			// The letter date is always the current date.
 			date: formatLetterDate(new Date(), language),
 		};
 		// Placeholders live in content.xml and styles.xml (LinkedIn footer).
