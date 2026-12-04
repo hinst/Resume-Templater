@@ -40,9 +40,9 @@ XML-escaped (`& < > " '`), newlines become `<text:line-break/>`, and missing
 keys or malformed placeholders throw.
 
 Run the CLI with two data files — personal data (flat JSON) and target-job
-data (plain text with a SKILL.md-style `---`-fenced `key: value` header —
-markdown in name only, the body is TXT — whose blank-line separated body
-paragraphs become `bodyParagraph1` … `bodyParagraph4`):
+data (plain text with a SKILL.md-style `---`-fenced `key: value` header and a
+plain-text body whose blank-line separated paragraphs become
+`bodyParagraph1` … `bodyParagraph4`):
 `node dist/index.js examples/personal.example.json examples/job.example.txt`.
 Job data wins on overlapping keys. An optional `language: de|en` header key
 generates only that template; without it both language variants are built

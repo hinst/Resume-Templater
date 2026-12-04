@@ -1,8 +1,7 @@
 /**
  * Target-job data lives in a plain-text file with a SKILL.md-style header:
- * `---`-fenced `key: value` lines on top, TXT body below (markdown in name
- * only — no markdown syntax is interpreted). Blank-line separated body
- * paragraphs become `bodyParagraph1` … `bodyParagraphN`.
+ * `---`-fenced `key: value` lines on top, plain-text body below. Blank-line
+ * separated body paragraphs become `bodyParagraph1` … `bodyParagraphN`.
  * An optional `language: de|en` header key selects the template.
  */
 
@@ -22,12 +21,11 @@ function stripQuotes(value: string): string {
 
 /**
  * Parse a job text file into a flat string-to-string record.
- * Throws on malformed headers, duplicate keys, `bodyParagraph*` keys in the
- * header (those come from the body), and an invalid `language` value.
+ * Throws on malformed headers, duplicate keys, header `bodyParagraph*` keys,
+ * and invalid `language` values.
  */
 export function parseJobText(text: string): Record<string, string> {
-	const normalized = text.split("\r\n").join("\n").split("\r").join("\n");
-	const lines = normalized.split("\n");
+	const lines = text.replace(/\r\n?/g, "\n").split("\n");
 	if (lines[0]?.trim() !== "---") {
 		throw new Error('Job file must start with a "---" header fence');
 	}

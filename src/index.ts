@@ -40,14 +40,12 @@ function main(): void {
 		} catch (err) {
 			throw new Error(`${jobFile}: ${(err as Error).message}`);
 		}
-		// Optional `language: de|en` selects a single template; otherwise
-		// both language variants are generated.
+		// `language` is a template selector; remove it from the substitution data.
 		const language = job.language;
 		delete job.language;
 		if (language) {
 			templates = [`cover-letter-${language}`];
 		}
-		// Job data wins over personal data on overlapping keys.
 		const data = { ...loadData(personalFile), ...job };
 		// Placeholders live in content.xml only; meta.xml mentions ${...}
 		// syntax in its description text.
