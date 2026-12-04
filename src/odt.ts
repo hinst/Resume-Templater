@@ -54,8 +54,19 @@ function dosDateTime(date: Date): { time: number; date: number } {
 	};
 }
 
+/**
+ * Optional per-file text transform, applied to `.xml` entries only
+ * (e.g. `${placeholder}` substitution in `content.xml`).
+ * Receives the POSIX-style file name relative to the package root.
+ */
+export type XmlTransform = (fileName: string, xml: string) => string;
+
 /** Pack an unpacked ODT template directory into a valid `.odt` file. */
-export function packOdt(templateDir: string, outFile: string): void {
+export function packOdt(
+	templateDir: string,
+	outFile: string,
+	transform?: XmlTransform,
+): void {
 	const files = collectFiles(templateDir, templateDir).sort();
 	if (!files.includes("mimetype")) {
 		throw new Error(`Not an ODT package (missing mimetype): ${templateDir}`);
@@ -68,7 +79,10 @@ export function packOdt(templateDir: string, outFile: string): void {
 	let offset = 0;
 
 	for (const name of ordered) {
-		const data = readFileSync(join(templateDir, name));
+		let data = readFileSync(join(templateDir, name));
+		if (transform && name.endsWith(".xml")) {
+			data = Buffer.from(transform(name, data.toString("utf8")), "utf8");
+		}
 		const stored = name === "mimetype";
 		const payload = stored ? data : deflateRawSync(data, { level: 9 });
 		const crc = crc32(data);

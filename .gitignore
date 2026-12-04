@@ -2,3 +2,7 @@ node_modules/
 dist/
 output/
 *.log
+
+# Real (personal) data files — only *.example.json belongs in git
+data/
+*.local.json

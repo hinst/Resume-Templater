@@ -35,4 +35,12 @@ line, because whitespace there is significant in ODF.
 Fixed per-language text: subject prefix ("Bewerbung als" / "Application for
 the position of") and closing ("Mit freundlichen Grüßen" / "Best regards,").
 
-When substituting, XML-escape values (`&`, `<`, `>`, `"`).
+Substitution is handled by `src/xmlTemplate.ts` (`renderTemplate`): values are
+XML-escaped (`& < > " '`), newlines become `<text:line-break/>`, and missing
+keys or malformed placeholders throw. Run the CLI with a JSON data file:
+`node dist/index.js examples/data.example.json`.
+
+**Important:** substitution is a plain-text scan and requires each `${...}` to
+be intact in the XML. Never re-save these templates in LibreOffice — it may
+split placeholders across `<text:span>` runs (spell-check/rsid-style editing
+artifacts), which breaks matching. Edit the XML by hand only.
