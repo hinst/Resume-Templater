@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
 import { parseJobText } from './jobData.js';
 import { findLibreOffice } from './libreoffice.js';
 import { packOdt, type XmlTransform } from './odt.js';
@@ -26,11 +27,36 @@ function loadData(file: string): Record<string, string> {
 	return data;
 }
 
+const USAGE = 'Usage: resume-templater <personal.json> <job.txt>';
+
+function parseCliArgs() {
+	try {
+		return parseArgs({
+			allowPositionals: true,
+			options: {
+				help: { type: 'boolean', short: 'h' },
+			},
+		});
+	} catch (err) {
+		console.error((err as Error).message);
+		console.error(USAGE);
+		process.exit(1);
+	}
+}
+
 function main(): void {
 	console.log('Resume Templater CLI');
 
-	const personalFile = process.argv[2];
-	const jobFile = process.argv[3];
+	const { values, positionals } = parseCliArgs();
+	if (values.help) {
+		console.log(USAGE);
+		return;
+	}
+	if (positionals.length > 2) {
+		console.error(USAGE);
+		process.exit(1);
+	}
+	const [personalFile, jobFile] = positionals;
 	let transform: XmlTransform | undefined;
 	let templates = TEMPLATES;
 	if (personalFile && jobFile) {
@@ -52,7 +78,7 @@ function main(): void {
 		transform = (fileName, xml) => (fileName === 'content.xml' ? renderTemplate(xml, data) : xml);
 		console.log(`Substituting placeholders from ${personalFile} + ${jobFile}`);
 	} else if (personalFile || jobFile) {
-		console.error('Usage: resume-templater <personal.json> <job.txt>');
+		console.error(USAGE);
 		process.exit(1);
 	} else {
 		console.log('No data files given; packing templates as-is.');
