@@ -6,6 +6,7 @@ test('parseJobText reads header fields and body paragraphs', () => {
 	const data = parseJobText(
 		[
 			'---',
+			'language: en',
 			'companyName: Acme GmbH',
 			'jobTitle: Senior Software Engineer',
 			'---',
@@ -17,6 +18,7 @@ test('parseJobText reads header fields and body paragraphs', () => {
 		].join('\n'),
 	);
 	assert.deepEqual(data, {
+		language: 'en',
 		companyName: 'Acme GmbH',
 		jobTitle: 'Senior Software Engineer',
 		bodyParagraph1: 'First paragraph.',
@@ -25,14 +27,14 @@ test('parseJobText reads header fields and body paragraphs', () => {
 });
 
 test('parseJobText joins hard-wrapped lines within a paragraph', () => {
-	const data = parseJobText('---\nkey: value\n---\n\none\ntwo\nthree\n\n\nfour\n');
+	const data = parseJobText('---\nlanguage: en\nkey: value\n---\n\none\ntwo\nthree\n\n\nfour\n');
 	assert.equal(data.bodyParagraph1, 'one two three');
 	assert.equal(data.bodyParagraph2, 'four');
 });
 
 test('parseJobText strips matching surrounding quotes and keeps colons in values', () => {
 	const data = parseJobText(
-		`---\na: "hello: world"\nb: 'quoted'\nc: "unbalanced\nd: plain: value\n---\n`,
+		`---\nlanguage: en\na: "hello: world"\nb: 'quoted'\nc: "unbalanced\nd: plain: value\n---\n`,
 	);
 	assert.equal(data.a, 'hello: world');
 	assert.equal(data.b, 'quoted');
@@ -41,8 +43,8 @@ test('parseJobText strips matching surrounding quotes and keeps colons in values
 });
 
 test('parseJobText handles CRLF and empty body', () => {
-	const data = parseJobText('---\r\nkey: value\r\n---\r\n');
-	assert.deepEqual(data, { key: 'value' });
+	const data = parseJobText('---\r\nlanguage: en\r\nkey: value\r\n---\r\n');
+	assert.deepEqual(data, { language: 'en', key: 'value' });
 });
 
 test('parseJobText accepts language de and en', () => {
@@ -52,6 +54,13 @@ test('parseJobText accepts language de and en', () => {
 
 test('parseJobText rejects invalid language', () => {
 	assert.throws(() => parseJobText('---\nlanguage: fr\n---\n'), /Invalid language/);
+});
+
+test('parseJobText requires a language header key', () => {
+	assert.throws(
+		() => parseJobText('---\nkey: value\n---\n'),
+		(err) => err instanceof Error && err.message.includes('Missing required header key'),
+	);
 });
 
 test('parseJobText requires an opening fence', () => {

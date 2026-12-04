@@ -4,7 +4,7 @@
  * separated body paragraphs become `bodyParagraph1` … `bodyParagraphN`,
  * with whitespace inside each paragraph collapsed to single spaces.
  * A blank line is one containing only spaces and tabs (or nothing).
- * An optional `language: de|en` header key selects the template.
+ * A required `language: de|en` header key selects the template.
  */
 
 import { isBlankLine, isDigit, normalizeNewlines, splitWords, stripQuotes } from './string.js';
@@ -41,7 +41,7 @@ function isBodyParagraphKey(key: string): boolean {
 /**
  * Parse a job text file into a flat string-to-string record.
  * Throws on malformed headers, duplicate keys, header `bodyParagraph*` keys,
- * and invalid `language` values.
+ * and missing or invalid `language` values.
  */
 export function parseJobText(text: string): Record<string, string> {
 	const lines = normalizeNewlines(text).split('\n');
@@ -101,7 +101,10 @@ export function parseJobText(text: string): Record<string, string> {
 	}
 	flushParagraph();
 
-	if (Object.hasOwn(data, 'language') && data.language !== 'de' && data.language !== 'en') {
+	if (!Object.hasOwn(data, 'language')) {
+		throw new Error('Missing required header key "language" (expected "de" or "en")');
+	}
+	if (data.language !== 'de' && data.language !== 'en') {
 		throw new Error(`Invalid language "${data.language}" (expected "de" or "en")`);
 	}
 	return data;

@@ -66,12 +66,10 @@ function main(): void {
 		} catch (err) {
 			throw new Error(`${jobFile}: ${(err as Error).message}`);
 		}
-		// `language` is a template selector; remove it from the substitution data.
+		// `language` is a required template selector; remove it from the substitution data.
 		const language = job.language;
 		delete job.language;
-		if (language) {
-			templates = [`cover-letter-${language}`];
-		}
+		templates = [`cover-letter-${language}`];
 		const data = { ...loadData(personalFile), ...job };
 		// Placeholders live in content.xml only.
 		transform = (fileName, xml) => (fileName === 'content.xml' ? renderTemplate(xml, data) : xml);
