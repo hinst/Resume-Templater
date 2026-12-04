@@ -18,38 +18,38 @@ test('parseJobText reads header fields and body paragraphs', () => {
 		].join('\n'),
 	);
 	assert.deepEqual(data, {
-		language: 'en',
-		companyName: 'Acme GmbH',
-		jobTitle: 'Senior Software Engineer',
-		bodyParagraph1: 'First paragraph.',
-		bodyParagraph2: 'Second paragraph.',
+		fields: {
+			language: 'en',
+			companyName: 'Acme GmbH',
+			jobTitle: 'Senior Software Engineer',
+		},
+		bodyParagraphs: ['First paragraph.', 'Second paragraph.'],
 	});
 });
 
 test('parseJobText joins hard-wrapped lines within a paragraph', () => {
 	const data = parseJobText('---\nlanguage: en\nkey: value\n---\n\none\ntwo\nthree\n\n\nfour\n');
-	assert.equal(data.bodyParagraph1, 'one two three');
-	assert.equal(data.bodyParagraph2, 'four');
+	assert.deepEqual(data.bodyParagraphs, ['one two three', 'four']);
 });
 
 test('parseJobText strips matching surrounding quotes and keeps colons in values', () => {
 	const data = parseJobText(
 		`---\nlanguage: en\na: "hello: world"\nb: 'quoted'\nc: "unbalanced\nd: plain: value\n---\n`,
 	);
-	assert.equal(data.a, 'hello: world');
-	assert.equal(data.b, 'quoted');
-	assert.equal(data.c, '"unbalanced');
-	assert.equal(data.d, 'plain: value');
+	assert.equal(data.fields.a, 'hello: world');
+	assert.equal(data.fields.b, 'quoted');
+	assert.equal(data.fields.c, '"unbalanced');
+	assert.equal(data.fields.d, 'plain: value');
 });
 
 test('parseJobText handles CRLF and empty body', () => {
 	const data = parseJobText('---\r\nlanguage: en\r\nkey: value\r\n---\r\n');
-	assert.deepEqual(data, { language: 'en', key: 'value' });
+	assert.deepEqual(data, { fields: { language: 'en', key: 'value' }, bodyParagraphs: [] });
 });
 
 test('parseJobText accepts language de and en', () => {
-	assert.equal(parseJobText('---\nlanguage: de\n---\n').language, 'de');
-	assert.equal(parseJobText('---\nlanguage: en\n---\n').language, 'en');
+	assert.equal(parseJobText('---\nlanguage: de\n---\n').fields.language, 'de');
+	assert.equal(parseJobText('---\nlanguage: en\n---\n').fields.language, 'en');
 });
 
 test('parseJobText rejects invalid language', () => {
@@ -83,6 +83,10 @@ test('parseJobText rejects duplicate header keys', () => {
 test('parseJobText rejects bodyParagraph keys in the header', () => {
 	assert.throws(
 		() => parseJobText('---\nbodyParagraph1: text\n---\n'),
+		/must come from the file body/,
+	);
+	assert.throws(
+		() => parseJobText('---\nbodyParagraphs: text\n---\n'),
 		/must come from the file body/,
 	);
 });

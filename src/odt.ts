@@ -51,7 +51,7 @@ function dosDateTime(date: Date): { time: number; date: number } {
 
 /**
  * Optional per-file text transform, applied to `.xml` entries only
- * (e.g. `${placeholder}` substitution in `content.xml`).
+ * (e.g. Eta tag substitution in `content.xml`).
  * Receives the POSIX-style file name relative to the package root.
  */
 export type XmlTransform = (fileName: string, xml: string) => string;

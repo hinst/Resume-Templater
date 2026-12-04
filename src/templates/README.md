@@ -18,31 +18,46 @@ line, because whitespace there is significant in ODF.
 
 ## Placeholders
 
-| Placeholder                                                | Meaning                                       | de  | en  |
-| ---------------------------------------------------------- | --------------------------------------------- | --- | --- |
-| `${firstName}` `${lastName}`                               | Sender name (header + signature)              | ✓   | ✓   |
-| `${city}` `${country}`                                     | Sender location                               | ✓   | ✓   |
-| `${phone}` `${email}`                                      | Sender contact                                | ✓   | ✓   |
-| `${linkedinUrl}`                                           | LinkedIn profile (hyperlink + label)          | ✓   | —   |
-| `${companyName}`                                           | Employer name                                 | ✓   | ✓   |
-| `${recipientName}`                                         | Contact person / team ("z. Hd." in de)        | ✓   | ✓   |
-| `${companyStreet}` `${companyPostalCode}` `${companyCity}` | Employer address                              | ✓   | —   |
-| `${date}`                                                  | Letter date, pre-formatted for the locale     | ✓   | ✓   |
-| `${jobTitle}`                                              | Position (subject line is fixed per language) | ✓   | ✓   |
-| `${salutation}`                                            | Greeting line                                 | ✓   | ✓   |
-| `${bodyParagraph1}` … `${bodyParagraph4}`                  | Body paragraphs                               | ✓   | ✓   |
+Templates are rendered with [Eta](https://eta.js.org/): `<%= it.key %>`
+interpolates an escaped value, `<% ... %>` runs JavaScript (used for the
+body-paragraph loop).
+
+| Placeholder                                                                     | Meaning                                       | de  | en  |
+| ------------------------------------------------------------------------------- | --------------------------------------------- | --- | --- |
+| `<%= it.firstName %>` `<%= it.lastName %>`                                      | Sender name (header + signature)              | ✓   | ✓   |
+| `<%= it.city %>` `<%= it.country %>`                                            | Sender location                               | ✓   | ✓   |
+| `<%= it.phone %>` `<%= it.email %>`                                             | Sender contact                                | ✓   | ✓   |
+| `<%= it.linkedinUrl %>`                                                         | LinkedIn profile (hyperlink + label)          | ✓   | —   |
+| `<%= it.companyName %>`                                                         | Employer name                                 | ✓   | ✓   |
+| `<%= it.recipientName %>`                                                       | Contact person / team ("z. Hd." in de)        | ✓   | ✓   |
+| `<%= it.companyStreet %>` `<%= it.companyPostalCode %>` `<%= it.companyCity %>` | Employer address                              | ✓   | —   |
+| `<%= it.date %>`                                                                | Letter date, pre-formatted for the locale     | ✓   | ✓   |
+| `<%= it.jobTitle %>`                                                            | Position (subject line is fixed per language) | ✓   | ✓   |
+| `<%= it.salutation %>`                                                          | Greeting line                                 | ✓   | ✓   |
+| `it.bodyParagraphs` (loop, see below)                                           | Body paragraphs, any number                   | ✓   | ✓   |
+
+Body paragraphs are not numbered placeholders anymore; both templates loop
+over the `bodyParagraphs` array from the job file body:
+
+```xml
+<% it.bodyParagraphs.forEach(function (paragraph) { %>
+<text:p text:style-name="P1"><%= paragraph %></text:p>
+<% }) %>
+```
 
 Fixed per-language text: subject prefix ("Bewerbung als" / "Application for
 the position of") and closing ("Mit freundlichen Grüßen" / "Best regards,").
 
-Substitution is handled by `src/xmlTemplate.ts` (`renderTemplate`): values are
-XML-escaped (`& < > " '`), newlines become `<text:line-break/>`, and missing
-keys or malformed placeholders throw.
+Substitution is handled by `src/xmlTemplate.ts` (`renderTemplate`, backed by
+Eta): interpolated values are XML-escaped (`& < > " '`), newlines become
+`<text:line-break/>`, and missing keys or malformed tags throw. Whitespace is
+never auto-trimmed (`autoTrim: false`) because it is significant inside
+`<text:p>`.
 
 See the [root README](../../README.md) for CLI usage and input file formats.
 The de template additionally needs the de-only address keys.
 
-**Important:** substitution is a plain-text scan and requires each `${...}` to
+**Important:** substitution requires each Eta tag (`<% ... %>` / `<%= ... %>`) to
 be intact in the XML. Never re-save these templates in LibreOffice — it may
-split placeholders across `<text:span>` runs (spell-check/rsid-style editing
+split tags across `<text:span>` runs (spell-check/rsid-style editing
 artifacts), which breaks matching. Edit the XML by hand only.

@@ -1,15 +1,21 @@
 /**
  * Target-job data lives in a plain-text file with a SKILL.md-style header:
  * `---`-fenced `key: value` lines on top, plain-text body below. Blank-line
- * separated body paragraphs become `bodyParagraph1` … `bodyParagraphN`,
- * with whitespace inside each paragraph collapsed to single spaces.
- * A blank line is one containing only spaces and tabs (or nothing).
+ * separated body paragraphs become the `bodyParagraphs` array (templates
+ * loop over it), with whitespace inside each paragraph collapsed to single
+ * spaces. A blank line is one containing only spaces and tabs (or nothing).
  * A required `language: de|en` header key selects the template.
  */
 
 import { isBlankLine, isDigit, normalizeNewlines, splitWords, stripQuotes } from './string.js';
 
 const BODY_PARAGRAPH_PREFIX = 'bodyParagraph';
+
+/** Parsed job file: header key/value fields plus the body paragraphs. */
+export interface JobData {
+	fields: Record<string, string>;
+	bodyParagraphs: string[];
+}
 
 /** Header keys must be non-empty and contain only letters, digits, and underscores. */
 function isValidKey(key: string): boolean {
@@ -39,11 +45,11 @@ function isBodyParagraphKey(key: string): boolean {
 }
 
 /**
- * Parse a job text file into a flat string-to-string record.
+ * Parse a job text file into header fields and a body paragraph list.
  * Throws on malformed headers, duplicate keys, header `bodyParagraph*` keys,
  * and missing or invalid `language` values.
  */
-export function parseJobText(text: string): Record<string, string> {
+export function parseJobText(text: string): JobData {
 	const lines = normalizeNewlines(text).split('\n');
 	if (lines[0]?.trim() !== '---') {
 		throw new Error('Job file must start with a "---" header fence');
@@ -59,7 +65,7 @@ export function parseJobText(text: string): Record<string, string> {
 		throw new Error('Job file header is missing its closing "---" fence');
 	}
 
-	const data: Record<string, string> = {};
+	const fields: Record<string, string> = {};
 	for (let i = 1; i < end; i++) {
 		const line = (lines[i] as string).trim();
 		if (line === '') {
@@ -73,21 +79,20 @@ export function parseJobText(text: string): Record<string, string> {
 		if (!isValidKey(key)) {
 			throw new Error(`Malformed header key: ${key}`);
 		}
-		if (isBodyParagraphKey(key)) {
+		if (isBodyParagraphKey(key) || key === 'bodyParagraphs') {
 			throw new Error(`"${key}" must come from the file body, not the header`);
 		}
-		if (Object.hasOwn(data, key)) {
+		if (Object.hasOwn(fields, key)) {
 			throw new Error(`Duplicate header key: ${key}`);
 		}
-		data[key] = stripQuotes(line.slice(colon + 1).trim());
+		fields[key] = stripQuotes(line.slice(colon + 1).trim());
 	}
 
+	const bodyParagraphs: string[] = [];
 	const words: string[] = [];
-	let paragraphIndex = 0;
 	const flushParagraph = () => {
 		if (words.length > 0) {
-			paragraphIndex++;
-			data[`${BODY_PARAGRAPH_PREFIX}${paragraphIndex}`] = words.join(' ');
+			bodyParagraphs.push(words.join(' '));
 			words.length = 0;
 		}
 	};
@@ -101,11 +106,11 @@ export function parseJobText(text: string): Record<string, string> {
 	}
 	flushParagraph();
 
-	if (!Object.hasOwn(data, 'language')) {
+	if (!Object.hasOwn(fields, 'language')) {
 		throw new Error('Missing required header key "language" (expected "de" or "en")');
 	}
-	if (data.language !== 'de' && data.language !== 'en') {
-		throw new Error(`Invalid language "${data.language}" (expected "de" or "en")`);
+	if (fields.language !== 'de' && fields.language !== 'en') {
+		throw new Error(`Invalid language "${fields.language}" (expected "de" or "en")`);
 	}
-	return data;
+	return { fields, bodyParagraphs };
 }

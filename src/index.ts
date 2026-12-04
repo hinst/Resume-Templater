@@ -4,10 +4,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { parseJobText } from './jobData.js';
+import { type JobData, parseJobText } from './jobData.js';
 import { findLibreOffice } from './libreoffice.js';
 import { packOdt, type XmlTransform } from './odt.js';
-import { renderTemplate } from './xmlTemplate.js';
+import { renderTemplate, type TemplateData } from './xmlTemplate.js';
 
 const TEMPLATES = ['cover-letter-de', 'cover-letter-en'];
 
@@ -60,17 +60,21 @@ function main(): void {
 	let transform: XmlTransform | undefined;
 	let templates = TEMPLATES;
 	if (personalFile && jobFile) {
-		let job: Record<string, string>;
+		let job: JobData;
 		try {
 			job = parseJobText(readFileSync(jobFile, 'utf8'));
 		} catch (err) {
 			throw new Error(`${jobFile}: ${(err as Error).message}`);
 		}
 		// `language` is a required template selector; remove it from the substitution data.
-		const language = job.language;
-		delete job.language;
+		const language = job.fields.language;
+		delete job.fields.language;
 		templates = [`cover-letter-${language}`];
-		const data = { ...loadData(personalFile), ...job };
+		const data: TemplateData = {
+			...loadData(personalFile),
+			...job.fields,
+			bodyParagraphs: job.bodyParagraphs,
+		};
 		// Placeholders live in content.xml only.
 		transform = (fileName, xml) => (fileName === 'content.xml' ? renderTemplate(xml, data) : xml);
 		console.log(`Substituting placeholders from ${personalFile} + ${jobFile}`);

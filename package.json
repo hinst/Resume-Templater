@@ -23,5 +23,8 @@
 		"@biomejs/biome": "^2.6.10",
 		"@types/node": "^26.0.0",
 		"typescript": "^7.0.2"
+	},
+	"dependencies": {
+		"eta": "^4.6.1"
 	}
 }

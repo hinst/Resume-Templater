@@ -1,8 +1,11 @@
 /**
- * Minimal `${placeholder}` substitution for ODF XML: placeholders are
- * located with `indexOf` scans, values are escaped character-by-character.
- * Each `${...}` must be intact in the source XML; see src/templates/README.md.
+ * Eta-based templating for ODF XML (https://eta.js.org/).
+ * Templates use `<%= it.key %>` for escaped interpolation and `<% ... %>`
+ * for control flow (e.g. looping over `it.bodyParagraphs`). Each tag must
+ * be intact in the source XML; see src/templates/README.md.
  */
+
+import { Eta } from 'eta';
 
 /** Escape a value so it is safe in XML text nodes and attribute values. */
 export function escapeXml(value: string): string {
@@ -31,62 +34,52 @@ export function escapeXml(value: string): string {
 	return out;
 }
 
-/** Placeholder keys must be non-empty and consist of [A-Za-z0-9_] only. */
-function isPlainKey(key: string): boolean {
-	if (key.length === 0) {
-		return false;
-	}
-	for (let i = 0; i < key.length; i++) {
-		const c = key.charCodeAt(i);
-		const ok =
-			(c >= 65 && c <= 90) || // A-Z
-			(c >= 97 && c <= 122) || // a-z
-			(c >= 48 && c <= 57) || // 0-9
-			c === 95; // _
-		if (!ok) {
-			return false;
-		}
-	}
-	return true;
-}
-
 /**
  * Normalize line endings, XML-escape, then convert newlines to
  * `<text:line-break/>` (a literal newline inside `<text:p>` renders as a
- * space in ODF).
+ * space in ODF). Used as Eta's escape function for `<%= ... %>`.
  */
-function toOdfText(value: string): string {
-	const normalized = value.split('\r\n').join('\n').split('\r').join('\n');
+function toOdfText(value: unknown): string {
+	if (value === undefined || value === null) {
+		throw new Error('Cannot interpolate an undefined or null value');
+	}
+	const normalized = String(value).split('\r\n').join('\n').split('\r').join('\n');
 	return escapeXml(normalized).split('\n').join('<text:line-break/>');
 }
 
+/** Values available to templates: strings plus the body paragraph list. */
+export type TemplateData = Record<string, string | string[]>;
+
+const eta = new Eta({
+	autoEscape: true,
+	escapeFunction: toOdfText,
+	// Whitespace inside <text:p> is significant in ODF: never trim it.
+	autoTrim: false,
+	rmWhitespace: false,
+	useWith: false,
+	varName: 'it',
+});
+
 /**
- * Replace every `${key}` in `xml` with the corresponding value from `data`.
- * Throws on malformed placeholders and on keys missing from `data`.
+ * Wrap the data so that reading a key it does not own throws instead of
+ * yielding `undefined` (or an inherited property such as `constructor`).
  */
-export function renderTemplate(xml: string, data: Record<string, string>): string {
-	let out = '';
-	let rest = xml;
-	for (;;) {
-		const start = rest.indexOf('${');
-		if (start === -1) {
-			out += rest;
-			break;
-		}
-		out += rest.slice(0, start);
-		const end = rest.indexOf('}', start + 2);
-		if (end === -1) {
-			throw new Error(`Malformed placeholder (missing "}"): ${rest.slice(start, start + 40)}`);
-		}
-		const key = rest.slice(start + 2, end);
-		if (!isPlainKey(key)) {
-			throw new Error(`Malformed placeholder key: \${${key}}`);
-		}
-		if (!Object.hasOwn(data, key)) {
-			throw new Error(`Missing value for placeholder \${${key}}`);
-		}
-		out += toOdfText(data[key] as string);
-		rest = rest.slice(end + 1);
-	}
-	return out;
+function strictData(data: TemplateData): TemplateData {
+	return new Proxy(data, {
+		get(target, prop, receiver) {
+			if (typeof prop !== 'string' || Object.hasOwn(target, prop)) {
+				return Reflect.get(target, prop, receiver);
+			}
+			throw new Error(`Missing value for placeholder "${prop}"`);
+		},
+	});
+}
+
+/**
+ * Render `xml` with Eta, exposing `data` as `it`. Interpolated values are
+ * XML-escaped and newlines become `<text:line-break/>`. Throws on malformed
+ * template tags and on keys missing from `data`.
+ */
+export function renderTemplate(xml: string, data: TemplateData): string {
+	return eta.renderString(xml, strictData(data));
 }

@@ -15,12 +15,15 @@ test('escapeXml escapes ampersands exactly once', () => {
 });
 
 test('renderTemplate substitutes multiple and repeated placeholders', () => {
-	assert.equal(renderTemplate('<p>${a} ${b} ${a}</p>', { a: 'X', b: 'Y' }), '<p>X Y X</p>');
+	assert.equal(
+		renderTemplate('<p><%= it.a %> <%= it.b %> <%= it.a %></p>', { a: 'X', b: 'Y' }),
+		'<p>X Y X</p>',
+	);
 });
 
 test('renderTemplate escapes values for text and attribute contexts', () => {
 	assert.equal(
-		renderTemplate('<a href="${url}">${label}</a>', {
+		renderTemplate('<a href="<%= it.url %>"><%= it.label %></a>', {
 			url: 'https://x.dev/?a=1&b=2',
 			label: `R&D "team"`,
 		}),
@@ -30,43 +33,68 @@ test('renderTemplate escapes values for text and attribute contexts', () => {
 
 test('renderTemplate converts newlines to <text:line-break/>', () => {
 	assert.equal(
-		renderTemplate('<p>${body}</p>', { body: 'one\r\ntwo\rthree\nfour' }),
+		renderTemplate('<p><%= it.body %></p>', { body: 'one\r\ntwo\rthree\nfour' }),
 		'<p>one<text:line-break/>two<text:line-break/>three<text:line-break/>four</p>',
 	);
 });
 
 test('renderTemplate escapes before inserting line breaks', () => {
-	assert.equal(renderTemplate('${x}', { x: 'a<b\nc' }), 'a&lt;b<text:line-break/>c');
+	assert.equal(renderTemplate('<%= it.x %>', { x: 'a<b\nc' }), 'a&lt;b<text:line-break/>c');
 });
 
-test('renderTemplate output is not re-scanned for placeholders', () => {
-	assert.equal(renderTemplate('${x}', { x: '${y}' }), '${y}');
+test('renderTemplate output is not re-scanned for tags', () => {
+	assert.equal(renderTemplate('<%= it.x %>', { x: '<% it.y %>' }), '&lt;% it.y %&gt;');
+});
+
+test('renderTemplate loops over body paragraphs', () => {
+	assert.equal(
+		renderTemplate(
+			'<% it.bodyParagraphs.forEach(function (p) { %><text:p><%= p %></text:p><% }) %>',
+			{ bodyParagraphs: ['one', 'two & three'] },
+		),
+		'<text:p>one</text:p><text:p>two &amp; three</text:p>',
+	);
+});
+
+test('renderTemplate renders nothing for an empty paragraph list', () => {
+	assert.equal(
+		renderTemplate(
+			'<% it.bodyParagraphs.forEach(function (p) { %><text:p><%= p %></text:p><% }) %>',
+			{
+				bodyParagraphs: [],
+			},
+		),
+		'',
+	);
 });
 
 test('renderTemplate throws on missing keys', () => {
-	assert.throws(() => renderTemplate('${missing}', {}), /Missing value for placeholder/);
+	assert.throws(() => renderTemplate('<%= it.missing %>', {}), /Missing value for placeholder/);
 });
 
 test('renderTemplate ignores extra data keys', () => {
-	assert.equal(renderTemplate('${a}', { a: '1', unused: '2' }), '1');
+	assert.equal(renderTemplate('<%= it.a %>', { a: '1', unused: '2' }), '1');
 });
 
-test('renderTemplate throws on unclosed placeholder', () => {
-	assert.throws(() => renderTemplate('hello ${name', { name: 'X' }), /Malformed placeholder/);
+test('renderTemplate throws on unclosed tags', () => {
+	assert.throws(() => renderTemplate('hello <%= it.name', { name: 'X' }), /unclosed tag/);
 });
 
-test('renderTemplate throws on malformed keys', () => {
-	assert.throws(() => renderTemplate('${}', {}), /Malformed placeholder key/);
-	assert.throws(() => renderTemplate('${a b}', {}), /Malformed placeholder key/);
-	assert.throws(() => renderTemplate('${a<b}', {}), /Malformed placeholder key/);
+test('renderTemplate throws on malformed expressions', () => {
+	assert.throws(() => renderTemplate('<%= %>', {}));
+	assert.throws(() => renderTemplate('<%= a b %>', {}));
 });
 
 test('renderTemplate does not resolve inherited object properties', () => {
-	assert.throws(() => renderTemplate('${constructor}', {}), /Missing value for placeholder/);
-	assert.throws(() => renderTemplate('${toString}', {}), /Missing value for placeholder/);
+	assert.throws(() => renderTemplate('<%= it.constructor %>', {}), /Missing value for placeholder/);
+	assert.throws(() => renderTemplate('<%= it.toString %>', {}), /Missing value for placeholder/);
 });
 
-test('renderTemplate passes text without placeholders through unchanged', () => {
+test('renderTemplate passes text without tags through unchanged', () => {
 	const xml = '<text:p>Kein Platzhalter, 5 $ {x} $5.</text:p>';
 	assert.equal(renderTemplate(xml, {}), xml);
+});
+
+test('renderTemplate keeps whitespace around inline tags intact', () => {
+	assert.equal(renderTemplate('<p>a <%= it.x %> b</p>', { x: 'X' }), '<p>a X b</p>');
 });

@@ -19,17 +19,16 @@
         <text:sequence-decl text:display-outline-level="0" text:name="Drawing"/>
         <text:sequence-decl text:display-outline-level="0" text:name="Figure"/>
       </text:sequence-decls>
-      <text:p text:style-name="Sender">${firstName} ${lastName}<text:line-break/>${city}, ${country}<text:line-break/>Phone: ${phone}<text:line-break/>Email: ${email}</text:p>
-      <text:p text:style-name="Recipient">${companyName}<text:line-break/>${recipientName}</text:p>
-      <text:p text:style-name="Date">${date}</text:p>
-      <text:p text:style-name="Subject">Application for the position of ${jobTitle}</text:p>
-      <text:p text:style-name="Body">${salutation}</text:p>
-      <text:p text:style-name="P1">${bodyParagraph1}</text:p>
-      <text:p text:style-name="P1">${bodyParagraph2}</text:p>
-      <text:p text:style-name="P1">${bodyParagraph3}</text:p>
-      <text:p text:style-name="P1">${bodyParagraph4}</text:p>
+      <text:p text:style-name="Sender"><%= it.firstName %> <%= it.lastName %><text:line-break/><%= it.city %>, <%= it.country %><text:line-break/>Phone: <%= it.phone %><text:line-break/>Email: <%= it.email %></text:p>
+      <text:p text:style-name="Recipient"><%= it.companyName %><text:line-break/><%= it.recipientName %></text:p>
+      <text:p text:style-name="Date"><%= it.date %></text:p>
+      <text:p text:style-name="Subject">Application for the position of <%= it.jobTitle %></text:p>
+      <text:p text:style-name="Body"><%= it.salutation %></text:p>
+      <% it.bodyParagraphs.forEach(function (paragraph) { %>
+      <text:p text:style-name="P1"><%= paragraph %></text:p>
+      <% }) %>
       <text:p text:style-name="Closing">Best regards,</text:p>
-      <text:p text:style-name="Signature">${firstName} ${lastName}</text:p>
+      <text:p text:style-name="Signature"><%= it.firstName %> <%= it.lastName %></text:p>
     </office:text>
   </office:body>
 </office:document-content>

@@ -19,17 +19,16 @@
         <text:sequence-decl text:display-outline-level="0" text:name="Drawing"/>
         <text:sequence-decl text:display-outline-level="0" text:name="Figure"/>
       </text:sequence-decls>
-      <text:p text:style-name="Sender">${firstName} ${lastName}<text:line-break/>${city}, ${country}<text:line-break/>Telefon: ${phone}<text:line-break/>E-Mail: ${email}<text:line-break/>LinkedIn: <text:a xlink:type="simple" xlink:href="${linkedinUrl}" text:style-name="Internet_20_link">${linkedinUrl}</text:a></text:p>
-      <text:p text:style-name="Recipient">${companyName}<text:line-break/>z. Hd. ${recipientName}<text:line-break/>${companyStreet}<text:line-break/>${companyPostalCode} ${companyCity}</text:p>
-      <text:p text:style-name="Date">${city}, ${date}</text:p>
-      <text:p text:style-name="Subject">Bewerbung als ${jobTitle}</text:p>
-      <text:p text:style-name="Body">${salutation}</text:p>
-      <text:p text:style-name="P1">${bodyParagraph1}</text:p>
-      <text:p text:style-name="P1">${bodyParagraph2}</text:p>
-      <text:p text:style-name="P1">${bodyParagraph3}</text:p>
-      <text:p text:style-name="P1">${bodyParagraph4}</text:p>
+      <text:p text:style-name="Sender"><%= it.firstName %> <%= it.lastName %><text:line-break/><%= it.city %>, <%= it.country %><text:line-break/>Telefon: <%= it.phone %><text:line-break/>E-Mail: <%= it.email %><text:line-break/>LinkedIn: <text:a xlink:type="simple" xlink:href="<%= it.linkedinUrl %>" text:style-name="Internet_20_link"><%= it.linkedinUrl %></text:a></text:p>
+      <text:p text:style-name="Recipient"><%= it.companyName %><text:line-break/>z. Hd. <%= it.recipientName %><text:line-break/><%= it.companyStreet %><text:line-break/><%= it.companyPostalCode %> <%= it.companyCity %></text:p>
+      <text:p text:style-name="Date"><%= it.city %>, <%= it.date %></text:p>
+      <text:p text:style-name="Subject">Bewerbung als <%= it.jobTitle %></text:p>
+      <text:p text:style-name="Body"><%= it.salutation %></text:p>
+      <% it.bodyParagraphs.forEach(function (paragraph) { %>
+      <text:p text:style-name="P1"><%= paragraph %></text:p>
+      <% }) %>
       <text:p text:style-name="Closing">Mit freundlichen Grüßen</text:p>
-      <text:p text:style-name="Signature">${firstName} ${lastName}</text:p>
+      <text:p text:style-name="Signature"><%= it.firstName %> <%= it.lastName %></text:p>
     </office:text>
   </office:body>
 </office:document-content>
