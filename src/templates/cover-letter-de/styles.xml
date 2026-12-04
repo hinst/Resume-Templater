@@ -39,28 +39,15 @@
       <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0.1575in" style:contextual-spacing="false" loext:paragraph-composer="false"/>
       <style:text-properties fo:font-size="13pt" fo:font-weight="bold"/>
     </style:style>
-    <style:style style:name="ListPara" style:family="paragraph" style:parent-style-name="Body">
-      <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0.0398in" style:contextual-spacing="false" loext:paragraph-composer="false"/>
-    </style:style>
     <style:style style:name="Closing" style:family="paragraph" style:parent-style-name="Body">
       <style:paragraph-properties fo:margin-top="0.0783in" fo:margin-bottom="0.0398in" style:contextual-spacing="false" loext:paragraph-composer="false"/>
     </style:style>
     <style:style style:name="Signature" style:family="paragraph" style:parent-style-name="Body" style:class="text">
       <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0.2362in" style:contextual-spacing="false" loext:paragraph-composer="false"/>
     </style:style>
-    <style:style style:name="Attachment" style:family="paragraph" style:parent-style-name="Body">
-      <style:text-properties fo:font-size="10.5pt"/>
-    </style:style>
-    <style:style style:name="Spacer" style:family="paragraph" style:parent-style-name="Standard">
-      <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0in" style:contextual-spacing="false"/>
-      <style:text-properties fo:font-size="4pt"/>
-    </style:style>
     <style:style style:name="Footer" style:family="paragraph" style:parent-style-name="Standard" style:class="extra">
       <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0in" style:contextual-spacing="false" fo:text-align="end"/>
       <style:text-properties fo:color="#595959"/>
-    </style:style>
-    <style:style style:name="Bold" style:family="text">
-      <style:text-properties fo:font-weight="bold"/>
     </style:style>
     <style:style style:name="Internet_20_link" style:display-name="Internet link" style:family="text">
       <style:text-properties fo:color="#000080" loext:opacity="100%" style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color"/>
@@ -117,58 +104,6 @@
         </style:list-level-properties>
       </text:outline-level-style>
     </text:outline-style>
-    <text:list-style style:name="Bullets">
-      <text:list-level-style-bullet text:level="1" loext:num-list-format="%1%" text:bullet-char="•">
-        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
-          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.2362in" fo:text-indent="-0.1575in" fo:margin-left="0.2362in"/>
-        </style:list-level-properties>
-      </text:list-level-style-bullet>
-      <text:list-level-style-number text:level="2" loext:num-list-format="%2%." style:num-suffix="." style:num-format="1">
-        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
-          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.75in" fo:text-indent="-0.25in" fo:margin-left="0.75in"/>
-        </style:list-level-properties>
-      </text:list-level-style-number>
-      <text:list-level-style-number text:level="3" loext:num-list-format="%3%." style:num-suffix="." style:num-format="1">
-        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
-          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1in" fo:text-indent="-0.25in" fo:margin-left="1in"/>
-        </style:list-level-properties>
-      </text:list-level-style-number>
-      <text:list-level-style-number text:level="4" loext:num-list-format="%4%." style:num-suffix="." style:num-format="1">
-        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
-          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.25in" fo:text-indent="-0.25in" fo:margin-left="1.25in"/>
-        </style:list-level-properties>
-      </text:list-level-style-number>
-      <text:list-level-style-number text:level="5" loext:num-list-format="%5%." style:num-suffix="." style:num-format="1">
-        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
-          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.5in" fo:text-indent="-0.25in" fo:margin-left="1.5in"/>
-        </style:list-level-properties>
-      </text:list-level-style-number>
-      <text:list-level-style-number text:level="6" loext:num-list-format="%6%." style:num-suffix="." style:num-format="1">
-        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
-          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="1.75in" fo:text-indent="-0.25in" fo:margin-left="1.75in"/>
-        </style:list-level-properties>
-      </text:list-level-style-number>
-      <text:list-level-style-number text:level="7" loext:num-list-format="%7%." style:num-suffix="." style:num-format="1">
-        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
-          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2in" fo:text-indent="-0.25in" fo:margin-left="2in"/>
-        </style:list-level-properties>
-      </text:list-level-style-number>
-      <text:list-level-style-number text:level="8" loext:num-list-format="%8%." style:num-suffix="." style:num-format="1">
-        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
-          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.25in" fo:text-indent="-0.25in" fo:margin-left="2.25in"/>
-        </style:list-level-properties>
-      </text:list-level-style-number>
-      <text:list-level-style-number text:level="9" loext:num-list-format="%9%." style:num-suffix="." style:num-format="1">
-        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
-          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.5in" fo:text-indent="-0.25in" fo:margin-left="2.5in"/>
-        </style:list-level-properties>
-      </text:list-level-style-number>
-      <text:list-level-style-number text:level="10" loext:num-list-format="%10%." style:num-suffix="." style:num-format="1">
-        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
-          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="2.75in" fo:text-indent="-0.25in" fo:margin-left="2.75in"/>
-        </style:list-level-properties>
-      </text:list-level-style-number>
-    </text:list-style>
     <text:notes-configuration text:note-class="footnote" style:num-format="1" text:start-value="0" text:footnotes-position="page" text:start-numbering-at="document"/>
     <text:notes-configuration text:note-class="endnote" style:num-format="i" text:start-value="0"/>
     <text:linenumbering-configuration text:number-lines="false" text:offset="0.1965in" style:num-format="1" text:number-position="left" text:increment="5"/>
