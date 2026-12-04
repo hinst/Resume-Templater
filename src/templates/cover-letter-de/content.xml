@@ -19,7 +19,7 @@
         <text:sequence-decl text:display-outline-level="0" text:name="Drawing"/>
         <text:sequence-decl text:display-outline-level="0" text:name="Figure"/>
       </text:sequence-decls>
-      <text:p text:style-name="Sender">${firstName} ${lastName}<text:line-break/>${city}, ${country}<text:line-break/>Telefon: ${phone}<text:line-break/>E-Mail: ${email}<text:line-break/>LinkedIn: <text:a xlink:type="simple" xlink:href="${linkedinUrl}" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link">${linkedinUrl}</text:a></text:p>
+      <text:p text:style-name="Sender">${firstName} ${lastName}<text:line-break/>${city}, ${country}<text:line-break/>Telefon: ${phone}<text:line-break/>E-Mail: ${email}<text:line-break/>LinkedIn: <text:a xlink:type="simple" xlink:href="${linkedinUrl}" text:style-name="Internet_20_link">${linkedinUrl}</text:a></text:p>
       <text:p text:style-name="Recipient">${companyName}<text:line-break/>z. Hd. ${recipientName}<text:line-break/>${companyStreet}<text:line-break/>${companyPostalCode} ${companyCity}</text:p>
       <text:p text:style-name="Date">${city}, ${date}</text:p>
       <text:p text:style-name="Subject">Bewerbung als ${jobTitle}</text:p>
