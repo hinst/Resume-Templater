@@ -2,7 +2,7 @@
 
 language: en
 companyName: Acme GmbH
-companyStreet: Beispielstraße 1
+companyStreet: ExampleStreet 1
 companyPostalCode: "10115"
 companyCity: Berlin
 recipientName: Hiring Team
