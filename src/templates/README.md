@@ -40,7 +40,7 @@ Both templates loop over the `bodyParagraphs` array from the job file body:
 
 ```xml
 <% it.bodyParagraphs.forEach(function (paragraph) { %>
-<text:p text:style-name="P1"><%= paragraph %></text:p>
+<text:p text:style-name="Body"><%= paragraph %></text:p>
 <% }) %>
 ```
 

@@ -5,11 +5,7 @@
     <style:font-face style:name="Liberation Serif" svg:font-family="'Liberation Serif'" style:font-family-generic="roman" style:font-pitch="variable"/>
     <style:font-face style:name="Tahoma" svg:font-family="Tahoma" style:font-family-generic="system" style:font-pitch="variable"/>
   </office:font-face-decls>
-  <office:automatic-styles>
-    <style:style style:name="P1" style:family="paragraph" style:parent-style-name="Body">
-      <style:paragraph-properties loext:paragraph-composer="false"/>
-    </style:style>
-  </office:automatic-styles>
+  <office:automatic-styles/>
   <office:body>
     <office:text>
       <text:sequence-decls>
@@ -25,7 +21,7 @@
       <text:p text:style-name="Subject">Application for the position of <%= it.jobTitle %></text:p>
       <text:p text:style-name="Body"><%= it.salutation %></text:p>
       <% it.bodyParagraphs.forEach(function (paragraph) { %>
-      <text:p text:style-name="P1"><%= paragraph %></text:p>
+      <text:p text:style-name="Body"><%= paragraph %></text:p>
       <% }) %>
       <text:p text:style-name="Closing">Best regards,</text:p>
       <text:p text:style-name="Signature"><%= it.firstName %> <%= it.lastName %></text:p>
