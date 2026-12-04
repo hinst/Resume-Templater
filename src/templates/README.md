@@ -39,14 +39,8 @@ Substitution is handled by `src/xmlTemplate.ts` (`renderTemplate`): values are
 XML-escaped (`& < > " '`), newlines become `<text:line-break/>`, and missing
 keys or malformed placeholders throw.
 
-Run the CLI with two data files — personal data (flat JSON) and target-job
-data (plain text with a SKILL.md-style `---`-fenced `key: value` header and a
-plain-text body whose blank-line separated paragraphs become
-`bodyParagraph1` … `bodyParagraph4`):
-`node dist/index.js examples/personal.example.json examples/job.example.txt`.
-Job data wins on overlapping keys. A required `language: de|en` header key
-selects the template, so exactly one cover letter is generated per run
-(the de template additionally needs the de-only address keys).
+See the [root README](../../README.md) for CLI usage and input file formats.
+The de template additionally needs the de-only address keys.
 
 **Important:** substitution is a plain-text scan and requires each `${...}` to
 be intact in the XML. Never re-save these templates in LibreOffice — it may
