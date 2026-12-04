@@ -6,7 +6,6 @@ companyStreet: Beispielstraße 1
 companyPostalCode: "10115"
 companyCity: Berlin
 recipientName: Frau Anna Schmidt
-date: 1. Januar 2026
 jobTitle: Senior Softwareentwickler (m/w/d)
 salutation: Sehr geehrte Frau Schmidt,
 ---

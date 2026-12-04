@@ -31,7 +31,7 @@ body-paragraph loop).
 | `<%= it.companyName %>`                                                         | Employer name                                 | ✓   | ✓   |
 | `<%= it.recipientName %>`                                                       | Contact person / team                         | ✓   | ✓   |
 | `<%= it.companyStreet %>` `<%= it.companyPostalCode %>` `<%= it.companyCity %>` | Employer address                              | ✓   | ✓   |
-| `<%= it.date %>`                                                                | Letter date, pre-formatted for the locale     | ✓   | ✓   |
+| `<%= it.date %>`                                                                | Localized date                                | ✓   | ✓   |
 | `<%= it.jobTitle %>`                                                            | Position (subject line is fixed per language) | ✓   | ✓   |
 | `<%= it.salutation %>`                                                          | Greeting line                                 | ✓   | ✓   |
 | `it.bodyParagraphs` (loop, see below)                                           | Body paragraphs, any number                   | ✓   | ✓   |

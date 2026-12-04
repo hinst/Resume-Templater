@@ -5,6 +5,8 @@
  * whitespace inside each paragraph collapsed to single spaces.
  * A blank line is one containing only spaces and tabs (or nothing).
  * A required `language: de|en` header key selects the template.
+ * The letter date is not part of the job file: it is always generated
+ * from the current date, so a `date` header key is rejected.
  */
 
 import { isBlankLine, isDigit, normalizeNewlines, splitWords, stripQuotes } from './string.js';
@@ -33,8 +35,8 @@ function isValidKey(key: string): boolean {
 
 /**
  * Parse a job text file into header fields and a body paragraph list.
- * Throws on malformed headers, duplicate keys, header `bodyParagraph*` keys,
- * and missing or invalid `language` values.
+ * Throws on malformed headers, duplicate keys, header `bodyParagraph*` and
+ * `date` keys, and missing or invalid `language` values.
  */
 export function parseJobText(text: string): JobData {
 	const lines = normalizeNewlines(text).split('\n');
@@ -68,6 +70,11 @@ export function parseJobText(text: string): JobData {
 		}
 		if (key.startsWith(BODY_PARAGRAPH_PREFIX)) {
 			throw new Error(`"${key}" must come from the file body, not the header`);
+		}
+		if (key === 'date') {
+			throw new Error(
+				'"date" is generated automatically from the current date; remove it from the header',
+			);
 		}
 		if (Object.hasOwn(fields, key)) {
 			throw new Error(`Duplicate header key: ${key}`);

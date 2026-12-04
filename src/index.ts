@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { formatLetterDate } from './date.js';
 import { type JobData, parseJobText } from './jobData.js';
 import { convertOdtToPdf, findLibreOffice } from './libreoffice.js';
 import { packOdt, type XmlTransform } from './odt.js';
@@ -68,12 +69,18 @@ function main(): void {
 		}
 		// `language` is a required template selector; remove it from the substitution data.
 		const language = job.fields.language;
+		if (language === undefined) {
+			// Unreachable: parseJobText validates the required language key.
+			throw new Error(`${jobFile}: missing required header key "language"`);
+		}
 		delete job.fields.language;
 		templates = [`cover-letter-${language}`];
 		const data: TemplateData = {
 			...loadData(personalFile),
 			...job.fields,
 			bodyParagraphs: job.bodyParagraphs,
+			// Always use the current date, formatted for the template language.
+			date: formatLetterDate(new Date(), language),
 		};
 		// Placeholders live in content.xml and styles.xml (LinkedIn footer).
 		transform = (fileName, xml) =>

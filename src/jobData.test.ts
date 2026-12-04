@@ -80,6 +80,13 @@ test('parseJobText rejects duplicate header keys', () => {
 	assert.throws(() => parseJobText('---\na: 1\na: 2\n---\n'), /Duplicate header key: a/);
 });
 
+test('parseJobText rejects a date header key (date is auto-generated)', () => {
+	assert.throws(
+		() => parseJobText('---\nlanguage: en\ndate: 1 January 2026\n---\n'),
+		(err) => err instanceof Error && err.message.includes('"date" is generated automatically'),
+	);
+});
+
 test('parseJobText rejects bodyParagraph keys in the header', () => {
 	assert.throws(
 		() => parseJobText('---\nbodyParagraph1: text\n---\n'),

@@ -6,7 +6,6 @@ companyStreet: ExampleStreet 1
 companyPostalCode: "10115"
 companyCity: Berlin
 recipientName: Hiring Team
-date: 1 January 2026
 jobTitle: Senior Software Engineer
 salutation: Dear Hiring Team,
 ---
