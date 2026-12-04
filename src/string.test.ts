@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import {
 	isBlankLine,
+	isDigit,
 	isSpaceOrTab,
 	isWhitespace,
 	normalizeNewlines,
@@ -31,12 +32,40 @@ test("isSpaceOrTab accepts only space and tab", () => {
 	assert.equal(isSpaceOrTab("  "), false);
 });
 
+test("isDigit accepts only ASCII digits", () => {
+	for (const char of "0123456789") {
+		assert.equal(isDigit(char), true);
+	}
+	for (const char of ["a", " ", "_", "\u0661", "", "12"]) {
+		assert.equal(isDigit(char), false);
+	}
+});
+
 test("isWhitespace matches any Unicode whitespace character", () => {
-	for (const char of [" ", "\t", "\n", "\r", "\v", "\f", "\u00a0", "\u2028", "\u2029", "\u3000"]) {
-		assert.equal(isWhitespace(char), true, `expected whitespace: ${JSON.stringify(char)}`);
+	for (const char of [
+		" ",
+		"\t",
+		"\n",
+		"\r",
+		"\v",
+		"\f",
+		"\u00a0",
+		"\u2028",
+		"\u2029",
+		"\u3000",
+	]) {
+		assert.equal(
+			isWhitespace(char),
+			true,
+			`expected whitespace: ${JSON.stringify(char)}`,
+		);
 	}
 	for (const char of ["a", "1", "_", "-", "\u200b"]) {
-		assert.equal(isWhitespace(char), false, `expected non-whitespace: ${JSON.stringify(char)}`);
+		assert.equal(
+			isWhitespace(char),
+			false,
+			`expected non-whitespace: ${JSON.stringify(char)}`,
+		);
 	}
 	assert.equal(isWhitespace(""), true); // "".trim() === ""
 });
@@ -57,12 +86,20 @@ test("isBlankLine rejects lines with any other character", () => {
 
 test("splitWords splits on whitespace runs and collapses them", () => {
 	assert.deepEqual(splitWords("one two three"), ["one", "two", "three"]);
-	assert.deepEqual(splitWords("  one \t two\n\nthree  "), ["one", "two", "three"]);
+	assert.deepEqual(splitWords("  one \t two\n\nthree  "), [
+		"one",
+		"two",
+		"three",
+	]);
 	assert.deepEqual(splitWords("one\ntwo"), ["one", "two"]);
 });
 
 test("splitWords handles Unicode whitespace", () => {
-	assert.deepEqual(splitWords("one\u00a0two\u3000three"), ["one", "two", "three"]);
+	assert.deepEqual(splitWords("one\u00a0two\u3000three"), [
+		"one",
+		"two",
+		"three",
+	]);
 });
 
 test("splitWords returns empty array for empty or whitespace-only input", () => {
@@ -82,7 +119,7 @@ test("stripQuotes removes one pair of matching surrounding quotes", () => {
 });
 
 test("stripQuotes removes only the outermost pair", () => {
-	assert.equal(stripQuotes('"\'hello\'"'), "'hello'");
+	assert.equal(stripQuotes("\"'hello'\""), "'hello'");
 	assert.equal(stripQuotes('""hello""'), '"hello"');
 });
 

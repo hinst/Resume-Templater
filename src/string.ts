@@ -1,5 +1,5 @@
 /**
- * General-purpose string helpers. All implementations are regex-free.
+ * General-purpose string helpers.
  */
 
 /** Normalize CRLF and lone CR line endings to LF. */
@@ -12,9 +12,14 @@ export function isSpaceOrTab(char: string): boolean {
 	return char === " " || char === "\t";
 }
 
-/** True if the character is any Unicode whitespace (equivalent to \s). */
+/** True if the character is any Unicode whitespace. */
 export function isWhitespace(char: string): boolean {
 	return char.trim() === "";
+}
+
+/** True if the character is an ASCII digit. */
+export function isDigit(char: string): boolean {
+	return char.length === 1 && char >= "0" && char <= "9";
 }
 
 /** True if the line contains only spaces and tabs (or is empty). */

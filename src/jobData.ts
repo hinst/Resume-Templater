@@ -1,12 +1,15 @@
 /**
  * Target-job data lives in a plain-text file with a SKILL.md-style header:
  * `---`-fenced `key: value` lines on top, plain-text body below. Blank-line
- * separated body paragraphs become `bodyParagraph1` … `bodyParagraphN`.
+ * separated body paragraphs become `bodyParagraph1` … `bodyParagraphN`,
+ * with whitespace inside each paragraph collapsed to single spaces.
+ * A blank line is one containing only spaces and tabs (or nothing).
  * An optional `language: de|en` header key selects the template.
  */
 
 import {
 	isBlankLine,
+	isDigit,
 	normalizeNewlines,
 	splitWords,
 	stripQuotes,
@@ -14,7 +17,7 @@ import {
 
 const BODY_PARAGRAPH_PREFIX = "bodyParagraph";
 
-/** Header keys must be non-empty and consist of [A-Za-z0-9_] only. */
+/** Header keys must be non-empty and contain only letters, digits, and underscores. */
 function isValidKey(key: string): boolean {
 	if (key.length === 0) {
 		return false;
@@ -22,8 +25,7 @@ function isValidKey(key: string): boolean {
 	for (const char of key) {
 		const isLetter =
 			(char >= "A" && char <= "Z") || (char >= "a" && char <= "z");
-		const isDigit = char >= "0" && char <= "9";
-		if (!isLetter && !isDigit && char !== "_") {
+		if (!isLetter && !isDigit(char) && char !== "_") {
 			return false;
 		}
 	}
@@ -38,9 +40,8 @@ function isBodyParagraphKey(key: string): boolean {
 	) {
 		return false;
 	}
-	for (let i = BODY_PARAGRAPH_PREFIX.length; i < key.length; i++) {
-		const char = key[i] as string;
-		if (char < "0" || char > "9") {
+	for (const char of key.slice(BODY_PARAGRAPH_PREFIX.length)) {
+		if (!isDigit(char)) {
 			return false;
 		}
 	}
@@ -91,8 +92,6 @@ export function parseJobText(text: string): Record<string, string> {
 		data[key] = stripQuotes(line.slice(colon + 1).trim());
 	}
 
-	// Group body lines into paragraphs separated by blank (space/tab-only)
-	// lines, collapsing all whitespace within each paragraph to single spaces.
 	const words: string[] = [];
 	let paragraphIndex = 0;
 	const flushParagraph = () => {
