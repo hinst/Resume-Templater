@@ -52,7 +52,7 @@ function main(): void {
 		console.log(USAGE);
 		return;
 	}
-	if (positionals.length > 2) {
+	if (positionals.length === 1 || positionals.length > 2) {
 		console.error(USAGE);
 		process.exit(1);
 	}
@@ -73,13 +73,9 @@ function main(): void {
 			templates = [`cover-letter-${language}`];
 		}
 		const data = { ...loadData(personalFile), ...job };
-		// Placeholders live in content.xml only; meta.xml mentions ${...}
-		// syntax in its description text.
+		// Placeholders live in content.xml only.
 		transform = (fileName, xml) => (fileName === 'content.xml' ? renderTemplate(xml, data) : xml);
 		console.log(`Substituting placeholders from ${personalFile} + ${jobFile}`);
-	} else if (personalFile || jobFile) {
-		console.error(USAGE);
-		process.exit(1);
 	} else {
 		console.log('No data files given; packing templates as-is.');
 	}
