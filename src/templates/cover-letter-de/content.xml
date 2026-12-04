@@ -6,30 +6,8 @@
     <style:font-face style:name="Tahoma" svg:font-family="Tahoma" style:font-family-generic="system" style:font-pitch="variable"/>
   </office:font-face-decls>
   <office:automatic-styles>
-    <style:style style:name="P1" style:family="paragraph" style:parent-style-name="Sender">
-      <style:text-properties fo:language="de" fo:country="DE" style:script-type="latin"/>
-    </style:style>
-    <style:style style:name="P2" style:family="paragraph" style:parent-style-name="Recipient">
-      <style:text-properties fo:language="de" fo:country="DE" style:script-type="latin"/>
-    </style:style>
-    <style:style style:name="P3" style:family="paragraph" style:parent-style-name="Date">
-      <style:text-properties fo:language="de" fo:country="DE" style:script-type="latin"/>
-    </style:style>
-    <style:style style:name="P4" style:family="paragraph" style:parent-style-name="Subject">
-      <style:text-properties fo:language="de" fo:country="DE" style:script-type="latin"/>
-    </style:style>
-    <style:style style:name="P5" style:family="paragraph" style:parent-style-name="Body">
-      <style:text-properties fo:language="de" fo:country="DE" style:script-type="latin"/>
-    </style:style>
-    <style:style style:name="P6" style:family="paragraph" style:parent-style-name="Body">
+    <style:style style:name="P1" style:family="paragraph" style:parent-style-name="Body">
       <style:paragraph-properties fo:text-align="start" style:justify-single-word="false" loext:paragraph-composer="false"/>
-      <style:text-properties fo:language="de" fo:country="DE" style:script-type="latin"/>
-    </style:style>
-    <style:style style:name="P7" style:family="paragraph" style:parent-style-name="Closing">
-      <style:text-properties fo:language="de" fo:country="DE" style:script-type="latin"/>
-    </style:style>
-    <style:style style:name="P8" style:family="paragraph" style:parent-style-name="Signature">
-      <style:text-properties fo:language="de" fo:country="DE" style:script-type="latin"/>
     </style:style>
   </office:automatic-styles>
   <office:body>
@@ -41,17 +19,17 @@
         <text:sequence-decl text:display-outline-level="0" text:name="Drawing"/>
         <text:sequence-decl text:display-outline-level="0" text:name="Figure"/>
       </text:sequence-decls>
-      <text:p text:style-name="P1">${firstName} ${lastName}<text:line-break/>${city}, ${country}<text:line-break/>Telefon: ${phone}<text:line-break/>E-Mail: ${email}<text:line-break/>LinkedIn: <text:a xlink:type="simple" xlink:href="${linkedinUrl}" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link">${linkedinUrl}</text:a></text:p>
-      <text:p text:style-name="P2">${companyName}<text:line-break/>z. Hd. ${recipientName}<text:line-break/>${companyStreet}<text:line-break/>${companyPostalCode} ${companyCity}</text:p>
-      <text:p text:style-name="P3">${city}, ${date}</text:p>
-      <text:p text:style-name="P4">Bewerbung als ${jobTitle}</text:p>
-      <text:p text:style-name="P5">${salutation}</text:p>
-      <text:p text:style-name="P6">${bodyParagraph1}</text:p>
-      <text:p text:style-name="P6">${bodyParagraph2}</text:p>
-      <text:p text:style-name="P6">${bodyParagraph3}</text:p>
-      <text:p text:style-name="P6">${bodyParagraph4}</text:p>
-      <text:p text:style-name="P7">Mit freundlichen Grüßen</text:p>
-      <text:p text:style-name="P8">${firstName} ${lastName}</text:p>
+      <text:p text:style-name="Sender">${firstName} ${lastName}<text:line-break/>${city}, ${country}<text:line-break/>Telefon: ${phone}<text:line-break/>E-Mail: ${email}<text:line-break/>LinkedIn: <text:a xlink:type="simple" xlink:href="${linkedinUrl}" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link">${linkedinUrl}</text:a></text:p>
+      <text:p text:style-name="Recipient">${companyName}<text:line-break/>z. Hd. ${recipientName}<text:line-break/>${companyStreet}<text:line-break/>${companyPostalCode} ${companyCity}</text:p>
+      <text:p text:style-name="Date">${city}, ${date}</text:p>
+      <text:p text:style-name="Subject">Bewerbung als ${jobTitle}</text:p>
+      <text:p text:style-name="Body">${salutation}</text:p>
+      <text:p text:style-name="P1">${bodyParagraph1}</text:p>
+      <text:p text:style-name="P1">${bodyParagraph2}</text:p>
+      <text:p text:style-name="P1">${bodyParagraph3}</text:p>
+      <text:p text:style-name="P1">${bodyParagraph4}</text:p>
+      <text:p text:style-name="Closing">Mit freundlichen Grüßen</text:p>
+      <text:p text:style-name="Signature">${firstName} ${lastName}</text:p>
     </office:text>
   </office:body>
 </office:document-content>
