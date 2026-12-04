@@ -2,9 +2,8 @@
 
 language: de
 companyName: Acme GmbH
-companyStreet: Beispielstraße 1
-companyPostalCode: "10115"
-companyCity: Berlin
+address1: Beispielstraße 1
+address2: 10115 Berlin
 recipientName: Frau Anna Schmidt
 jobTitle: Senior Softwareentwickler (m/w/d)
 salutation: Sehr geehrte Frau Schmidt,

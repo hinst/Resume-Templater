@@ -30,7 +30,7 @@ body-paragraph loop).
 | `<%= it.linkedinUrl %>`                                                         | LinkedIn profile (footer hyperlink + label)   | ✓   | ✓   |
 | `<%= it.companyName %>`                                                         | Employer name                                 | ✓   | ✓   |
 | `<%= it.recipientName %>`                                                       | Contact person / team                         | ✓   | ✓   |
-| `<%= it.companyStreet %>` `<%= it.companyPostalCode %>` `<%= it.companyCity %>` | Employer address                              | ✓   | ✓   |
+| `<%= it.address1 %>` `<%= it.address2 %>`                                       | Employer address (two lines)                  | ✓   | ✓   |
 | `<%= it.date %>`                                                                | Localized date                                | ✓   | ✓   |
 | `<%= it.jobTitle %>`                                                            | Position (subject line is fixed per language) | ✓   | ✓   |
 | `<%= it.salutation %>`                                                          | Greeting line                                 | ✓   | ✓   |

@@ -2,9 +2,8 @@
 
 language: en
 companyName: Acme GmbH
-companyStreet: ExampleStreet 1
-companyPostalCode: "10115"
-companyCity: Berlin
+address1: ExampleStreet 1
+address2: 10115 Berlin
 recipientName: Hiring Team
 jobTitle: Senior Software Engineer
 salutation: Dear Hiring Team,
