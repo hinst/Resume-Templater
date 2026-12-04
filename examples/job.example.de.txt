@@ -1,0 +1,20 @@
+---
+
+language: de
+companyName: Acme GmbH
+companyStreet: Beispielstraße 1
+companyPostalCode: "10115"
+companyCity: Berlin
+recipientName: Frau Anna Schmidt
+date: 1. Januar 2026
+jobTitle: Senior Softwareentwickler (m/w/d)
+salutation: Sehr geehrte Frau Schmidt,
+---
+
+hiermit bewerbe ich mich um die Stelle als Senior Softwareentwickler bei der Acme GmbH. Mit über acht Jahren Erfahrung im Backend- & Plattform-Engineering bin ich überzeugt, Ihr Team wirkungsvoll unterstützen zu können.
+
+In meiner aktuellen Position leite ich ein Team von fünf Entwicklern, das verteilte Systeme mit >1 Mio. Ereignissen pro Tag betreibt – mit Fokus auf Zuverlässigkeit und sauberem, gut getestetem Code.
+
+An der Acme GmbH reizt mich die Verbindung aus technischem Anspruch und einer starken Engineering-Kultur. Gerne bringe ich meine Erfahrung mit TypeScript, Node.js und "Developer Experience"-Tooling in Ihre Projekte ein.
+
+Über die Gelegenheit, mich Ihnen in einem persönlichen Gespräch vorzustellen, freue ich mich sehr. Vielen Dank für Ihre Zeit & Ihre Aufmerksamkeit.
