@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { type JobData, parseJobText } from './jobData.js';
-import { findLibreOffice } from './libreoffice.js';
+import { convertOdtToPdf, findLibreOffice } from './libreoffice.js';
 import { packOdt, type XmlTransform } from './odt.js';
 import { renderTemplate, type TemplateData } from './xmlTemplate.js';
 
@@ -83,13 +83,11 @@ function main(): void {
 		console.log('No data files given; packing templates as-is.');
 	}
 
-	const soffice = findLibreOffice();
-	if (soffice) {
-		console.log(`Found LibreOffice: ${soffice}`);
+	const libreOfficePath = findLibreOffice();
+	if (libreOfficePath) {
+		console.log(`Found LibreOffice: ${libreOfficePath}`);
 	} else {
-		console.warn(
-			'LibreOffice not detected (needed later for PDF export); continuing with ODT generation.',
-		);
+		console.warn('LibreOffice not detected; skipping PDF export (ODT only).');
 	}
 
 	// Templates live in src/templates, one level above both src/ and dist/
@@ -100,6 +98,11 @@ function main(): void {
 		const outFile = join(outputDir, `${name}.odt`);
 		packOdt(join(templatesDir, name), outFile, transform);
 		console.log(`Generated ${outFile}`);
+
+		if (libreOfficePath) {
+			const pdfFile = convertOdtToPdf(libreOfficePath, outFile, outputDir);
+			console.log(`Generated ${pdfFile}`);
+		}
 	}
 }
 
