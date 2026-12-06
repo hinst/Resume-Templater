@@ -12,18 +12,31 @@ import { renderTemplate, type TemplateData } from './xmlTemplate.js';
 
 const TEMPLATES = ['cover-letter-de', 'cover-letter-en'];
 
-/** Load a flat string-to-string JSON object for placeholder substitution. */
-function loadData(file: string): Record<string, string> {
+/**
+ * Load a JSON object for placeholder substitution. Values are strings or
+ * one-level objects of strings for localized fields (e.g. `country.en`).
+ */
+function loadData(file: string): Record<string, string | Record<string, string>> {
 	const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'));
 	if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
 		throw new Error(`Data file must be a JSON object: ${file}`);
 	}
-	const data: Record<string, string> = {};
+	const data: Record<string, string | Record<string, string>> = {};
 	for (const [key, value] of Object.entries(parsed)) {
-		if (typeof value !== 'string') {
-			throw new Error(`Value for "${key}" must be a string in ${file}`);
+		if (typeof value === 'string') {
+			data[key] = value;
+		} else if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+			const localized: Record<string, string> = {};
+			for (const [lang, text] of Object.entries(value)) {
+				if (typeof text !== 'string') {
+					throw new Error(`Value for "${key}.${lang}" must be a string in ${file}`);
+				}
+				localized[lang] = text;
+			}
+			data[key] = localized;
+		} else {
+			throw new Error(`Value for "${key}" must be a string or an object of strings in ${file}`);
 		}
-		data[key] = value;
 	}
 	return data;
 }

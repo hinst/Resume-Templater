@@ -47,8 +47,11 @@ function toOdfText(value: unknown): string {
 	return escapeXml(normalized).split('\n').join('<text:line-break/>');
 }
 
-/** Values available to templates: strings plus the body paragraph list. */
-export type TemplateData = Record<string, string | string[]>;
+/**
+ * Values available to templates: strings, localized string maps
+ * (e.g. `country.en` / `country.de`) and the body paragraph list.
+ */
+export type TemplateData = Record<string, string | string[] | Record<string, string>>;
 
 const eta = new Eta({
 	escapeFunction: toOdfText,

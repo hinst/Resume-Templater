@@ -15,7 +15,7 @@
         <text:sequence-decl text:display-outline-level="0" text:name="Drawing"/>
         <text:sequence-decl text:display-outline-level="0" text:name="Figure"/>
       </text:sequence-decls>
-      <text:p text:style-name="Sender"><%= it.firstName %> <%= it.lastName %><text:line-break/><%= it.city %>, <%= it.country %><text:line-break/>Telefon: <%= it.phone %><text:line-break/>E-Mail: <%= it.email %></text:p>
+      <text:p text:style-name="Sender"><%= it.firstName %> <%= it.lastName %><text:line-break/><%= it.city %>, <%= it.country.de %><text:line-break/>Telefon: <%= it.phone %><text:line-break/>E-Mail: <%= it.email %></text:p>
       <text:p text:style-name="Recipient"><%= it.companyName %><text:line-break/><%= it.recipientName %><% if (Object.hasOwn(it, 'address1')) { %><text:line-break/><%= it.address1 %><% } %><% if (Object.hasOwn(it, 'address2')) { %><text:line-break/><%= it.address2 %><% } %></text:p>
       <text:p text:style-name="Date"><%= it.date %></text:p>
       <text:p text:style-name="Subject">Bewerbung als <%= it.jobTitle %></text:p>

@@ -25,7 +25,7 @@ body-paragraph loop).
 | Placeholder                                | Meaning                                             | de  | en  |
 | ------------------------------------------ | --------------------------------------------------- | --- | --- |
 | `<%= it.firstName %>` `<%= it.lastName %>` | Sender name (header + signature)                    | ✓   | ✓   |
-| `<%= it.city %>` `<%= it.country %>`       | Sender location                                     | ✓   | ✓   |
+| `<%= it.city %>` `<%= it.country.de %>` / `<%= it.country.en %>` | Sender location (country name per language)         | ✓   | ✓   |
 | `<%= it.phone %>` `<%= it.email %>`        | Sender contact                                      | ✓   | ✓   |
 | `<%= it.linkedinUrl %>`                    | LinkedIn profile (footer hyperlink + label)         | ✓   | ✓   |
 | `<%= it.companyName %>`                    | Employer name                                       | ✓   | ✓   |
