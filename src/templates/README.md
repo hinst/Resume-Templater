@@ -24,7 +24,7 @@ body-paragraph loop).
 
 | Placeholder                                                      | Meaning                                             | de  | en  |
 | ---------------------------------------------------------------- | --------------------------------------------------- | --- | --- |
-| `<%= it.firstName %>` `<%= it.lastName %>`                       | Sender name (header + signature)                    | ✓   | ✓   |
+| `<%= it.firstName %>` `<%= it.lastName %>`                       | Sender name (header, signature, `meta.xml` title)   | ✓   | ✓   |
 | `<%= it.city %>` `<%= it.country.de %>` / `<%= it.country.en %>` | Sender location (country name per language)         | ✓   | ✓   |
 | `<%= it.phone %>` `<%= it.email %>`                              | Sender contact                                      | ✓   | ✓   |
 | `<%= it.linkedinUrl %>`                                          | LinkedIn profile (footer hyperlink + label)         | ✓   | ✓   |
@@ -54,11 +54,13 @@ its `<text:line-break/>`) when the key is absent:
 All other placeholders remain strict: a missing key throws.
 
 Fixed per-language text: subject prefix ("Bewerbung als" / "Application for
-the position of") and closing ("Mit freundlichen Grüßen" / "Best regards,").
+the position of"), closing ("Mit freundlichen Grüßen" / "Best regards,") and
+the document-title prefix in `meta.xml` ("Anschreiben -" / "Cover Letter -").
 
 Substitution is handled by `src/xmlTemplate.ts` (`renderTemplate`, backed by
-Eta) and applied to `content.xml` and `styles.xml` (the LinkedIn link lives
-in the master-page footer in `styles.xml`): interpolated values are XML-escaped (`& < > " '`), newlines become
+Eta) and applied to `content.xml`, `styles.xml` (the LinkedIn link lives
+in the master-page footer in `styles.xml`) and `meta.xml` (the document
+title shown by PDF viewers and browsers): interpolated values are XML-escaped (`& < > " '`), newlines become
 `<text:line-break/>`, and missing keys or malformed tags throw. Whitespace is
 preserved verbatim (`autoTrim: false`) because it is significant inside
 `<text:p>`.

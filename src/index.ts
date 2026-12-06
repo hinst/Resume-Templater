@@ -98,9 +98,11 @@ function main(): void {
 			// The letter date is always the current date.
 			date: formatLetterDate(new Date(), language),
 		};
-		// Placeholders live in content.xml and styles.xml (LinkedIn footer).
+		// Placeholders live in content.xml, styles.xml (LinkedIn footer) and meta.xml (title).
 		transform = (fileName, xml) =>
-			fileName === 'content.xml' || fileName === 'styles.xml' ? renderTemplate(xml, data) : xml;
+			fileName === 'content.xml' || fileName === 'styles.xml' || fileName === 'meta.xml'
+				? renderTemplate(xml, data)
+				: xml;
 		console.log(`Substituting placeholders from ${personalFile} + ${jobFile}`);
 	} else {
 		console.log('No data files given; packing templates as-is.');
