@@ -25,7 +25,7 @@ result is checked to fit on a single page — a cover letter longer than
 
 ## Input files
 
-- **Personal data** — JSON object of string values (`examples/personal.example.json`).
+- **Personal data** — JSON object of string or localized-string values (`examples/personal.example.json`).
   Localized fields such as `country` are objects with `en` / `de` string values,
   used as `it.country.en` / `it.country.de` in the matching template.
   Real data goes in `data/` (git-ignored); only `*.example.json` belongs in git.

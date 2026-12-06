@@ -8,25 +8,24 @@ import { formatLetterDate } from './date.js';
 import { type JobData, parseJobText } from './jobData.js';
 import { convertOdtToPdf, countPdfPages, findLibreOffice } from './libreoffice.js';
 import { packOdt, type XmlTransform } from './odt.js';
-import { renderTemplate, type TemplateData } from './xmlTemplate.js';
+import { type LocalizedString, renderTemplate, type TemplateData } from './xmlTemplate.js';
 
 const TEMPLATES = ['cover-letter-de', 'cover-letter-en'];
 
-/**
- * Load a JSON object for placeholder substitution. Values are strings or
- * one-level objects of strings for localized fields (e.g. `country.en`).
- */
-function loadData(file: string): Record<string, string | Record<string, string>> {
+type PersonalData = Record<string, string | LocalizedString>;
+
+/** Load and validate a personal-data JSON file. */
+function loadData(file: string): PersonalData {
 	const parsed: unknown = JSON.parse(readFileSync(file, 'utf8'));
 	if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
 		throw new Error(`Data file must be a JSON object: ${file}`);
 	}
-	const data: Record<string, string | Record<string, string>> = {};
+	const data: PersonalData = {};
 	for (const [key, value] of Object.entries(parsed)) {
 		if (typeof value === 'string') {
 			data[key] = value;
 		} else if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
-			const localized: Record<string, string> = {};
+			const localized: LocalizedString = {};
 			for (const [lang, text] of Object.entries(value)) {
 				if (typeof text !== 'string') {
 					throw new Error(`Value for "${key}.${lang}" must be a string in ${file}`);
