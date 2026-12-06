@@ -35,9 +35,7 @@ body-paragraph loop).
 | `<%= it.jobTitle %>`                       | Position (subject line is fixed per language)       | ✓   | ✓   |
 | `it.bodyParagraphs` (loop, see below)      | Body paragraphs, any number (first is the greeting) | ✓   | ✓   |
 
-Both templates loop over the `bodyParagraphs` array from the job file body.
-The greeting line ("Dear …" / "Sehr geehrte …") is simply the first body
-paragraph; there is no separate salutation placeholder:
+Both templates loop over the `bodyParagraphs` array from the job file body:
 
 ```xml
 <% it.bodyParagraphs.forEach(function (paragraph) { %>

@@ -25,7 +25,7 @@ the job file and generated letter there, not in the tool repository.
 	  strings (surrounding quotes are stripped).
 	- The body is only the middle of the letter: subject line, closing and
 	  signature come from the template. The greeting ("Dear …" / "Sehr geehrte
-	  …") is the first body paragraph; there is no `salutation` key.
+	  …") is the first body paragraph.
 	- Write the body in the selected language, tailored to the job ad and my
 	  background (see data/personal.json and my existing letters for reference).
 
