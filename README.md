@@ -18,8 +18,10 @@ lands next to it). Running without arguments packs the templates as-is
 (no substitution, for debugging); this mode always writes to `./output` and
 rejects `--output`.
 
-LibreOffice (Windows, standard install locations) is auto-detected for future
-PDF export; ODT generation works without it.
+LibreOffice (Windows, standard install locations) is auto-detected for
+PDF export; ODT generation works without it. When a PDF is exported, the
+result is checked to fit on a single page — a cover letter longer than
+1 page is rejected with a non-zero exit code (files are kept for inspection).
 
 ## Input files
 

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { formatLetterDate } from './date.js';
 import { type JobData, parseJobText } from './jobData.js';
-import { convertOdtToPdf, findLibreOffice } from './libreoffice.js';
+import { convertOdtToPdf, countPdfPages, findLibreOffice } from './libreoffice.js';
 import { packOdt, type XmlTransform } from './odt.js';
 import { renderTemplate, type TemplateData } from './xmlTemplate.js';
 
@@ -98,7 +98,7 @@ function main(): void {
 	if (libreOfficePath) {
 		console.log(`Found LibreOffice: ${libreOfficePath}`);
 	} else {
-		console.warn('LibreOffice not detected; skipping PDF export (ODT only).');
+		console.warn('LibreOffice not detected; skipping PDF export and page-count check (ODT only).');
 	}
 
 	// Templates live in src/templates, one level above both src/ and dist/
@@ -130,6 +130,14 @@ function main(): void {
 		if (libreOfficePath) {
 			const pdfFile = convertOdtToPdf(libreOfficePath, outFile, outputDir);
 			console.log(`Generated ${pdfFile}`);
+
+			// A cover letter must fit on a single page.
+			const pages = countPdfPages(pdfFile);
+			if (pages > 1) {
+				throw new Error(
+					`Cover letter is ${pages} pages long; it must fit on 1 page. Shorten the body text in the job file. Offending files: ${outFile}, ${pdfFile}`,
+				);
+			}
 		}
 	}
 }
