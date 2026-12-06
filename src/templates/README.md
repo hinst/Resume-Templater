@@ -22,21 +22,22 @@ Templates are rendered with [Eta](https://eta.js.org/): `<%= it.key %>`
 interpolates an escaped value, `<% ... %>` runs JavaScript (used for the
 body-paragraph loop).
 
-| Placeholder                                                                     | Meaning                                       | de  | en  |
-| ------------------------------------------------------------------------------- | --------------------------------------------- | --- | --- |
-| `<%= it.firstName %>` `<%= it.lastName %>`                                      | Sender name (header + signature)              | ✓   | ✓   |
-| `<%= it.city %>` `<%= it.country %>`                                            | Sender location                               | ✓   | ✓   |
-| `<%= it.phone %>` `<%= it.email %>`                                             | Sender contact                                | ✓   | ✓   |
-| `<%= it.linkedinUrl %>`                                                         | LinkedIn profile (footer hyperlink + label)   | ✓   | ✓   |
-| `<%= it.companyName %>`                                                         | Employer name                                 | ✓   | ✓   |
-| `<%= it.recipientName %>`                                                       | Contact person / team                         | ✓   | ✓   |
-| `<%= it.address1 %>` `<%= it.address2 %>`                                       | Employer address (two lines, **optional**)    | ✓   | ✓   |
-| `<%= it.date %>`                                                                | Localized date                                | ✓   | ✓   |
-| `<%= it.jobTitle %>`                                                            | Position (subject line is fixed per language) | ✓   | ✓   |
-| `<%= it.salutation %>`                                                          | Greeting line                                 | ✓   | ✓   |
-| `it.bodyParagraphs` (loop, see below)                                           | Body paragraphs, any number                   | ✓   | ✓   |
+| Placeholder                                | Meaning                                             | de  | en  |
+| ------------------------------------------ | --------------------------------------------------- | --- | --- |
+| `<%= it.firstName %>` `<%= it.lastName %>` | Sender name (header + signature)                    | ✓   | ✓   |
+| `<%= it.city %>` `<%= it.country %>`       | Sender location                                     | ✓   | ✓   |
+| `<%= it.phone %>` `<%= it.email %>`        | Sender contact                                      | ✓   | ✓   |
+| `<%= it.linkedinUrl %>`                    | LinkedIn profile (footer hyperlink + label)         | ✓   | ✓   |
+| `<%= it.companyName %>`                    | Employer name                                       | ✓   | ✓   |
+| `<%= it.recipientName %>`                  | Contact person / team                               | ✓   | ✓   |
+| `<%= it.address1 %>` `<%= it.address2 %>`  | Employer address (two lines, **optional**)          | ✓   | ✓   |
+| `<%= it.date %>`                           | Localized date                                      | ✓   | ✓   |
+| `<%= it.jobTitle %>`                       | Position (subject line is fixed per language)       | ✓   | ✓   |
+| `it.bodyParagraphs` (loop, see below)      | Body paragraphs, any number (first is the greeting) | ✓   | ✓   |
 
-Both templates loop over the `bodyParagraphs` array from the job file body:
+Both templates loop over the `bodyParagraphs` array from the job file body.
+The greeting line ("Dear …" / "Sehr geehrte …") is simply the first body
+paragraph; there is no separate salutation placeholder:
 
 ```xml
 <% it.bodyParagraphs.forEach(function (paragraph) { %>

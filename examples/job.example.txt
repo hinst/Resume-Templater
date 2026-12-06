@@ -6,8 +6,9 @@ address1: ExampleStreet 1
 address2: 10115 Berlin
 recipientName: Hiring Team
 jobTitle: Senior Software Engineer
-salutation: Dear Hiring Team,
 ---
+
+Dear Hiring Team,
 
 I am writing to apply for the Senior Software Engineer position at Acme GmbH. With over eight years of experience in backend & platform engineering, I am confident I can contribute to your team.
 

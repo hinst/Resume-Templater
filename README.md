@@ -29,7 +29,8 @@ result is checked to fit on a single page — a cover letter longer than
   Real data goes in `data/` (git-ignored); only `*.example.json` belongs in git.
 - **Job data** — plain text with a `---`-fenced `key: value` header and a body
   whose blank-line-separated paragraphs become the `bodyParagraphs` list that
-  templates loop over (`examples/job.example.txt`). A required `language: de|en`
+  templates loop over (`examples/job.example.txt`); the greeting line is the
+  first body paragraph. A required `language: de|en`
   header key picks the template. Job data wins on overlapping keys. The letter
   date is always the current date, formatted for the selected language
   (`1. Januar 2026` / `1 January 2026` style); a `date` header key is rejected.

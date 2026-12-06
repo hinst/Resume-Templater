@@ -6,8 +6,9 @@ address1: Beispielstraße 1
 address2: 10115 Berlin
 recipientName: Frau Anna Schmidt
 jobTitle: Senior Softwareentwickler (m/w/d)
-salutation: Sehr geehrte Frau Schmidt,
 ---
+
+Sehr geehrte Frau Schmidt,
 
 hiermit bewerbe ich mich um die Stelle als Senior Softwareentwickler bei der Acme GmbH. Mit über acht Jahren Erfahrung im Backend- & Plattform-Engineering bin ich überzeugt, Ihr Team wirkungsvoll unterstützen zu können.
 
