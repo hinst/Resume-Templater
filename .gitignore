@@ -4,6 +4,6 @@ output/
 *.log
 .pi/
 
-# Real (personal) data files — only *.example.json belongs in git
+# Real (personal) data files — only *.example.* files belong in git
 data/
 *.local.json

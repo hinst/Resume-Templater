@@ -1,8 +1,9 @@
 # Resume Templater
 
-CLI that generates cover letters as `.odt` files from unpacked ODT templates
-(plain XML, Git-friendly) and two data files. German (`de`) and English (`en`)
-templates are included; the `language` key selects exactly one per run.
+CLI that generates cover letters and resumes as `.odt` files from unpacked ODT
+templates (plain XML, Git-friendly) and data files. German (`de`) and English
+(`en`) cover-letter templates are included; the `language` key selects exactly
+one per run. The resume template (`resume-en`) is driven by a single YAML file.
 
 ## Quick start
 
@@ -10,20 +11,24 @@ templates are included; the `language` key selects exactly one per run.
 npm install
 npm run build
 node dist/index.js examples/personal.example.json examples/job.example.txt
+node dist/index.js resume examples/resume.example.yaml
 ```
 
-Output is written to `output/cover-letter-<language>.odt`. Use `-o <path>` /
+Output is written to `output/cover-letter-<language>.odt` /
+`output/resume-<language>.odt`. Use `-o <path>` /
 `--output <path>` to set the output `.odt` file path (the PDF, if exported,
-lands next to it). Running without arguments packs the templates as-is
-(no substitution, for debugging); this mode always writes to `./output` and
-rejects `--output`.
+lands next to it). Data files are required; running without them prints the
+usage text.
 
 LibreOffice (Windows, standard install locations) is auto-detected for
 PDF export; ODT generation works without it. When a PDF is exported, the
-result is checked to fit on a single page — a cover letter longer than
-1 page is rejected with a non-zero exit code (files are kept for inspection).
+result is checked for length — a cover letter must fit on 1 page, a resume
+on 2 pages (page 2 starts at the Education section). Longer documents are
+rejected with a non-zero exit code (files are kept for inspection).
 
 ## Input files
+
+Cover letters take two files:
 
 - **Personal data** — JSON object of string or localized-string values (`examples/personal.example.json`).
   Localized fields such as `country` are objects with `en` / `de` string values,
@@ -36,6 +41,17 @@ result is checked to fit on a single page — a cover letter longer than
   header key picks the template. Job data wins on overlapping keys. The letter
   date is always the current date, formatted for the selected language
   (`1. Januar 2026` / `1 January 2026` style); a `date` header key is rejected.
+
+Resumes take one file (`resume-templater resume <resume.yaml>`):
+
+- **Resume data** — YAML file (`examples/resume.example.yaml`) with contact
+  fields plus lists for `highlights`, `experience` (rendered as a table with
+  one header row and one responsibilities row per entry), `education` and
+  `languages` (tables), and `skillSections` (headed bullet lists, nestable up
+  to 3 levels). `language: en` selects the template. Runs of whitespace in
+  bullet text collapse to single spaces; bare `http(s)://` URLs become
+  hyperlinks. Quote YAML strings containing `": "`. Real data goes in `data/`
+  (git-ignored); only `*.example.*` files belong in git.
 
 ## Scripts
 

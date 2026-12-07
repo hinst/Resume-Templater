@@ -51,9 +51,11 @@ export type LocalizedString = Record<string, string>;
 
 /**
  * Values available to templates: strings, localized string maps
- * (e.g. `country.en` / `country.de`) and the body paragraph list.
+ * (e.g. `country.en` / `country.de`), lists (cover-letter body paragraphs)
+ * and nested structures (resume tables and bullet trees). Nested values
+ * are validated up front by the data parsers, not by the proxy below.
  */
-export type TemplateData = Record<string, string | string[] | LocalizedString>;
+export type TemplateData = Record<string, unknown>;
 
 const eta = new Eta({
 	escapeFunction: toOdfText,

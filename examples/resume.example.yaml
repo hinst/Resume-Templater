@@ -1,0 +1,81 @@
+# Resume data for the resume-en template.
+# Real data goes in data/ (git-ignored); only *.example.yaml belongs in git.
+# Bullet text: runs of whitespace collapse to single spaces; bare http(s)
+# URLs become hyperlinks. Bullets may nest up to 3 levels via `text` + `items`.
+# Quote any string containing ": " (YAML would read it as a mapping).
+
+language: en
+
+firstName: Erika
+lastName: Mustermann
+headline: Frontend Developer
+phone: +49 30 1234567
+email: erika@example.com
+city: Berlin
+country: Germany
+workPermit: EU citizen # optional
+linkedinUrl: https://www.linkedin.com/in/erika-mustermann
+githubUrl: https://github.com/erika-mustermann # optional
+
+highlights:
+  - 6+ years building accessible web interfaces for e-commerce
+  - "Design systems: component libraries, style guides, design tokens"
+  - Mentoring junior developers and running frontend guild meetings
+
+experience:
+  - period: 2021.03 – present
+    company: Schaufenster GmbH
+    role: Frontend Developer
+    stack: TypeScript, React
+    project: Online shop for a fashion retail chain # optional
+    responsibilities:
+      - Rebuilding the checkout flow as a single-page application
+      - Cutting page load time in half via code splitting and lazy-loaded images
+      - "Accessibility: keyboard navigation and screen-reader support (WCAG 2.1 AA)"
+  - period: 2017.06 – 2021.02
+    company: Regenschirm AG
+    role: Junior Web Developer
+    stack: JavaScript, Vue.js
+    project: Weather dashboard for private customers
+    responsibilities:
+      - Building interactive charts for historical weather data
+      - Writing unit tests for the shared component library
+
+education:
+  - period: 2013 – 2017
+    institution: Hochschule Musterstadt
+    degree: Media Informatics, Bachelor's degree
+
+languages:
+  - name: German
+    level: Native
+  - name: English
+    level: Fluent
+  - name: Spanish
+    level: Intermediate
+
+skillSections:
+  - heading: Frontend Development
+    items:
+      - text: TypeScript and JavaScript
+        items:
+          - "React: hooks, context, performance profiling"
+          - "Testing: Vitest, Playwright"
+      - text: Styling
+        items:
+          - "CSS: grid, flexbox, container queries"
+          - text: Design tokens
+            items:
+              - "Theming: light and dark modes"
+      - "HTML: semantic markup, ARIA"
+  - heading: Tools & Workflow
+    items:
+      - "Git: feature branches, pull request reviews"
+      - "Figma: reading design specs, exporting assets"
+      - "Bundlers: Vite, esbuild"
+  - heading: Miscellaneous
+    items:
+      - text: Conference talks on web accessibility
+        items:
+          - "Slides: https://example.com/a11y-talks"
+      - "Volunteering: teaching HTML basics at a local coding club"

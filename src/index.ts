@@ -8,9 +8,8 @@ import { formatLetterDate } from './date.js';
 import { type JobData, parseJobText } from './jobData.js';
 import { convertOdtToPdf, countPdfPages, findLibreOffice } from './libreoffice.js';
 import { packOdt, type XmlTransform } from './odt.js';
+import { parseResumeYaml } from './resumeData.js';
 import { type LocalizedString, renderTemplate, type TemplateData } from './xmlTemplate.js';
-
-const TEMPLATES = ['cover-letter-de', 'cover-letter-en'];
 
 type PersonalData = Record<string, string | LocalizedString>;
 
@@ -42,9 +41,9 @@ function loadData(file: string): PersonalData {
 
 const USAGE =
 	'Usage: resume-templater <personal.json> <job.txt> [-o <output.odt>]\n' +
-	'  -o, --output  Output .odt file path (requires data files).\n' +
-	'                Defaults to output/cover-letter-<language>.odt in the current directory.\n' +
-	'                Without data files (debug packing) output always goes to ./output.';
+	'       resume-templater resume <resume.yaml> [-o <output.odt>]\n' +
+	'  -o, --output  Output .odt file path.\n' +
+	'                Defaults to output/<template-name>.odt in the current directory.';
 
 function parseCliArgs() {
 	try {
@@ -70,14 +69,35 @@ function main(): void {
 		console.log(USAGE);
 		return;
 	}
-	if (positionals.length === 1 || positionals.length > 2) {
+	if (positionals.length !== 2) {
 		console.error(USAGE);
 		process.exit(1);
 	}
-	const [personalFile, jobFile] = positionals;
-	let transform: XmlTransform | undefined;
-	let templates = TEMPLATES;
-	if (personalFile && jobFile) {
+	const [firstArg, secondArg] = positionals as [string, string];
+	let transform: XmlTransform;
+	let templateName: string;
+	// A cover letter must fit on 1 page; a resume on 2 (page 2 starts at Education).
+	let maxPages = 1;
+	let documentKind = 'Cover letter';
+	if (firstArg === 'resume') {
+		const resumeFile = secondArg;
+		let resume: ReturnType<typeof parseResumeYaml>;
+		try {
+			resume = parseResumeYaml(readFileSync(resumeFile, 'utf8'));
+		} catch (err) {
+			throw new Error(`${resumeFile}: ${(err as Error).message}`);
+		}
+		templateName = `resume-${resume.language}`;
+		maxPages = 2;
+		documentKind = 'Resume';
+		// `language` only selects the template; it is not a placeholder.
+		const { language: _language, ...data } = resume;
+		transform = (fileName, xml) =>
+			fileName === 'content.xml' || fileName === 'meta.xml' ? renderTemplate(xml, data) : xml;
+		console.log(`Substituting placeholders from ${resumeFile}`);
+	} else {
+		const personalFile = firstArg;
+		const jobFile = secondArg;
 		let job: JobData;
 		try {
 			job = parseJobText(readFileSync(jobFile, 'utf8'));
@@ -90,7 +110,7 @@ function main(): void {
 			throw new Error(`${jobFile}: missing required header key "language"`);
 		}
 		delete job.fields.language;
-		templates = [`cover-letter-${language}`];
+		templateName = `cover-letter-${language}`;
 		const data: TemplateData = {
 			...loadData(personalFile),
 			...job.fields,
@@ -104,8 +124,6 @@ function main(): void {
 				? renderTemplate(xml, data)
 				: xml;
 		console.log(`Substituting placeholders from ${personalFile} + ${jobFile}`);
-	} else {
-		console.log('No data files given; packing templates as-is.');
 	}
 
 	const libreOfficePath = findLibreOffice();
@@ -118,40 +136,35 @@ function main(): void {
 	// Templates live in src/templates, one level above both src/ and dist/
 	const templatesDir = fileURLToPath(new URL('../src/templates/', import.meta.url));
 
-	// --output names a single .odt file and only applies when data files select
-	// exactly one template. Debug packing (no data files) always uses ./output.
+	// --output names the single .odt file; otherwise it is named after the template.
 	const outputArg = values.output;
-	let outputDir = join(process.cwd(), 'output');
-	let singleOutFile: string | undefined;
+	let outFile: string;
+	let outputDir: string;
 	if (outputArg !== undefined) {
-		if (templates.length !== 1) {
-			console.error('--output requires data files; debug packing always writes to ./output.');
-			process.exit(1);
-		}
 		if (extname(outputArg).toLowerCase() !== '.odt') {
 			console.error(`Output file must have an .odt extension: ${outputArg}`);
 			process.exit(1);
 		}
-		singleOutFile = resolve(outputArg);
-		outputDir = dirname(singleOutFile);
+		outFile = resolve(outputArg);
+		outputDir = dirname(outFile);
+	} else {
+		outputDir = join(process.cwd(), 'output');
+		outFile = join(outputDir, `${templateName}.odt`);
 	}
 
-	for (const name of templates) {
-		const outFile = singleOutFile ?? join(outputDir, `${name}.odt`);
-		packOdt(join(templatesDir, name), outFile, transform);
-		console.log(`Generated ${outFile}`);
+	packOdt(join(templatesDir, templateName), outFile, transform);
+	console.log(`Generated ${outFile}`);
 
-		if (libreOfficePath) {
-			const pdfFile = convertOdtToPdf(libreOfficePath, outFile, outputDir);
-			console.log(`Generated ${pdfFile}`);
+	if (libreOfficePath) {
+		const pdfFile = convertOdtToPdf(libreOfficePath, outFile, outputDir);
+		console.log(`Generated ${pdfFile}`);
 
-			// A cover letter must fit on a single page.
-			const pages = countPdfPages(pdfFile);
-			if (pages > 1) {
-				throw new Error(
-					`Cover letter is ${pages} pages long; it must fit on 1 page. Shorten the body text in the job file. Offending files: ${outFile}, ${pdfFile}`,
-				);
-			}
+		// A cover letter must fit on a single page; a resume on two.
+		const pages = countPdfPages(pdfFile);
+		if (pages > maxPages) {
+			throw new Error(
+				`${documentKind} is ${pages} pages long; it must fit on ${maxPages === 1 ? '1 page' : `${maxPages} pages`}. Shorten the content in the data file. Offending files: ${outFile}, ${pdfFile}`,
+			);
 		}
 	}
 }

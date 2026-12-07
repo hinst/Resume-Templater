@@ -1,4 +1,4 @@
-# Cover Letter Templates
+# Cover Letter & Resume Templates
 
 Unpacked ODT packages (plain XML, no ZIP) so Git diffs stay readable.
 To produce a valid `.odt`, zip the folder contents with `mimetype` as the
@@ -8,6 +8,8 @@ To produce a valid `.odt`, zip the folder contents with `mimetype` as the
 
 - `cover-letter-de/` — German cover letter (DIN-5008-style layout, de-DE language)
 - `cover-letter-en/` — English cover letter
+- `resume-en/` — English resume (2 pages: profile/highlights/experience, then
+  education/languages/skills; the Education heading forces the page break)
 
 Each package contains: `mimetype`, `content.xml`, `styles.xml`, `meta.xml`,
 `META-INF/manifest.xml`. Personal data, thumbnails, editor settings and
@@ -21,6 +23,8 @@ line, because whitespace there is significant in ODF.
 Templates are rendered with [Eta](https://eta.js.org/): `<%= it.key %>`
 interpolates an escaped value, `<% ... %>` runs JavaScript (used for the
 body-paragraph loop).
+
+### Cover letters
 
 | Placeholder                                                      | Meaning                                             | de  | en  |
 | ---------------------------------------------------------------- | --------------------------------------------------- | --- | --- |
@@ -57,9 +61,40 @@ Fixed per-language text: subject prefix ("Bewerbung als" / "Application for
 the position of"), closing ("Mit freundlichen Grüßen" / "Best regards,") and
 the document-title prefix in `meta.xml` ("Anschreiben -" / "Cover Letter -").
 
+### Resume (`resume-en`)
+
+Driven by one YAML file, parsed and validated by `src/resumeData.ts`
+(`parseResumeYaml`); see `examples/resume.example.yaml` for the full schema.
+The photo from the source document was removed as personal data.
+
+| Placeholder / loop                           | Meaning                                                                                                                              |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `it.firstName` `it.lastName`                 | Name (upper-cased heading, `meta.xml` title "Resume - …")                                                                            |
+| `it.headline`                                | Professional title under the name                                                                                                    |
+| `it.phone` `it.email` `it.city` `it.country` | Contact bullet list (email is a `mailto:` link)                                                                                      |
+| `it.workPermit` `it.githubUrl`               | Optional contact bullets (skipped when absent)                                                                                       |
+| `it.linkedinUrl`                             | LinkedIn bullet (hyperlink + label)                                                                                                  |
+| `it.highlights` (loop)                       | Highlights bullet list                                                                                                               |
+| `it.experience` (loop)                       | 4-column table: period/company/role/stack header row + details row with optional `Project: …`, `Responsibilities:` and a bullet list |
+| `it.education` (loop)                        | 2-column table: period/institution row + degree row                                                                                  |
+| `it.languages` (loop)                        | 2-column table: name/level row                                                                                                       |
+| `it.skillSections` (loop)                    | Section heading + bullet list per section                                                                                            |
+
+Bullet text arrives pre-split into `segments` (plain text and hyperlinks):
+`parseResumeYaml` collapses whitespace and turns bare `http(s)://` words into
+link segments. The template defines two Eta helper functions: `renderInline`
+(emits segments, wrapping URLs in `<text:a>`) and `renderBullets` (emits
+`<text:list>` recursively for nested `items`, max 3 levels). Experience
+responsibilities use the `ExperienceBulletList` style (tighter indent inside
+table cells); all other bullets use `BulletList`.
+
+Fixed text: section headings Highlights / Professional Experience / Education
+/ Languages, contact labels and the `Project:` / `Responsibilities:` labels.
+Skill-section headings come from the data.
+
 Substitution is handled by `src/xmlTemplate.ts` (`renderTemplate`, backed by
-Eta) and applied to `content.xml`, `styles.xml` (the LinkedIn link lives
-in the master-page footer in `styles.xml`) and `meta.xml` (the document
+Eta) and applied to `content.xml`, `styles.xml` (the cover-letter LinkedIn link
+lives in the master-page footer in `styles.xml`) and `meta.xml` (the document
 title shown by PDF viewers and browsers): interpolated values are XML-escaped (`& < > " '`), newlines become
 `<text:line-break/>`, and missing keys or malformed tags throw. Whitespace is
 preserved verbatim (`autoTrim: false`) because it is significant inside

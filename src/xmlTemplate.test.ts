@@ -97,3 +97,14 @@ test('renderTemplate passes text without tags through unchanged', () => {
 test('renderTemplate keeps whitespace around inline tags intact', () => {
 	assert.equal(renderTemplate('<p>a <%= it.x %> b</p>', { x: 'X' }), '<p>a X b</p>');
 });
+
+test('renderTemplate supports recursive helper functions (resume bullet trees)', () => {
+	const tpl =
+		'<% function list(items) { %><text:list><% items.forEach(function (item) { %><text:list-item><text:p><%= item.text %></text:p><% if (item.items) { list(item.items) } %></text:list-item><% }) %></text:list><% } %><% list(it.items) %>';
+	assert.equal(
+		renderTemplate(tpl, {
+			items: [{ text: 'a', items: [{ text: 'b' }] }, { text: 'c' }],
+		}),
+		'<text:list><text:list-item><text:p>a</text:p><text:list><text:list-item><text:p>b</text:p></text:list-item></text:list></text:list-item><text:list-item><text:p>c</text:p></text:list-item></text:list>',
+	);
+});
