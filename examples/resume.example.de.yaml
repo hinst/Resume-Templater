@@ -1,8 +1,5 @@
 # Resume data for the resume-de template (German).
-# Real data goes in data/ (git-ignored); only *.example.yaml belongs in git.
-# Bullet text: runs of whitespace collapse to single spaces; bare http(s)
-# URLs become hyperlinks. Bullets may nest up to 3 levels via `text` + `items`.
-# Quote any string containing ": " (YAML would read it as a mapping).
+# Format notes: see resume.example.yaml.
 
 language: de
 
@@ -14,9 +11,7 @@ email: erika@example.com
 city: Berlin
 country: Deutschland
 workPermit: EU-Bürgerin # optional
-# Photo: JPEG or PNG, relative to this YAML file (or absolute). Shown on
-# page 1, scaled to fit a ~1.5in square at the right margin. Optional.
-photo: photo.example.png
+photo: photo.example.png # optional
 linkedinUrl: https://www.linkedin.com/in/erika-mustermann
 githubUrl: https://github.com/erika-mustermann # optional
 
