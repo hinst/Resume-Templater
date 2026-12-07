@@ -1,0 +1,84 @@
+# Resume data for the resume-de template (German).
+# Real data goes in data/ (git-ignored); only *.example.yaml belongs in git.
+# Bullet text: runs of whitespace collapse to single spaces; bare http(s)
+# URLs become hyperlinks. Bullets may nest up to 3 levels via `text` + `items`.
+# Quote any string containing ": " (YAML would read it as a mapping).
+
+language: de
+
+firstName: Erika
+lastName: Mustermann
+headline: Frontend-Entwicklerin
+phone: +49 30 1234567
+email: erika@example.com
+city: Berlin
+country: Deutschland
+workPermit: EU-Bürgerin # optional
+# Photo: JPEG or PNG, relative to this YAML file (or absolute). Shown on
+# page 1, scaled to fit a ~1.5in square at the right margin. Optional.
+photo: photo.example.png
+linkedinUrl: https://www.linkedin.com/in/erika-mustermann
+githubUrl: https://github.com/erika-mustermann # optional
+
+highlights:
+  - Über 6 Jahre Erfahrung in der Entwicklung barrierefreier Web-Oberflächen für E-Commerce
+  - "Designsysteme: Komponentenbibliotheken, Styleguides, Design-Tokens"
+  - Mentoring von Junior-Entwicklern und Leitung der Frontend-Gilde
+
+experience:
+  - period: 2021.03 – heute
+    company: Schaufenster GmbH
+    role: Frontend-Entwicklerin
+    stack: TypeScript, React
+    project: Online-Shop für eine Modehandelskette # optional
+    responsibilities:
+      - Neuaufbau des Checkout-Prozesses als Single-Page-Application
+      - Halbierung der Ladezeiten durch Code-Splitting und verzögert geladene Bilder
+      - "Barrierefreiheit: Tastaturnavigation und Screenreader-Unterstützung (WCAG 2.1 AA)"
+  - period: 2017.06 – 2021.02
+    company: Regenschirm AG
+    role: Junior-Webentwicklerin
+    stack: JavaScript, Vue.js
+    project: Wetter-Dashboard für Privatkunden
+    responsibilities:
+      - Entwicklung interaktiver Diagramme für historische Wetterdaten
+      - Schreiben von Unit-Tests für die gemeinsame Komponentenbibliothek
+
+education:
+  - period: 2013 – 2017
+    institution: Hochschule Musterstadt
+    degree: Medieninformatik, Bachelorabschluss
+
+languages:
+  - name: Deutsch
+    level: Muttersprache
+  - name: Englisch
+    level: Fließend
+  - name: Spanisch
+    level: Grundkenntnisse
+
+skillSections:
+  - heading: Frontend-Entwicklung
+    items:
+      - text: TypeScript und JavaScript
+        items:
+          - "React: Hooks, Context, Performance-Profiling"
+          - "Testing: Vitest, Playwright"
+      - text: Styling
+        items:
+          - "CSS: Grid, Flexbox, Container Queries"
+          - text: Design-Tokens
+            items:
+              - "Theming: helle und dunkle Modi"
+      - "HTML: semantisches Markup, ARIA"
+  - heading: Tools & Workflow
+    items:
+      - "Git: Feature-Branches, Pull-Request-Reviews"
+      - "Figma: Design-Spezifikationen lesen, Assets exportieren"
+      - "Bundler: Vite, esbuild"
+  - heading: Sonstiges
+    items:
+      - text: Konferenzvorträge über Web-Barrierefreiheit
+        items:
+          - "Folien: https://example.com/a11y-talks"
+      - "Ehrenamt: HTML-Grundlagen in einem lokalen Coding-Club unterrichten"

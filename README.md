@@ -2,8 +2,8 @@
 
 CLI that generates cover letters and resumes as `.odt` files from unpacked ODT
 templates (plain XML, Git-friendly) and data files. German (`de`) and English
-(`en`) cover-letter templates are included; the `language` key selects exactly
-one per run. The resume template (`resume-en`) is driven by a single YAML file.
+(`en`) cover-letter and resume templates are included; the `language` key
+selects exactly one per run. Resume templates are driven by a single YAML file.
 
 ## Quick start
 
@@ -12,6 +12,7 @@ npm install
 npm run build
 node dist/index.js examples/personal.example.json examples/job.example.txt
 node dist/index.js resume examples/resume.example.yaml
+node dist/index.js resume examples/resume.example.de.yaml
 ```
 
 Output is written to `output/cover-letter-<language>.odt` /
@@ -44,11 +45,12 @@ Cover letters take two files:
 
 Resumes take one file (`resume-templater resume <resume.yaml>`):
 
-- **Resume data** — YAML file (`examples/resume.example.yaml`) with contact
+- **Resume data** — YAML file (`examples/resume.example.yaml`,
+  `examples/resume.example.de.yaml`) with contact
   fields plus lists for `highlights`, `experience` (rendered as a table with
   one header row and one responsibilities row per entry), `education` and
   `languages` (tables), and `skillSections` (headed bullet lists, nestable up
-  to 3 levels). `language: en` selects the template. An optional `photo` key
+  to 3 levels). `language: de|en` selects the template. An optional `photo` key
   points to a JPEG or PNG (path relative to the YAML file or absolute); it is
   embedded on page 1, scaled to fit a ~1.5in square at the right margin
   (aspect ratio preserved, right-aligned). Runs of whitespace in

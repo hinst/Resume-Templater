@@ -124,10 +124,15 @@ test('parseResumeYaml rejects empty lists and empty strings', () => {
 	);
 });
 
+test('parseResumeYaml accepts German resumes', () => {
+	const data = parseResumeYaml(MINIMAL.replace('language: en', 'language: de'));
+	assert.equal(data.language, 'de');
+});
+
 test('parseResumeYaml rejects unsupported languages', () => {
 	assert.throws(
-		() => parseResumeYaml(MINIMAL.replace('language: en', 'language: de')),
-		messageContains('unsupported language "de"'),
+		() => parseResumeYaml(MINIMAL.replace('language: en', 'language: fr')),
+		messageContains('unsupported language "fr"'),
 	);
 });
 

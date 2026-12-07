@@ -8,8 +8,11 @@ To produce a valid `.odt`, zip the folder contents with `mimetype` as the
 
 - `cover-letter-de/` — German cover letter (DIN-5008-style layout, de-DE language)
 - `cover-letter-en/` — English cover letter
-- `resume-en/` — English resume (2 pages: profile/highlights/experience, then
-  education/languages/skills; the Education heading forces the page break)
+- `resume-de/` — German resume (de-DE language, same layout as `resume-en`)
+- `resume-en/` — English resume
+
+Resumes span 2 pages: profile/highlights/experience, then education/languages/
+skills; the Education (Studium) heading forces the page break.
 
 Each package contains: `mimetype`, `content.xml`, `styles.xml`, `meta.xml`,
 `META-INF/manifest.xml`. Personal data, thumbnails, editor settings and
@@ -61,14 +64,14 @@ Fixed per-language text: subject prefix ("Bewerbung als" / "Application for
 the position of"), closing ("Mit freundlichen Grüßen" / "Best regards,") and
 the document-title prefix in `meta.xml` ("Anschreiben -" / "Cover Letter -").
 
-### Resume (`resume-en`)
+### Resumes (`resume-de`, `resume-en`)
 
 Driven by one YAML file, parsed and validated by `src/resumeData.ts`
 (`parseResumeYaml`); see `examples/resume.example.yaml` for the full schema.
 
 | Placeholder / loop                           | Meaning                                                                                                                              |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `it.firstName` `it.lastName`                 | Name (upper-cased heading, `meta.xml` title "Resume - …")                                                                            |
+| `it.firstName` `it.lastName`                 | Name (upper-cased heading, `meta.xml` title "Lebenslauf - …" / "Resume - …")                                                         |
 | `it.headline`                                | Professional title under the name                                                                                                    |
 | `it.phone` `it.email` `it.city` `it.country` | Contact bullet list (email is a `mailto:` link)                                                                                      |
 | `it.workPermit` `it.githubUrl`               | Optional contact bullets (skipped when absent)                                                                                       |
@@ -88,9 +91,13 @@ link segments. The template defines two Eta helper functions: `renderInline`
 responsibilities use the `ExperienceBulletList` style (tighter indent inside
 table cells); all other bullets use `BulletList`.
 
-Fixed text: section headings Highlights / Professional Experience / Education
-/ Languages, contact labels and the `Project:` / `Responsibilities:` labels.
-Skill-section headings come from the data.
+Fixed per-language text: section headings (Kurzprofil / Berufserfahrung /
+Studium / Sprachen vs. Highlights / Professional Experience / Education /
+Languages), contact labels (Telefon / E-Mail / Wohnort / Aufenthaltstitel vs.
+Phone / Email / Location / Work permit) and the `Projekt:` / `Tätigkeiten:`
+labels (vs. `Project:` / `Responsibilities:`). Skill-section headings come
+from the data. Table column widths differ slightly between the two languages,
+following their respective source documents.
 
 The optional `photo` YAML key names a JPEG or PNG file (relative to the YAML
 file). The CLI (`src/index.ts`) reads it, detects format and pixel dimensions

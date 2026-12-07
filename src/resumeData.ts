@@ -221,8 +221,11 @@ export function parseResumeYaml(text: string): ResumeData {
 	checkKeys(obj, TOP_KEYS, '');
 
 	const language = requireString(obj, 'language', '');
-	if (language !== 'en') {
-		fail('language', `unsupported language "${language}" (only "en" has a resume template)`);
+	if (language !== 'de' && language !== 'en') {
+		fail(
+			'language',
+			`unsupported language "${language}" (resume templates exist for "de" and "en")`,
+		);
 	}
 
 	const data: ResumeData = {

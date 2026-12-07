@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" office:version="1.4">
+  <office:automatic-styles>
+    <style:style style:name="ExperienceTable" style:family="table">
+      <style:table-properties style:width="6.6931in" table:border-model="collapsing" table:align="margins"/>
+    </style:style>
+    <style:style style:name="ExperienceTable.A" style:family="table-column">
+      <style:table-column-properties style:column-width="1.3333in" style:rel-column-width="13055*"/>
+    </style:style>
+    <style:style style:name="ExperienceTable.B" style:family="table-column">
+      <style:table-column-properties style:column-width="1.4972in" style:rel-column-width="14660*"/>
+    </style:style>
+    <style:style style:name="ExperienceTable.C" style:family="table-column">
+      <style:table-column-properties style:column-width="2.4833in" style:rel-column-width="24315*"/>
+    </style:style>
+    <style:style style:name="ExperienceTable.D" style:family="table-column">
+      <style:table-column-properties style:column-width="1.3792in" style:rel-column-width="13505*"/>
+    </style:style>
+    <style:style style:name="DataTable" style:family="table">
+      <style:table-properties style:width="6.6931in" table:border-model="collapsing" table:align="margins"/>
+    </style:style>
+    <style:style style:name="DataTable.A" style:family="table-column">
+      <style:table-column-properties style:column-width="1.3333in" style:rel-column-width="13055*"/>
+    </style:style>
+    <style:style style:name="DataTable.B" style:family="table-column">
+      <style:table-column-properties style:column-width="5.3598in" style:rel-column-width="52480*"/>
+    </style:style>
+    <style:style style:name="TableHeaderCell" style:family="table-cell">
+      <style:table-cell-properties fo:background-color="#eeeeee" fo:padding="0.0201in" fo:border="0.5pt solid #dddddd" style:writing-mode="page"/>
+    </style:style>
+    <style:style style:name="TableCell" style:family="table-cell">
+      <style:table-cell-properties fo:padding="0.0201in" fo:border="0.5pt solid #dddddd" style:writing-mode="page"/>
+    </style:style>
+    <style:style style:name="Photo" style:family="graphic">
+      <style:graphic-properties style:run-through="foreground" style:wrap="run-through" style:number-wrapped-paragraphs="no-limit" style:vertical-pos="from-top" style:vertical-rel="page" style:horizontal-pos="from-left" style:horizontal-rel="page" fo:clip="rect(0in, 0in, 0in, 0in)" draw:wrap-influence-on-position="once-concurrent" loext:allow-overlap="true"/>
+    </style:style>
+  </office:automatic-styles>
+  <office:body>
+    <office:text>
+      <% if (Object.hasOwn(it, 'photo')) { %>
+      <draw:frame draw:style-name="Photo" draw:name="Photo" text:anchor-type="page" text:anchor-page-number="1" svg:x="<%= it.photo.x %>" svg:y="<%= it.photo.y %>" svg:width="<%= it.photo.width %>" svg:height="<%= it.photo.height %>" draw:z-index="0"><draw:image xlink:href="<%= it.photo.href %>" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad" draw:mime-type="<%= it.photo.mimeType %>"/></draw:frame>
+      <% } %>
+      <%
+      // Inline content of a bullet: plain text segments and hyperlinks.
+      function renderInline(segments) {
+        segments.forEach(function (segment) {
+          if (segment.url) { %><text:a xlink:type="simple" xlink:href="<%= segment.url %>" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link"><%= segment.label %></text:a><% } else { %><%= segment.text %><% }
+        });
+      }
+      // Bullet list with optional nested sub-lists (rendered recursively).
+      function renderBullets(items) { %>
+      <text:list text:style-name="BulletList">
+        <% items.forEach(function (item) { %>
+        <text:list-item>
+          <text:p text:style-name="BulletItem"><% renderInline(item.segments) %></text:p>
+          <% if (item.items) { renderBullets(item.items) } %>
+        </text:list-item>
+        <% }) %>
+      </text:list>
+      <% } %>
+      <text:h text:style-name="Name" text:outline-level="1"><%= it.firstName.toUpperCase() %> <%= it.lastName.toUpperCase() %></text:h>
+      <text:p text:style-name="Separator"/>
+      <text:p text:style-name="Headline"><%= it.headline %></text:p>
+      <text:list text:style-name="BulletList">
+        <text:list-item>
+          <text:p text:style-name="BulletItem">Telefon: <%= it.phone %></text:p>
+        </text:list-item>
+        <text:list-item>
+          <text:p text:style-name="BulletItem">E-Mail: <text:a xlink:type="simple" xlink:href="mailto:<%= it.email %>" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link"><%= it.email %></text:a></text:p>
+        </text:list-item>
+        <text:list-item>
+          <text:p text:style-name="BulletItem">Wohnort: <%= it.city %>, <%= it.country %></text:p>
+        </text:list-item>
+        <% if (Object.hasOwn(it, 'workPermit')) { %>
+        <text:list-item>
+          <text:p text:style-name="BulletItem">Aufenthaltstitel: <%= it.workPermit %></text:p>
+        </text:list-item>
+        <% } %>
+        <text:list-item>
+          <text:p text:style-name="BulletItem">LinkedIn: <text:a xlink:type="simple" xlink:href="<%= it.linkedinUrl %>" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link"><%= it.linkedinUrl %></text:a></text:p>
+        </text:list-item>
+        <% if (Object.hasOwn(it, 'githubUrl')) { %>
+        <text:list-item>
+          <text:p text:style-name="BulletItem">GitHub: <text:a xlink:type="simple" xlink:href="<%= it.githubUrl %>" text:style-name="Internet_20_link" text:visited-style-name="Visited_20_Internet_20_Link"><%= it.githubUrl %></text:a></text:p>
+        </text:list-item>
+        <% } %>
+      </text:list>
+      <text:h text:style-name="SectionHeading" text:outline-level="2">Kurzprofil</text:h>
+      <text:list text:style-name="BulletList">
+        <% it.highlights.forEach(function (highlight) { %>
+        <text:list-item>
+          <text:p text:style-name="BulletItem"><% renderInline(highlight.segments) %></text:p>
+        </text:list-item>
+        <% }) %>
+      </text:list>
+      <text:h text:style-name="SectionHeading" text:outline-level="2">Berufserfahrung</text:h>
+      <table:table table:name="Berufserfahrung" table:style-name="ExperienceTable">
+        <table:table-column table:style-name="ExperienceTable.A"/>
+        <table:table-column table:style-name="ExperienceTable.B"/>
+        <table:table-column table:style-name="ExperienceTable.C"/>
+        <table:table-column table:style-name="ExperienceTable.D"/>
+        <% it.experience.forEach(function (job) { %>
+        <table:table-row>
+          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
+            <text:p text:style-name="Cell"><%= job.period %></text:p>
+          </table:table-cell>
+          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
+            <text:p text:style-name="Cell"><%= job.company %></text:p>
+          </table:table-cell>
+          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
+            <text:p text:style-name="Cell"><%= job.role %></text:p>
+          </table:table-cell>
+          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
+            <text:p text:style-name="Cell"><%= job.stack %></text:p>
+          </table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="TableCell" office:value-type="string">
+            <text:p text:style-name="Cell"/>
+          </table:table-cell>
+          <table:table-cell table:style-name="TableCell" table:number-columns-spanned="3" office:value-type="string">
+            <% if (job.project) { %>
+            <text:p text:style-name="Cell">Projekt: <%= job.project %></text:p>
+            <% } %>
+            <text:p text:style-name="Cell">Tätigkeiten:</text:p>
+            <text:list text:style-name="ExperienceBulletList">
+              <% job.responsibilities.forEach(function (responsibility) { %>
+              <text:list-item>
+                <text:p text:style-name="CellBullet"><% renderInline(responsibility.segments) %></text:p>
+              </text:list-item>
+              <% }) %>
+            </text:list>
+          </table:table-cell>
+          <table:covered-table-cell/>
+          <table:covered-table-cell/>
+        </table:table-row>
+        <% }) %>
+      </table:table>
+      <text:h text:style-name="SectionHeadingNewPage" text:outline-level="2">Studium</text:h>
+      <table:table table:name="Studium" table:style-name="DataTable">
+        <table:table-column table:style-name="DataTable.A"/>
+        <table:table-column table:style-name="DataTable.B"/>
+        <% it.education.forEach(function (entry) { %>
+        <table:table-row>
+          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
+            <text:p text:style-name="Table_20_Contents"><%= entry.period %></text:p>
+          </table:table-cell>
+          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
+            <text:p text:style-name="Table_20_Contents"><%= entry.institution %></text:p>
+          </table:table-cell>
+        </table:table-row>
+        <table:table-row>
+          <table:table-cell table:style-name="TableCell" office:value-type="string">
+            <text:p text:style-name="Table_20_Contents"/>
+          </table:table-cell>
+          <table:table-cell table:style-name="TableCell" office:value-type="string">
+            <text:p text:style-name="Table_20_Contents"><%= entry.degree %></text:p>
+          </table:table-cell>
+        </table:table-row>
+        <% }) %>
+      </table:table>
+      <text:h text:style-name="SectionHeading" text:outline-level="2">Sprachen</text:h>
+      <table:table table:name="Sprachen" table:style-name="DataTable">
+        <table:table-column table:style-name="DataTable.A"/>
+        <table:table-column table:style-name="DataTable.B"/>
+        <% it.languages.forEach(function (language) { %>
+        <table:table-row>
+          <table:table-cell table:style-name="TableCell" office:value-type="string">
+            <text:p text:style-name="Table_20_Contents"><%= language.name %></text:p>
+          </table:table-cell>
+          <table:table-cell table:style-name="TableCell" office:value-type="string">
+            <text:p text:style-name="Table_20_Contents"><%= language.level %></text:p>
+          </table:table-cell>
+        </table:table-row>
+        <% }) %>
+      </table:table>
+      <% it.skillSections.forEach(function (section) { %>
+      <text:h text:style-name="SectionHeading" text:outline-level="2"><%= section.heading %></text:h>
+      <% renderBullets(section.items) %>
+      <% }) %>
+    </office:text>
+  </office:body>
+</office:document-content>
