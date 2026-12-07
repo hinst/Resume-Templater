@@ -90,7 +90,7 @@ function main(): void {
 		templateName = `resume-${resume.language}`;
 		maxPages = 2;
 		documentKind = 'Resume';
-		// `language` only selects the template; it is not a placeholder.
+		// `language` selects the template.
 		const { language: _language, ...data } = resume;
 		transform = (fileName, xml) =>
 			fileName === 'content.xml' || fileName === 'meta.xml' ? renderTemplate(xml, data) : xml;
@@ -159,7 +159,6 @@ function main(): void {
 		const pdfFile = convertOdtToPdf(libreOfficePath, outFile, outputDir);
 		console.log(`Generated ${pdfFile}`);
 
-		// A cover letter must fit on a single page; a resume on two.
 		const pages = countPdfPages(pdfFile);
 		if (pages > maxPages) {
 			throw new Error(

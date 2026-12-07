@@ -65,7 +65,6 @@ the document-title prefix in `meta.xml` ("Anschreiben -" / "Cover Letter -").
 
 Driven by one YAML file, parsed and validated by `src/resumeData.ts`
 (`parseResumeYaml`); see `examples/resume.example.yaml` for the full schema.
-The photo from the source document was removed as personal data.
 
 | Placeholder / loop                           | Meaning                                                                                                                              |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |

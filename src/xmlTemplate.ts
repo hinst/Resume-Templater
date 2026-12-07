@@ -53,7 +53,7 @@ export type LocalizedString = Record<string, string>;
  * Values available to templates: strings, localized string maps
  * (e.g. `country.en` / `country.de`), lists (cover-letter body paragraphs)
  * and nested structures (resume tables and bullet trees). Nested values
- * are validated up front by the data parsers, not by the proxy below.
+ * are validated up front by the data parsers.
  */
 export type TemplateData = Record<string, unknown>;
 

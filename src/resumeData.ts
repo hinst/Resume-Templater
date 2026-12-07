@@ -1,8 +1,7 @@
 /**
  * Resume data lives in a YAML file (see examples/resume.example.yaml).
- * `parseResumeYaml` validates the structure and normalizes bullet text:
- * whitespace is collapsed and bare http(s) URLs become link segments,
- * so templates can render them as hyperlinks.
+ * `parseResumeYaml` validates the structure; bullet text is normalized
+ * by `linkify`.
  */
 
 import { parse } from 'yaml';
@@ -84,21 +83,38 @@ function asObject(value: unknown, path: string): Record<string, unknown> {
 	return value as Record<string, unknown>;
 }
 
+function keyPath(path: string, key: string): string {
+	return path === '' ? key : `${path}.${key}`;
+}
+
+function hasValue(obj: Record<string, unknown>, key: string): boolean {
+	return Object.hasOwn(obj, key) && obj[key] !== undefined && obj[key] !== null;
+}
+
+function asString(value: unknown, path: string): string {
+	if (typeof value !== 'string' || value.trim() === '') {
+		fail(path, 'expected a non-empty string');
+	}
+	return value;
+}
+
+function asArray(value: unknown, path: string): unknown[] {
+	if (!Array.isArray(value) || value.length === 0) {
+		fail(path, 'expected a non-empty list');
+	}
+	return value;
+}
+
 function checkKeys(obj: Record<string, unknown>, allowed: string[], path: string): void {
 	for (const key of Object.keys(obj)) {
 		if (!allowed.includes(key)) {
-			fail(path === '' ? key : `${path}.${key}`, 'unknown key');
+			fail(keyPath(path, key), 'unknown key');
 		}
 	}
 }
 
 function requireString(obj: Record<string, unknown>, key: string, path: string): string {
-	const value = obj[key];
-	const keyPath = path === '' ? key : `${path}.${key}`;
-	if (typeof value !== 'string' || value.trim() === '') {
-		fail(keyPath, 'expected a non-empty string');
-	}
-	return value;
+	return asString(obj[key], keyPath(path, key));
 }
 
 function optionalString(
@@ -106,22 +122,14 @@ function optionalString(
 	key: string,
 	path: string,
 ): string | undefined {
-	if (!Object.hasOwn(obj, key) || obj[key] === undefined || obj[key] === null) {
-		return undefined;
-	}
-	return requireString(obj, key, path);
+	return hasValue(obj, key) ? requireString(obj, key, path) : undefined;
 }
 
 function requireArray(obj: Record<string, unknown>, key: string, path: string): unknown[] {
-	const value = obj[key];
-	const keyPath = path === '' ? key : `${path}.${key}`;
-	if (!Array.isArray(value) || value.length === 0) {
-		fail(keyPath, 'expected a non-empty list');
-	}
-	return value;
+	return asArray(obj[key], keyPath(path, key));
 }
 
-/** True if the word is a bare http(s) URL (becomes a hyperlink). */
+/** True if the word is a bare http(s) URL. */
 function isHttpUrl(word: string): boolean {
 	return word.startsWith('https://') || word.startsWith('http://');
 }
@@ -134,41 +142,36 @@ function isHttpUrl(word: string): boolean {
 export function linkify(text: string): Segment[] {
 	const segments: Segment[] = [];
 	let plain = '';
-	const flushPlain = () => {
+	const flushPlain = (trailingSpace: boolean) => {
 		if (plain !== '') {
-			segments.push({ text: segments.length > 0 ? ` ${plain}` : plain });
+			const prefix = segments.length > 0 ? ' ' : '';
+			segments.push({ text: prefix + plain + (trailingSpace ? ' ' : '') });
 			plain = '';
+		} else if (trailingSpace && segments.length > 0) {
+			segments.push({ text: ' ' });
 		}
 	};
 	for (const word of splitWords(text)) {
 		if (isHttpUrl(word)) {
-			if (plain !== '') {
-				segments.push({ text: segments.length > 0 ? ` ${plain} ` : `${plain} ` });
-				plain = '';
-			} else if (segments.length > 0) {
-				segments.push({ text: ' ' });
-			}
+			flushPlain(true);
 			segments.push({ url: word, label: word });
 		} else {
 			plain = plain === '' ? word : `${plain} ${word}`;
 		}
 	}
-	flushPlain();
+	flushPlain(false);
 	return segments;
 }
 
 /** Normalize a YAML bullet (string or `{text, items}` mapping) recursively. */
 function parseBullet(value: unknown, path: string, depth: number): Bullet {
 	if (typeof value === 'string') {
-		if (value.trim() === '') {
-			fail(path, 'expected a non-empty string');
-		}
-		return { segments: linkify(value) };
+		return { segments: linkify(asString(value, path)) };
 	}
 	const obj = asObject(value, path);
 	checkKeys(obj, ['text', 'items'], path);
 	const bullet: Bullet = { segments: linkify(requireString(obj, 'text', path)) };
-	if (Object.hasOwn(obj, 'items') && obj.items !== undefined && obj.items !== null) {
+	if (hasValue(obj, 'items')) {
 		if (depth >= MAX_BULLET_DEPTH) {
 			fail(path, `bullets may nest at most ${MAX_BULLET_DEPTH} levels`);
 		}
@@ -178,10 +181,7 @@ function parseBullet(value: unknown, path: string, depth: number): Bullet {
 }
 
 function parseBulletList(value: unknown, path: string, depth: number): Bullet[] {
-	if (!Array.isArray(value) || value.length === 0) {
-		fail(path, 'expected a non-empty list');
-	}
-	return value.map((item, i) => parseBullet(item, `${path}[${i}]`, depth));
+	return asArray(value, path).map((item, i) => parseBullet(item, `${path}[${i}]`, depth));
 }
 
 const TOP_KEYS = [

@@ -35,7 +35,7 @@ const MINIMAL = [
 	'      - Java',
 ].join('\n');
 
-/** True if the thrown error message contains the given text (no regex). */
+/** True if the thrown error message contains the given text. */
 function messageContains(text: string) {
 	return (err: unknown) => (err as Error).message.includes(text);
 }
