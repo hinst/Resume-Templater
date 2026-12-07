@@ -5,6 +5,7 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { formatLetterDate } from './date.js';
+import { readImage } from './image.js';
 import { type JobData, parseJobText } from './jobData.js';
 import { convertOdtToPdf, countPdfPages, findLibreOffice } from './libreoffice.js';
 import { packOdt, type XmlTransform } from './odt.js';
@@ -12,6 +13,54 @@ import { parseResumeYaml } from './resumeData.js';
 import { type LocalizedString, renderTemplate, type TemplateData } from './xmlTemplate.js';
 
 type PersonalData = Record<string, string | LocalizedString>;
+
+// Photo frame on resume page 1: fits a 1.5146in square whose right edge sits
+// on the right page margin (8.2681in page width - 0.7874in margin), below the
+// name/headline. Non-square photos scale to fit the box, staying right-aligned.
+const PHOTO_BOX_IN = 1.5146;
+const PHOTO_RIGHT_IN = 7.4807;
+const PHOTO_TOP_IN = 1.6075;
+
+/** Round inches to 4 decimals, as LibreOffice writes them. */
+function inches(value: number): string {
+	return `${Math.round(value * 10000) / 10000}in`;
+}
+
+/**
+ * Load the optional resume photo (path relative to the YAML file), detect
+ * its format/dimensions and return the template values plus the binary
+ * package entry (`Pictures/photo.<ext>`).
+ */
+function loadPhoto(
+	resumeFile: string,
+	photoPath: string,
+): { photo: Record<string, string>; extraFiles: Record<string, Buffer> } {
+	const photoFile = resolve(dirname(resumeFile), photoPath);
+	let bytes: Buffer;
+	let info: ReturnType<typeof readImage>;
+	try {
+		bytes = readFileSync(photoFile);
+		info = readImage(bytes);
+	} catch (err) {
+		throw new Error(`${resumeFile}: photo (${photoFile}): ${(err as Error).message}`);
+	}
+	const scale = Math.min(PHOTO_BOX_IN / info.width, PHOTO_BOX_IN / info.height);
+	const width = info.width * scale;
+	const height = info.height * scale;
+	const href = `Pictures/photo.${info.extension}`;
+	console.log(`Embedding photo ${photoFile} (${info.width}\u00d7${info.height} px)`);
+	return {
+		photo: {
+			href,
+			mimeType: info.mimeType,
+			x: inches(PHOTO_RIGHT_IN - width),
+			y: inches(PHOTO_TOP_IN),
+			width: inches(width),
+			height: inches(height),
+		},
+		extraFiles: { [href]: bytes },
+	};
+}
 
 /** Load and validate a personal-data JSON file. */
 function loadData(file: string): PersonalData {
@@ -76,6 +125,7 @@ function main(): void {
 	const [firstArg, secondArg] = positionals as [string, string];
 	let transform: XmlTransform;
 	let templateName: string;
+	let extraFiles: Record<string, Buffer> = {};
 	// A cover letter must fit on 1 page; a resume on 2 (page 2 starts at Education).
 	let maxPages = 1;
 	let documentKind = 'Cover letter';
@@ -90,10 +140,20 @@ function main(): void {
 		templateName = `resume-${resume.language}`;
 		maxPages = 2;
 		documentKind = 'Resume';
-		// `language` selects the template.
-		const { language: _language, ...data } = resume;
+		// `language` selects the template; `photo` is a file path, replaced by
+		// frame geometry + package href for the template.
+		const { language: _language, photo: photoPath, ...rest } = resume;
+		const data: TemplateData = { ...rest };
+		if (photoPath !== undefined) {
+			const loaded = loadPhoto(resumeFile, photoPath);
+			data.photo = loaded.photo;
+			extraFiles = loaded.extraFiles;
+		}
+		// The photo also needs a file-entry in the package manifest.
 		transform = (fileName, xml) =>
-			fileName === 'content.xml' || fileName === 'meta.xml' ? renderTemplate(xml, data) : xml;
+			fileName === 'content.xml' || fileName === 'meta.xml' || fileName === 'META-INF/manifest.xml'
+				? renderTemplate(xml, data)
+				: xml;
 		console.log(`Substituting placeholders from ${resumeFile}`);
 	} else {
 		const personalFile = firstArg;
@@ -152,7 +212,7 @@ function main(): void {
 		outFile = join(outputDir, `${templateName}.odt`);
 	}
 
-	packOdt(join(templatesDir, templateName), outFile, transform);
+	packOdt(join(templatesDir, templateName), outFile, transform, extraFiles);
 	console.log(`Generated ${outFile}`);
 
 	if (libreOfficePath) {

@@ -61,6 +61,8 @@ export interface ResumeData {
 	city: string;
 	country: string;
 	workPermit?: string;
+	/** Photo file path (JPEG or PNG), relative to the YAML file or absolute. */
+	photo?: string;
 	linkedinUrl: string;
 	githubUrl?: string;
 	highlights: Bullet[];
@@ -194,6 +196,7 @@ const TOP_KEYS = [
 	'city',
 	'country',
 	'workPermit',
+	'photo',
 	'linkedinUrl',
 	'githubUrl',
 	'highlights',
@@ -290,6 +293,10 @@ export function parseResumeYaml(text: string): ResumeData {
 	const githubUrl = optionalString(obj, 'githubUrl', '');
 	if (githubUrl !== undefined) {
 		data.githubUrl = githubUrl;
+	}
+	const photo = optionalString(obj, 'photo', '');
+	if (photo !== undefined) {
+		data.photo = photo;
 	}
 	return data;
 }

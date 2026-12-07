@@ -14,6 +14,9 @@ email: erika@example.com
 city: Berlin
 country: Germany
 workPermit: EU citizen # optional
+# Photo: JPEG or PNG, relative to this YAML file (or absolute). Shown on
+# page 1, scaled to fit a ~1.5in square at the right margin. Optional.
+photo: photo.example.png
 linkedinUrl: https://www.linkedin.com/in/erika-mustermann
 githubUrl: https://github.com/erika-mustermann # optional
 

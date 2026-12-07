@@ -56,9 +56,25 @@ function dosDateTime(date: Date): { time: number; date: number } {
  */
 export type XmlTransform = (fileName: string, xml: string) => string;
 
-/** Pack an unpacked ODT template directory into a valid `.odt` file. */
-export function packOdt(templateDir: string, outFile: string, transform?: XmlTransform): void {
-	const files = collectFiles(templateDir, templateDir).sort();
+/**
+ * Pack an unpacked ODT template directory into a valid `.odt` file.
+ * `extraFiles` adds in-memory entries (POSIX-style package paths, e.g.
+ * `Pictures/photo.jpg`) that are not part of the template directory;
+ * they are packed as-is (no text transform).
+ */
+export function packOdt(
+	templateDir: string,
+	outFile: string,
+	transform?: XmlTransform,
+	extraFiles: Record<string, Buffer> = {},
+): void {
+	const templateFiles = collectFiles(templateDir, templateDir);
+	for (const name of Object.keys(extraFiles)) {
+		if (templateFiles.includes(name)) {
+			throw new Error(`Extra file collides with template file: ${name}`);
+		}
+	}
+	const files = [...templateFiles, ...Object.keys(extraFiles)].sort();
 	if (!files.includes('mimetype')) {
 		throw new Error(`Not an ODT package (missing mimetype): ${templateDir}`);
 	}
@@ -70,8 +86,9 @@ export function packOdt(templateDir: string, outFile: string, transform?: XmlTra
 	let offset = 0;
 
 	for (const name of ordered) {
-		let data = readFileSync(join(templateDir, name));
-		if (transform && name.endsWith('.xml')) {
+		const extra = Object.hasOwn(extraFiles, name);
+		let data = extra ? (extraFiles[name] as Buffer) : readFileSync(join(templateDir, name));
+		if (transform && !extra && name.endsWith('.xml')) {
 			data = Buffer.from(transform(name, data.toString('utf8')), 'utf8');
 		}
 		const stored = name === 'mimetype';

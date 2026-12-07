@@ -61,14 +61,16 @@ test('parseResumeYaml parses a minimal resume', () => {
 	]);
 	assert.equal(data.workPermit, undefined);
 	assert.equal(data.githubUrl, undefined);
+	assert.equal(data.photo, undefined);
 });
 
 test('parseResumeYaml keeps optional keys when present', () => {
 	const data = parseResumeYaml(
-		`${MINIMAL}\nworkPermit: Permanent residence\ngithubUrl: https://github.com/erika\n`,
+		`${MINIMAL}\nworkPermit: Permanent residence\ngithubUrl: https://github.com/erika\nphoto: photo.jpg\n`,
 	);
 	assert.equal(data.workPermit, 'Permanent residence');
 	assert.equal(data.githubUrl, 'https://github.com/erika');
+	assert.equal(data.photo, 'photo.jpg');
 });
 
 test('parseResumeYaml parses nested bullets and optional project', () => {

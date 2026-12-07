@@ -4,4 +4,7 @@
   <manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>
   <manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>
   <manifest:file-entry manifest:full-path="meta.xml" manifest:media-type="text/xml"/>
+  <% if (Object.hasOwn(it, 'photo')) { %>
+  <manifest:file-entry manifest:full-path="<%= it.photo.href %>" manifest:media-type="<%= it.photo.mimeType %>"/>
+  <% } %>
 </manifest:manifest>

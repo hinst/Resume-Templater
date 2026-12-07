@@ -72,6 +72,7 @@ Driven by one YAML file, parsed and validated by `src/resumeData.ts`
 | `it.headline`                                | Professional title under the name                                                                                                    |
 | `it.phone` `it.email` `it.city` `it.country` | Contact bullet list (email is a `mailto:` link)                                                                                      |
 | `it.workPermit` `it.githubUrl`               | Optional contact bullets (skipped when absent)                                                                                       |
+| `it.photo`                                   | Optional photo frame on page 1 (skipped when absent; see below)                                                                      |
 | `it.linkedinUrl`                             | LinkedIn bullet (hyperlink + label)                                                                                                  |
 | `it.highlights` (loop)                       | Highlights bullet list                                                                                                               |
 | `it.experience` (loop)                       | 4-column table: period/company/role/stack header row + details row with optional `Project: …`, `Responsibilities:` and a bullet list |
@@ -90,6 +91,18 @@ table cells); all other bullets use `BulletList`.
 Fixed text: section headings Highlights / Professional Experience / Education
 / Languages, contact labels and the `Project:` / `Responsibilities:` labels.
 Skill-section headings come from the data.
+
+The optional `photo` YAML key names a JPEG or PNG file (relative to the YAML
+file). The CLI (`src/index.ts`) reads it, detects format and pixel dimensions
+(`src/image.ts`, no dependencies), scales it to fit the 1.5146in square at
+the right page margin (aspect ratio preserved, right-aligned, top at
+1.6075in — same placement as the source document) and passes
+`it.photo = { href, mimeType, x, y, width, height }` to the template. The
+binary is added to the package as `Pictures/photo.<ext>` via `packOdt`'s
+`extraFiles` parameter, and `META-INF/manifest.xml` gets a matching
+`<manifest:file-entry>` (both guarded by `Object.hasOwn(it, 'photo')`).
+The frame uses the `Photo` graphic style (page-anchored, run-through wrap,
+as in the source document).
 
 Substitution is handled by `src/xmlTemplate.ts` (`renderTemplate`, backed by
 Eta) and applied to `content.xml`, `styles.xml` (the cover-letter LinkedIn link

@@ -48,7 +48,10 @@ Resumes take one file (`resume-templater resume <resume.yaml>`):
   fields plus lists for `highlights`, `experience` (rendered as a table with
   one header row and one responsibilities row per entry), `education` and
   `languages` (tables), and `skillSections` (headed bullet lists, nestable up
-  to 3 levels). `language: en` selects the template. Runs of whitespace in
+  to 3 levels). `language: en` selects the template. An optional `photo` key
+  points to a JPEG or PNG (path relative to the YAML file or absolute); it is
+  embedded on page 1, scaled to fit a ~1.5in square at the right margin
+  (aspect ratio preserved, right-aligned). Runs of whitespace in
   bullet text collapse to single spaces; bare `http(s)://` URLs become
   hyperlinks. Quote YAML strings containing `": "`. Real data goes in `data/`
   (git-ignored); only `*.example.*` files belong in git.

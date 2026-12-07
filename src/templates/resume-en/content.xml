@@ -41,6 +41,9 @@
     <style:style style:name="TableCell" style:family="table-cell">
       <style:table-cell-properties fo:padding="0.0201in" fo:border="0.5pt solid #dddddd" style:writing-mode="page"/>
     </style:style>
+    <style:style style:name="Photo" style:family="graphic">
+      <style:graphic-properties style:run-through="foreground" style:wrap="run-through" style:number-wrapped-paragraphs="no-limit" style:vertical-pos="from-top" style:vertical-rel="page" style:horizontal-pos="from-left" style:horizontal-rel="page" fo:clip="rect(0in, 0in, 0in, 0in)" draw:wrap-influence-on-position="once-concurrent" loext:allow-overlap="true"/>
+    </style:style>
   </office:automatic-styles>
   <office:body>
     <office:text>
@@ -51,6 +54,9 @@
         <text:sequence-decl text:display-outline-level="0" text:name="Drawing"/>
         <text:sequence-decl text:display-outline-level="0" text:name="Figure"/>
       </text:sequence-decls>
+      <% if (Object.hasOwn(it, 'photo')) { %>
+      <draw:frame draw:style-name="Photo" draw:name="Photo" text:anchor-type="page" text:anchor-page-number="1" svg:x="<%= it.photo.x %>" svg:y="<%= it.photo.y %>" svg:width="<%= it.photo.width %>" svg:height="<%= it.photo.height %>" draw:z-index="0"><draw:image xlink:href="<%= it.photo.href %>" xlink:type="simple" xlink:show="embed" xlink:actuate="onLoad" draw:mime-type="<%= it.photo.mimeType %>"/></draw:frame>
+      <% } %>
       <%
       // Inline content of a bullet: plain text segments and hyperlinks.
       function renderInline(segments) {
