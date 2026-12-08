@@ -88,7 +88,7 @@
       <text:list text:style-name="BulletList">
         <% it.education.forEach(function (entry) { %>
         <text:list-item>
-          <text:p text:style-name="BulletItem"><text:span text:style-name="Period"><text:s/><%= entry.period %>,<text:s/></text:span><%= entry.institution %></text:p>
+          <text:p text:style-name="BulletItem"><text:span text:style-name="Period"><text:s/><%= entry.period %><text:s/></text:span><text:span text:style-name="Delimiter"><text:s text:c="2"/>❖<text:s text:c="2"/></text:span><%= entry.institution %></text:p>
           <text:list text:style-name="BulletList">
             <text:list-item>
               <text:p text:style-name="BulletItem"><%= entry.degree %></text:p>
