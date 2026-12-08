@@ -60,6 +60,9 @@
     <style:style style:name="Delimiter" style:family="text">
       <style:text-properties fo:color="#AAAAAA" fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
     </style:style>
+    <style:style style:name="Period" style:family="text">
+      <style:text-properties fo:background-color="#dddddd"/>
+    </style:style>
     <style:style style:name="Internet_20_link" style:display-name="Internet link" style:family="text">
       <style:text-properties fo:color="#000080" loext:opacity="100%" style:text-underline-style="solid" style:text-underline-width="auto" style:text-underline-color="font-color"/>
     </style:style>

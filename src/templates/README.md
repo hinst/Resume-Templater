@@ -78,10 +78,15 @@ Driven by one YAML file, parsed and validated by `src/resumeData.ts`
 | `it.photo`                                   | Optional photo frame on page 1 (skipped when absent; see below)                                                                      |
 | `it.linkedinUrl`                             | LinkedIn bullet (hyperlink + label)                                                                                                  |
 | `it.highlights` (loop)                       | Highlights bullet list                                                                                                               |
-| `it.experience` (loop)                       | `period | company | role` bullet (grey `|` via the `Delimiter` text style) with nested `Projekt: …` / `Project: …` and responsibility bullets |
+| `it.experience` (loop)                       | `period ❖ company ❖ role` bullet (grey `❖` via the `Delimiter` text style) with nested `Projekt: …` / `Project: …` and responsibility bullets |
 | `it.education` (loop)                        | `period, institution` bullet with nested degree bullet                                                                               |
 | `it.languages` (loop)                        | `name: level` bullet                                                                                                                 |
 | `it.skillSections` (loop)                    | Section heading + bullet list per section                                                                                            |
+
+In experience and education the time range gets a lightgrey `#dddddd`
+background via the `Period` text style; one space of padding on each side
+(`<text:s/>`) is included inside the highlighted span. In education the
+separating comma sits inside the span too, so it never follows a space.
 
 Bullet text arrives pre-split into `segments` (plain text and hyperlinks):
 `parseResumeYaml` collapses whitespace and turns bare `http(s)://` words into
