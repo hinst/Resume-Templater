@@ -8,11 +8,11 @@ To produce a valid `.odt`, zip the folder contents with `mimetype` as the
 
 - `cover-letter-de/` — German cover letter (DIN-5008-style layout, de-DE language)
 - `cover-letter-en/` — English cover letter
-- `resume-de/` — German resume (de-DE language, same layout as `resume-en`)
-- `resume-en/` — English resume
+- `resume-de/` — German resume (de-DE language, table-based layout)
+- `resume-en/` — English resume (bullet lists only, no tables)
 
-Resumes span 2 pages: profile/highlights/experience, then education/languages/
-skills; the Education (Studium) heading forces the page break.
+Resumes must fit on 2 pages (checked by the CLI after PDF export); content
+flows freely — no heading forces a page break.
 
 Each package contains: `mimetype`, `content.xml`, `styles.xml`, `meta.xml`,
 `META-INF/manifest.xml`. Personal data, thumbnails, editor settings and
@@ -78,26 +78,28 @@ Driven by one YAML file, parsed and validated by `src/resumeData.ts`
 | `it.photo`                                   | Optional photo frame on page 1 (skipped when absent; see below)                                                                      |
 | `it.linkedinUrl`                             | LinkedIn bullet (hyperlink + label)                                                                                                  |
 | `it.highlights` (loop)                       | Highlights bullet list                                                                                                               |
-| `it.experience` (loop)                       | 4-column table: period/company/role/stack header row + details row with optional `Project: …`, `Responsibilities:` and a bullet list |
-| `it.education` (loop)                        | 2-column table: period/institution row + degree row                                                                                  |
-| `it.languages` (loop)                        | 2-column table: name/level row                                                                                                       |
+| `it.experience` (loop)                       | de: 3-column table (period/company/role header row + details row with optional `Projekt: …`, `Tätigkeiten:` and a bullet list); en: `period | company | role` bullet (grey `|` via the `Delimiter` text style) with nested `Project: …` and responsibility bullets |
+| `it.education` (loop)                        | de: 2-column table (period/institution row + degree row); en: `period, institution` bullet with nested degree bullet                   |
+| `it.languages` (loop)                        | de: 2-column table (name/level row); en: `name: level` bullet                                                                        |
 | `it.skillSections` (loop)                    | Section heading + bullet list per section                                                                                            |
 
 Bullet text arrives pre-split into `segments` (plain text and hyperlinks):
 `parseResumeYaml` collapses whitespace and turns bare `http(s)://` words into
 link segments. The template defines two Eta helper functions: `renderInline`
 (emits segments, wrapping URLs in `<text:a>`) and `renderBullets` (emits
-`<text:list>` recursively for nested `items`, max 3 levels). Experience
-responsibilities use the `ExperienceBulletList` style (tighter indent inside
-table cells); all other bullets use `BulletList`.
+`<text:list>` recursively for nested `items`, max 3 levels). In `resume-de`,
+experience responsibilities use the `ExperienceBulletList` style (tighter
+indent inside table cells); all other bullets use `BulletList`. `resume-en`
+uses `BulletList` everywhere; because experience responsibilities nest one
+level below the job bullet, its `BulletList` defines 4 levels (• ◦ ▪ •).
 
 Fixed per-language text: section headings (Kurzprofil / Berufserfahrung /
 Studium / Sprachen vs. Highlights / Professional Experience / Education /
 Languages), contact labels (Telefon / E-Mail / Wohnort / Aufenthaltstitel vs.
 Phone / Email / Location / Work permit) and the `Projekt:` / `Tätigkeiten:`
-labels (vs. `Project:` / `Responsibilities:`). Skill-section headings come
-from the data. Table column widths differ slightly between the two languages,
-following their respective source documents.
+labels (vs. `Project:`, en has no `Responsibilities:` label — nesting takes
+its place). Skill-section headings come from the data. The German table
+column widths follow the source document.
 
 The optional `photo` YAML key names a JPEG or PNG file (relative to the YAML
 file). The CLI (`src/index.ts`) reads it, detects format and pixel dimensions

@@ -24,7 +24,7 @@ usage text.
 LibreOffice (Windows, standard install locations) is auto-detected for
 PDF export; ODT generation works without it. When a PDF is exported, the
 result is checked for length — a cover letter must fit on 1 page, a resume
-on 2 pages (page 2 starts at the Education section). Longer documents are
+on 2 pages (content flows freely; there is no forced page break). Longer documents are
 rejected with a non-zero exit code (files are kept for inspection).
 
 ## Input files
@@ -47,10 +47,13 @@ Resumes take one file (`resume-templater resume <resume.yaml>`):
 
 - **Resume data** — YAML file (`examples/resume.example.yaml`,
   `examples/resume.example.de.yaml`) with contact
-  fields plus lists for `highlights`, `experience` (rendered as a table with
-  one header row and one responsibilities row per entry), `education` and
-  `languages` (tables), and `skillSections` (headed bullet lists, nestable up
-  to 3 levels). `language: de|en` selects the template. An optional `photo` key
+  fields plus lists for `highlights`, `experience`, `education`, `languages`
+  and `skillSections` (headed bullet lists, nestable up to 3 levels). The
+  German template renders experience/education/languages as tables; the
+  English template uses bullet lists only (experience entries read
+  `period | company | role` with grey `|` delimiters and nested
+  responsibility bullets).
+  `language: de|en` selects the template. An optional `photo` key
   points to a JPEG or PNG (path relative to the YAML file or absolute); it is
   embedded on page 1, scaled to fit a ~1.5in square at the right margin
   (aspect ratio preserved, right-aligned). Runs of whitespace in

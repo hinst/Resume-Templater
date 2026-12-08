@@ -19,7 +19,6 @@ const MINIMAL = [
 	'  - period: 2020 – present',
 	'    company: Acme GmbH',
 	'    role: Developer',
-	'    stack: Java',
 	'    responsibilities:',
 	'      - Doing things',
 	'education:',
@@ -100,6 +99,11 @@ test('parseResumeYaml rejects unknown keys with a key path', () => {
 		() => parseResumeYaml(MINIMAL.replace('company: Acme GmbH', 'comapny: Acme GmbH')),
 		messageContains('experience[0].comapny: unknown key'),
 	);
+	// `stack` was removed from the schema; it is now rejected like any unknown key.
+	assert.throws(
+		() => parseResumeYaml(MINIMAL.replace('    role: Developer', '    role: Developer\n    stack: Java')),
+		messageContains('experience[0].stack: unknown key'),
+	);
 });
 
 test('parseResumeYaml rejects missing required keys with a key path', () => {
@@ -108,8 +112,8 @@ test('parseResumeYaml rejects missing required keys with a key path', () => {
 		messageContains('email: expected a non-empty string'),
 	);
 	assert.throws(
-		() => parseResumeYaml(MINIMAL.replace('    stack: Java\n', '')),
-		messageContains('experience[0].stack: expected a non-empty string'),
+		() => parseResumeYaml(MINIMAL.replace('    role: Developer\n', '')),
+		messageContains('experience[0].role: expected a non-empty string'),
 	);
 });
 

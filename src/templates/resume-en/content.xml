@@ -1,36 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" office:version="1.4">
   <office:automatic-styles>
-    <style:style style:name="ExperienceTable" style:family="table">
-      <style:table-properties style:width="6.6931in" table:border-model="collapsing" table:align="margins"/>
-    </style:style>
-    <style:style style:name="ExperienceTable.A" style:family="table-column">
-      <style:table-column-properties style:column-width="1.4368in" style:rel-column-width="14068*"/>
-    </style:style>
-    <style:style style:name="ExperienceTable.B" style:family="table-column">
-      <style:table-column-properties style:column-width="1.5188in" style:rel-column-width="14870*"/>
-    </style:style>
-    <style:style style:name="ExperienceTable.C" style:family="table-column">
-      <style:table-column-properties style:column-width="2.3583in" style:rel-column-width="23091*"/>
-    </style:style>
-    <style:style style:name="ExperienceTable.D" style:family="table-column">
-      <style:table-column-properties style:column-width="1.3792in" style:rel-column-width="13506*"/>
-    </style:style>
-    <style:style style:name="DataTable" style:family="table">
-      <style:table-properties style:width="6.6931in" table:border-model="collapsing" table:align="margins"/>
-    </style:style>
-    <style:style style:name="DataTable.A" style:family="table-column">
-      <style:table-column-properties style:column-width="1.4368in" style:rel-column-width="14068*"/>
-    </style:style>
-    <style:style style:name="DataTable.B" style:family="table-column">
-      <style:table-column-properties style:column-width="5.2563in" style:rel-column-width="51467*"/>
-    </style:style>
-    <style:style style:name="TableHeaderCell" style:family="table-cell">
-      <style:table-cell-properties fo:background-color="#eeeeee" fo:padding="0.0201in" fo:border="0.5pt solid #dddddd" style:writing-mode="page"/>
-    </style:style>
-    <style:style style:name="TableCell" style:family="table-cell">
-      <style:table-cell-properties fo:padding="0.0201in" fo:border="0.5pt solid #dddddd" style:writing-mode="page"/>
-    </style:style>
     <style:style style:name="Photo" style:family="graphic">
       <style:graphic-properties style:run-through="foreground" style:wrap="run-through" style:number-wrapped-paragraphs="no-limit" style:vertical-pos="from-top" style:vertical-rel="page" style:horizontal-pos="from-left" style:horizontal-rel="page" fo:clip="rect(0in, 0in, 0in, 0in)" draw:wrap-influence-on-position="once-concurrent" loext:allow-overlap="true"/>
     </style:style>
@@ -94,86 +64,47 @@
         <% }) %>
       </text:list>
       <text:h text:style-name="SectionHeading" text:outline-level="2">Professional Experience</text:h>
-      <table:table table:name="Experience" table:style-name="ExperienceTable">
-        <table:table-column table:style-name="ExperienceTable.A"/>
-        <table:table-column table:style-name="ExperienceTable.B"/>
-        <table:table-column table:style-name="ExperienceTable.C"/>
-        <table:table-column table:style-name="ExperienceTable.D"/>
+      <text:list text:style-name="BulletList">
         <% it.experience.forEach(function (job) { %>
-        <table:table-row>
-          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
-            <text:p text:style-name="Cell"><%= job.period %></text:p>
-          </table:table-cell>
-          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
-            <text:p text:style-name="Cell"><%= job.company %></text:p>
-          </table:table-cell>
-          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
-            <text:p text:style-name="Cell"><%= job.role %></text:p>
-          </table:table-cell>
-          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
-            <text:p text:style-name="Cell"><%= job.stack %></text:p>
-          </table:table-cell>
-        </table:table-row>
-        <table:table-row>
-          <table:table-cell table:style-name="TableCell" office:value-type="string">
-            <text:p text:style-name="Cell"/>
-          </table:table-cell>
-          <table:table-cell table:style-name="TableCell" table:number-columns-spanned="3" office:value-type="string">
+        <text:list-item>
+          <text:p text:style-name="BulletItem"><%= job.period %><text:span text:style-name="Delimiter"><text:s text:c="2"/>|<text:s text:c="2"/></text:span><%= job.company %><text:span text:style-name="Delimiter"><text:s text:c="2"/>|<text:s text:c="2"/></text:span><%= job.role %></text:p>
+          <text:list text:style-name="BulletList">
             <% if (job.project) { %>
-            <text:p text:style-name="Cell">Project: <%= job.project %></text:p>
+            <text:list-item>
+              <text:p text:style-name="BulletItem">Project: <%= job.project %></text:p>
+            </text:list-item>
             <% } %>
-            <text:p text:style-name="Cell">Responsibilities:</text:p>
-            <text:list text:style-name="ExperienceBulletList">
-              <% job.responsibilities.forEach(function (responsibility) { %>
-              <text:list-item>
-                <text:p text:style-name="CellBullet"><% renderInline(responsibility.segments) %></text:p>
-              </text:list-item>
-              <% }) %>
-            </text:list>
-          </table:table-cell>
-          <table:covered-table-cell/>
-          <table:covered-table-cell/>
-        </table:table-row>
+            <% job.responsibilities.forEach(function (responsibility) { %>
+            <text:list-item>
+              <text:p text:style-name="BulletItem"><% renderInline(responsibility.segments) %></text:p>
+              <% if (responsibility.items) { renderBullets(responsibility.items) } %>
+            </text:list-item>
+            <% }) %>
+          </text:list>
+        </text:list-item>
         <% }) %>
-      </table:table>
-      <text:h text:style-name="SectionHeadingNewPage" text:outline-level="2">Education</text:h>
-      <table:table table:name="Education" table:style-name="DataTable">
-        <table:table-column table:style-name="DataTable.A"/>
-        <table:table-column table:style-name="DataTable.B"/>
+      </text:list>
+      <text:h text:style-name="SectionHeading" text:outline-level="2">Education</text:h>
+      <text:list text:style-name="BulletList">
         <% it.education.forEach(function (entry) { %>
-        <table:table-row>
-          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
-            <text:p text:style-name="Table_20_Contents"><%= entry.period %></text:p>
-          </table:table-cell>
-          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
-            <text:p text:style-name="Table_20_Contents"><%= entry.institution %></text:p>
-          </table:table-cell>
-        </table:table-row>
-        <table:table-row>
-          <table:table-cell table:style-name="TableCell" office:value-type="string">
-            <text:p text:style-name="Table_20_Contents"/>
-          </table:table-cell>
-          <table:table-cell table:style-name="TableCell" office:value-type="string">
-            <text:p text:style-name="Table_20_Contents"><%= entry.degree %></text:p>
-          </table:table-cell>
-        </table:table-row>
+        <text:list-item>
+          <text:p text:style-name="BulletItem"><%= entry.period %>, <%= entry.institution %></text:p>
+          <text:list text:style-name="BulletList">
+            <text:list-item>
+              <text:p text:style-name="BulletItem"><%= entry.degree %></text:p>
+            </text:list-item>
+          </text:list>
+        </text:list-item>
         <% }) %>
-      </table:table>
+      </text:list>
       <text:h text:style-name="SectionHeading" text:outline-level="2">Languages</text:h>
-      <table:table table:name="Languages" table:style-name="DataTable">
-        <table:table-column table:style-name="DataTable.A"/>
-        <table:table-column table:style-name="DataTable.B"/>
+      <text:list text:style-name="BulletList">
         <% it.languages.forEach(function (language) { %>
-        <table:table-row>
-          <table:table-cell table:style-name="TableCell" office:value-type="string">
-            <text:p text:style-name="Table_20_Contents"><%= language.name %></text:p>
-          </table:table-cell>
-          <table:table-cell table:style-name="TableCell" office:value-type="string">
-            <text:p text:style-name="Table_20_Contents"><%= language.level %></text:p>
-          </table:table-cell>
-        </table:table-row>
+        <text:list-item>
+          <text:p text:style-name="BulletItem"><%= language.name %>: <%= language.level %></text:p>
+        </text:list-item>
         <% }) %>
-      </table:table>
+      </text:list>
       <% it.skillSections.forEach(function (section) { %>
       <text:h text:style-name="SectionHeading" text:outline-level="2"><%= section.heading %></text:h>
       <% renderBullets(section.items) %>

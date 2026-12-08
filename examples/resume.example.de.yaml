@@ -24,7 +24,6 @@ experience:
   - period: 2021.03 – heute
     company: Schaufenster GmbH
     role: Frontend-Entwicklerin
-    stack: TypeScript, React
     project: Online-Shop für eine Modehandelskette # optional
     responsibilities:
       - Neuaufbau des Checkout-Prozesses als Single-Page-Application
@@ -33,7 +32,6 @@ experience:
   - period: 2017.06 – 2021.02
     company: Regenschirm AG
     role: Junior-Webentwicklerin
-    stack: JavaScript, Vue.js
     project: Wetter-Dashboard für Privatkunden
     responsibilities:
       - Entwicklung interaktiver Diagramme für historische Wetterdaten

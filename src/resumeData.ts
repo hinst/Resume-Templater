@@ -30,7 +30,6 @@ export interface ExperienceEntry {
 	period: string;
 	company: string;
 	role: string;
-	stack: string;
 	project?: string;
 	responsibilities: Bullet[];
 }
@@ -242,12 +241,11 @@ export function parseResumeYaml(text: string): ResumeData {
 		experience: requireArray(obj, 'experience', '').map((value, i) => {
 			const path = `experience[${i}]`;
 			const entry = asObject(value, path);
-			checkKeys(entry, ['period', 'company', 'role', 'stack', 'project', 'responsibilities'], path);
+			checkKeys(entry, ['period', 'company', 'role', 'project', 'responsibilities'], path);
 			const result: ExperienceEntry = {
 				period: requireString(entry, 'period', path),
 				company: requireString(entry, 'company', path),
 				role: requireString(entry, 'role', path),
-				stack: requireString(entry, 'stack', path),
 				responsibilities: parseBulletList(
 					requireArray(entry, 'responsibilities', path),
 					`${path}.responsibilities`,

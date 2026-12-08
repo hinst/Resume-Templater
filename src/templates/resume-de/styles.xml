@@ -57,9 +57,6 @@
       <style:text-properties fo:font-size="12pt" style:font-size-asian="12pt" style:font-size-complex="12pt"/>
     </style:style>
     <style:style style:name="SectionHeading" style:family="paragraph" style:parent-style-name="Heading_20_2" style:class="chapter"/>
-    <style:style style:name="SectionHeadingNewPage" style:family="paragraph" style:parent-style-name="SectionHeading" style:class="chapter">
-      <style:paragraph-properties fo:break-before="page"/>
-    </style:style>
     <style:style style:name="BulletItem" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="BulletList" style:class="list">
       <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0in" style:contextual-spacing="false"/>
     </style:style>

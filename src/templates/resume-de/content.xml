@@ -11,10 +11,7 @@
       <style:table-column-properties style:column-width="1.4972in" style:rel-column-width="14660*"/>
     </style:style>
     <style:style style:name="ExperienceTable.C" style:family="table-column">
-      <style:table-column-properties style:column-width="2.4833in" style:rel-column-width="24315*"/>
-    </style:style>
-    <style:style style:name="ExperienceTable.D" style:family="table-column">
-      <style:table-column-properties style:column-width="1.3792in" style:rel-column-width="13505*"/>
+      <style:table-column-properties style:column-width="3.8625in" style:rel-column-width="37820*"/>
     </style:style>
     <style:style style:name="DataTable" style:family="table">
       <style:table-properties style:width="6.6931in" table:border-model="collapsing" table:align="margins"/>
@@ -98,7 +95,6 @@
         <table:table-column table:style-name="ExperienceTable.A"/>
         <table:table-column table:style-name="ExperienceTable.B"/>
         <table:table-column table:style-name="ExperienceTable.C"/>
-        <table:table-column table:style-name="ExperienceTable.D"/>
         <% it.experience.forEach(function (job) { %>
         <table:table-row>
           <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
@@ -110,15 +106,12 @@
           <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
             <text:p text:style-name="Cell"><%= job.role %></text:p>
           </table:table-cell>
-          <table:table-cell table:style-name="TableHeaderCell" office:value-type="string">
-            <text:p text:style-name="Cell"><%= job.stack %></text:p>
-          </table:table-cell>
         </table:table-row>
         <table:table-row>
           <table:table-cell table:style-name="TableCell" office:value-type="string">
             <text:p text:style-name="Cell"/>
           </table:table-cell>
-          <table:table-cell table:style-name="TableCell" table:number-columns-spanned="3" office:value-type="string">
+          <table:table-cell table:style-name="TableCell" table:number-columns-spanned="2" office:value-type="string">
             <% if (job.project) { %>
             <text:p text:style-name="Cell">Projekt: <%= job.project %></text:p>
             <% } %>
@@ -132,11 +125,10 @@
             </text:list>
           </table:table-cell>
           <table:covered-table-cell/>
-          <table:covered-table-cell/>
         </table:table-row>
         <% }) %>
       </table:table>
-      <text:h text:style-name="SectionHeadingNewPage" text:outline-level="2">Studium</text:h>
+      <text:h text:style-name="SectionHeading" text:outline-level="2">Studium</text:h>
       <table:table table:name="Studium" table:style-name="DataTable">
         <table:table-column table:style-name="DataTable.A"/>
         <table:table-column table:style-name="DataTable.B"/>

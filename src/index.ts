@@ -126,7 +126,7 @@ function main(): void {
 	let transform: XmlTransform;
 	let templateName: string;
 	let extraFiles: Record<string, Buffer> = {};
-	// A cover letter must fit on 1 page; a resume on 2 (page 2 starts at Education).
+	// A cover letter must fit on 1 page; a resume on 2 (content flows freely).
 	let maxPages = 1;
 	let documentKind = 'Cover letter';
 	if (firstArg === 'resume') {
