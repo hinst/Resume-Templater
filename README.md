@@ -48,9 +48,8 @@ Resumes take one file (`resume-templater resume <resume.yaml>`):
 - **Resume data** — YAML file (`examples/resume.example.yaml`,
   `examples/resume.example.de.yaml`) with contact
   fields plus lists for `highlights`, `experience`, `education`, `languages`
-  and `skillSections` (headed bullet lists, nestable up to 3 levels). The
-  German template renders experience/education/languages as tables; the
-  English template uses bullet lists only (experience entries read
+  and `skillSections` (headed bullet lists, nestable up to 3 levels). Both
+  templates use bullet lists only (experience entries read
   `period | company | role` with grey `|` delimiters and nested
   responsibility bullets).
   `language: de|en` selects the template. An optional `photo` key
