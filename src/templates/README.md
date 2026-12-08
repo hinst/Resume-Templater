@@ -8,11 +8,11 @@ To produce a valid `.odt`, zip the folder contents with `mimetype` as the
 
 - `cover-letter-de/` — German cover letter (DIN-5008-style layout, de-DE language)
 - `cover-letter-en/` — English cover letter
-- `resume-de/` — German resume (de-DE language, bullet lists only, no tables)
-- `resume-en/` — English resume (bullet lists only, no tables)
+- `resume-de/` — German resume (de-DE language, bullet lists only)
+- `resume-en/` — English resume (bullet lists only)
 
 Resumes must fit on 2 pages (checked by the CLI after PDF export); content
-flows freely — no heading forces a page break.
+flows freely.
 
 Each package contains: `mimetype`, `content.xml`, `styles.xml`, `meta.xml`,
 `META-INF/manifest.xml`. Personal data, thumbnails, editor settings and
@@ -99,9 +99,8 @@ level below the job bullet, `BulletList` defines 4 levels (• ◦ ▪ •).
 Fixed per-language text: section headings (Kurzprofil / Berufserfahrung /
 Studium / Sprachen vs. Highlights / Professional Experience / Education /
 Languages), contact labels (Telefon / E-Mail / Wohnort / Aufenthaltstitel vs.
-Phone / Email / Location / Work permit) and the `Projekt:` label (vs.
-`Project:`; neither language has a `Responsibilities:` / `Tätigkeiten:`
-label — nesting takes its place). Skill-section headings come from the data.
+Phone / Email / Location / Work permit) and the `Projekt:` / `Project:`
+labels. Skill-section headings come from the data.
 
 The optional `photo` YAML key names a JPEG or PNG file (relative to the YAML
 file). The CLI (`src/index.ts`) reads it, detects format and pixel dimensions

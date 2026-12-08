@@ -24,7 +24,7 @@ usage text.
 LibreOffice (Windows, standard install locations) is auto-detected for
 PDF export; ODT generation works without it. When a PDF is exported, the
 result is checked for length — a cover letter must fit on 1 page, a resume
-on 2 pages (content flows freely; there is no forced page break). Longer documents are
+on 2 pages (content flows freely). Longer documents are
 rejected with a non-zero exit code (files are kept for inspection).
 
 ## Input files
