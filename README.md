@@ -57,7 +57,8 @@ Resumes take one file (`resume-templater resume <resume.yaml>`):
   embedded on page 1, scaled to fit a ~1.5in square at the right margin
   (aspect ratio preserved, right-aligned). Runs of whitespace in
   bullet text collapse to single spaces; bare `http(s)://` URLs become
-  hyperlinks. Quote YAML strings containing `": "`. Real data goes in `data/`
+  hyperlinks, with wrapping punctuation (parentheses, quotes, trailing
+  commas/periods) kept as plain text. Quote YAML strings containing `": "`. Real data goes in `data/`
   (git-ignored); only `*.example.*` files belong in git.
 
 ## Scripts

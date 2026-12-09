@@ -182,6 +182,45 @@ test('linkify keeps single spaces between segments', () => {
 	]);
 });
 
+test('linkify excludes punctuation wrapping a URL', () => {
+	assert.deepEqual(linkify('200+ Aufgaben gelöst (https://leetcode.com/u/hinst)'), [
+		{ text: '200+ Aufgaben gelöst (' },
+		{ url: 'https://leetcode.com/u/hinst', label: 'https://leetcode.com/u/hinst' },
+		{ text: ')' },
+	]);
+	assert.deepEqual(linkify('See https://x.dev, then https://y.dev.'), [
+		{ text: 'See ' },
+		{ url: 'https://x.dev', label: 'https://x.dev' },
+		{ text: ', then ' },
+		{ url: 'https://y.dev', label: 'https://y.dev' },
+		{ text: '.' },
+	]);
+	assert.deepEqual(linkify('[https://x.dev] and <https://y.dev>'), [
+		{ text: '[' },
+		{ url: 'https://x.dev', label: 'https://x.dev' },
+		{ text: '] and <' },
+		{ url: 'https://y.dev', label: 'https://y.dev' },
+		{ text: '>' },
+	]);
+});
+
+test('linkify keeps closing parens that balance openers inside the URL', () => {
+	assert.deepEqual(linkify('https://en.wikipedia.org/wiki/Foo_(bar)'), [
+		{
+			url: 'https://en.wikipedia.org/wiki/Foo_(bar)',
+			label: 'https://en.wikipedia.org/wiki/Foo_(bar)',
+		},
+	]);
+	assert.deepEqual(linkify('(see https://en.wikipedia.org/wiki/Foo_(bar))'), [
+		{ text: '(see ' },
+		{
+			url: 'https://en.wikipedia.org/wiki/Foo_(bar)',
+			label: 'https://en.wikipedia.org/wiki/Foo_(bar)',
+		},
+		{ text: ')' },
+	]);
+});
+
 test('linkify does not treat non-URL words as links', () => {
 	assert.deepEqual(linkify('mailto:x@y.dev https:/broken ftp://x.dev'), [
 		{ text: 'mailto:x@y.dev https:/broken ftp://x.dev' },

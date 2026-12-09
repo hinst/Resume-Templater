@@ -135,32 +135,64 @@ function isHttpUrl(word: string): boolean {
 	return word.startsWith('https://') || word.startsWith('http://');
 }
 
+/** Punctuation that may precede a bare URL in prose, e.g. `(https://x.dev)`. */
+const URL_OPENERS = '([{<"\'';
+/** Punctuation that may follow a bare URL in prose, e.g. `https://x.dev.` */
+const URL_CLOSERS = ')]}>"\',.;:!?';
+
+/**
+ * Split a word into leading punctuation, core, and trailing punctuation.
+ * A trailing `)` or `]` stays in the core when it balances an opener inside
+ * the URL itself (e.g. `https://en.wikipedia.org/wiki/Foo_(bar)`).
+ */
+function splitUrlWrapping(word: string): { prefix: string; core: string } {
+	let start = 0;
+	let end = word.length;
+	while (start < end && URL_OPENERS.includes(word.charAt(start))) {
+		start++;
+	}
+	while (end > start && URL_CLOSERS.includes(word.charAt(end - 1))) {
+		const closer = word.charAt(end - 1);
+		if (closer === ')' || closer === ']') {
+			const opener = closer === ')' ? '(' : '[';
+			const core = word.slice(start, end - 1);
+			if (core.split(opener).length > core.split(closer).length) {
+				break;
+			}
+		}
+		end--;
+	}
+	return { prefix: word.slice(0, start), core: word.slice(start, end) };
+}
+
 /**
  * Split bullet text into plain-text and link segments. Words are joined
- * with single spaces (runs of whitespace collapse, as in job-file paragraphs);
- * a single space is kept between adjacent segments.
+ * with single spaces (runs of whitespace collapse, as in job-file paragraphs).
+ * Bare http(s) URLs become links; punctuation wrapping them (parentheses,
+ * quotes, trailing commas/periods, ...) stays plain text.
  */
 export function linkify(text: string): Segment[] {
+	const normalized = splitWords(text).join(' ');
 	const segments: Segment[] = [];
-	let plain = '';
-	const flushPlain = (trailingSpace: boolean) => {
-		if (plain !== '') {
-			const prefix = segments.length > 0 ? ' ' : '';
-			segments.push({ text: prefix + plain + (trailingSpace ? ' ' : '') });
-			plain = '';
-		} else if (trailingSpace && segments.length > 0) {
-			segments.push({ text: ' ' });
+	let plainStart = 0;
+	let pos = 0;
+	while (pos < normalized.length) {
+		const space = normalized.indexOf(' ', pos);
+		const wordEnd = space === -1 ? normalized.length : space;
+		const { prefix, core } = splitUrlWrapping(normalized.slice(pos, wordEnd));
+		if (isHttpUrl(core)) {
+			const urlStart = pos + prefix.length;
+			if (urlStart > plainStart) {
+				segments.push({ text: normalized.slice(plainStart, urlStart) });
+			}
+			segments.push({ url: core, label: core });
+			plainStart = urlStart + core.length;
 		}
-	};
-	for (const word of splitWords(text)) {
-		if (isHttpUrl(word)) {
-			flushPlain(true);
-			segments.push({ url: word, label: word });
-		} else {
-			plain = plain === '' ? word : `${plain} ${word}`;
-		}
+		pos = wordEnd + 1;
 	}
-	flushPlain(false);
+	if (plainStart < normalized.length) {
+		segments.push({ text: normalized.slice(plainStart) });
+	}
 	return segments;
 }
 
