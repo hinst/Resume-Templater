@@ -90,6 +90,12 @@ test('parseResumeYaml parses nested bullets and optional project', () => {
 	]);
 });
 
+test('parseResumeYaml accepts experience entries without a company', () => {
+	const data = parseResumeYaml(MINIMAL.replace('    company: Acme GmbH\n', ''));
+	assert.equal(data.experience[0]?.company, undefined);
+	assert.equal(data.experience[0]?.role, 'Developer');
+});
+
 test('parseResumeYaml rejects unknown keys with a key path', () => {
 	assert.throws(
 		() => parseResumeYaml(`${MINIMAL}\nfoo: bar\n`),

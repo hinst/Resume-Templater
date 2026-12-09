@@ -28,7 +28,7 @@ export interface Bullet {
 
 export interface ExperienceEntry {
 	period: string;
-	company: string;
+	company?: string;
 	role: string;
 	project?: string;
 	responsibilities: Bullet[];
@@ -241,7 +241,6 @@ export function parseResumeYaml(text: string): ResumeData {
 			checkKeys(entry, ['period', 'company', 'role', 'project', 'responsibilities'], path);
 			const result: ExperienceEntry = {
 				period: requireString(entry, 'period', path),
-				company: requireString(entry, 'company', path),
 				role: requireString(entry, 'role', path),
 				responsibilities: parseBulletList(
 					requireArray(entry, 'responsibilities', path),
@@ -249,6 +248,10 @@ export function parseResumeYaml(text: string): ResumeData {
 					1,
 				),
 			};
+			const company = optionalString(entry, 'company', path);
+			if (company !== undefined) {
+				result.company = company;
+			}
 			const project = optionalString(entry, 'project', path);
 			if (project !== undefined) {
 				result.project = project;

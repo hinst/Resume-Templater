@@ -51,7 +51,8 @@ Resumes take one file (`resume-templater resume <resume.yaml>`):
   and `skillSections` (headed bullet lists, nestable up to 3 levels). Both
   templates use bullet lists only (experience entries read
   `period ❖ company ❖ role` with grey `❖` delimiters and nested
-  responsibility bullets).
+  responsibility bullets; `company` is optional and the entry then reads
+  `period ❖ role`).
   `language: de|en` selects the template. An optional `photo` key
   points to a JPEG or PNG (path relative to the YAML file or absolute); it is
   embedded on page 1, scaled to fit a ~1.5in square at the right margin
