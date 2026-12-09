@@ -7,7 +7,14 @@
  * A required `language: de|en` header key selects the template.
  */
 
-import { isBlankLine, isDigit, normalizeNewlines, splitWords, stripQuotes } from './string.js';
+import {
+	isAsciiLetter,
+	isBlankLine,
+	isDigit,
+	normalizeNewlines,
+	splitWords,
+	stripQuotes,
+} from './string.js';
 
 const BODY_PARAGRAPH_PREFIX = 'bodyParagraph';
 
@@ -23,8 +30,7 @@ function isValidKey(key: string): boolean {
 		return false;
 	}
 	for (const char of key) {
-		const isLetter = (char >= 'A' && char <= 'Z') || (char >= 'a' && char <= 'z');
-		if (!isLetter && !isDigit(char) && char !== '_') {
+		if (!isAsciiLetter(char) && !isDigit(char) && char !== '_') {
 			return false;
 		}
 	}

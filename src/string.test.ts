@@ -1,11 +1,14 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import {
+	isAsciiLetter,
 	isBlankLine,
 	isDigit,
+	isHttpUrl,
 	isSpaceOrTab,
 	isWhitespace,
 	normalizeNewlines,
+	splitUrlWrapping,
 	splitWords,
 	stripQuotes,
 } from './string.js';
@@ -38,6 +41,15 @@ test('isDigit accepts only ASCII digits', () => {
 	}
 	for (const char of ['a', ' ', '_', '\u0661', '', '12']) {
 		assert.equal(isDigit(char), false);
+	}
+});
+
+test('isAsciiLetter accepts only ASCII letters', () => {
+	for (const char of 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ') {
+		assert.equal(isAsciiLetter(char), true);
+	}
+	for (const char of ['0', '_', '-', 'ä', 'É', '', 'ab']) {
+		assert.equal(isAsciiLetter(char), false);
 	}
 });
 
@@ -82,6 +94,35 @@ test('splitWords returns empty array for empty or whitespace-only input', () => 
 
 test('splitWords keeps punctuation attached to words', () => {
 	assert.deepEqual(splitWords('hello, world!'), ['hello,', 'world!']);
+});
+
+test('isHttpUrl accepts bare http(s) URLs only', () => {
+	assert.equal(isHttpUrl('https://x.dev'), true);
+	assert.equal(isHttpUrl('http://x.dev'), true);
+	assert.equal(isHttpUrl('(https://x.dev)'), false);
+	assert.equal(isHttpUrl('https:/x.dev'), false);
+	assert.equal(isHttpUrl('ftp://x.dev'), false);
+	assert.equal(isHttpUrl('mailto:x@y.dev'), false);
+	assert.equal(isHttpUrl(''), false);
+});
+
+test('splitUrlWrapping strips punctuation around a word', () => {
+	assert.deepEqual(splitUrlWrapping('(https://x.dev)'), { prefix: '(', core: 'https://x.dev' });
+	assert.deepEqual(splitUrlWrapping('https://x.dev.,;'), { prefix: '', core: 'https://x.dev' });
+	assert.deepEqual(splitUrlWrapping('<"https://x.dev">'), { prefix: '<"', core: 'https://x.dev' });
+	assert.deepEqual(splitUrlWrapping('plain'), { prefix: '', core: 'plain' });
+	assert.deepEqual(splitUrlWrapping(''), { prefix: '', core: '' });
+});
+
+test('splitUrlWrapping keeps closing parens that balance openers in the core', () => {
+	assert.deepEqual(splitUrlWrapping('https://en.wikipedia.org/wiki/Foo_(bar)'), {
+		prefix: '',
+		core: 'https://en.wikipedia.org/wiki/Foo_(bar)',
+	});
+	assert.deepEqual(splitUrlWrapping('(https://en.wikipedia.org/wiki/Foo_(bar))'), {
+		prefix: '(',
+		core: 'https://en.wikipedia.org/wiki/Foo_(bar)',
+	});
 });
 
 test('stripQuotes removes one pair of matching surrounding quotes', () => {

@@ -6,6 +6,7 @@
  */
 
 import { Eta } from 'eta';
+import { normalizeNewlines } from './string.js';
 
 /** Escape a value so it is safe in XML text nodes and attribute values. */
 export function escapeXml(value: string): string {
@@ -43,7 +44,7 @@ function toOdfText(value: unknown): string {
 	if (value === undefined || value === null) {
 		throw new Error('Cannot interpolate an undefined or null value');
 	}
-	const normalized = String(value).split('\r\n').join('\n').split('\r').join('\n');
+	const normalized = normalizeNewlines(String(value));
 	return escapeXml(normalized).split('\n').join('<text:line-break/>');
 }
 

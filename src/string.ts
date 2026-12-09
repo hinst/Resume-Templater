@@ -22,6 +22,11 @@ export function isDigit(char: string): boolean {
 	return char.length === 1 && char >= '0' && char <= '9';
 }
 
+/** True if the character is an ASCII letter. */
+export function isAsciiLetter(char: string): boolean {
+	return char.length === 1 && ((char >= 'A' && char <= 'Z') || (char >= 'a' && char <= 'z'));
+}
+
 /** True if the line contains only spaces and tabs (or is empty). */
 export function isBlankLine(line: string): boolean {
 	for (const char of line) {
@@ -50,6 +55,41 @@ export function splitWords(text: string): string[] {
 		words.push(word);
 	}
 	return words;
+}
+
+/** True if the word is a bare http(s) URL. */
+export function isHttpUrl(word: string): boolean {
+	return word.startsWith('https://') || word.startsWith('http://');
+}
+
+/** Punctuation that may precede a bare URL in prose, e.g. `(https://x.dev)`. */
+const URL_OPENERS = '([{<"\'';
+/** Punctuation that may follow a bare URL in prose, e.g. `https://x.dev.` */
+const URL_CLOSERS = ')]}>"\',.;:!?';
+
+/**
+ * Split a word into leading punctuation, core, and trailing punctuation.
+ * A trailing `)` or `]` stays in the core when it balances an opener inside
+ * the URL itself (e.g. `https://en.wikipedia.org/wiki/Foo_(bar)`).
+ */
+export function splitUrlWrapping(word: string): { prefix: string; core: string } {
+	let start = 0;
+	let end = word.length;
+	while (start < end && URL_OPENERS.includes(word.charAt(start))) {
+		start++;
+	}
+	while (end > start && URL_CLOSERS.includes(word.charAt(end - 1))) {
+		const closer = word.charAt(end - 1);
+		if (closer === ')' || closer === ']') {
+			const opener = closer === ')' ? '(' : '[';
+			const core = word.slice(start, end - 1);
+			if (core.split(opener).length > core.split(closer).length) {
+				break;
+			}
+		}
+		end--;
+	}
+	return { prefix: word.slice(0, start), core: word.slice(start, end) };
 }
 
 /** Strip one pair of matching surrounding quotes, if present. */
