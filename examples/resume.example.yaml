@@ -27,7 +27,7 @@ highlights:
 
 experience:
   - period: 2021.03 – present
-    company: Schaufenster GmbH
+    company: Schaufenster GmbH # optional
     role: Frontend Developer
     project: Online shop for a fashion retail chain # optional
     responsibilities:

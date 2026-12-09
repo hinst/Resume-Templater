@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { linkify, parseResumeYaml } from './resumeData.js';
 
-/** Minimal valid resume YAML (single-entry lists, no optional keys). */
+/** Minimal valid resume YAML (single-entry lists). */
 const MINIMAL = [
 	'language: en',
 	'firstName: Erika',
