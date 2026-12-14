@@ -57,7 +57,7 @@
         <% }) %>
       </text:list>
       <text:h text:style-name="SectionHeading" text:outline-level="2">Skills</text:h>
-      <% renderBullets(it.skillSections.flatMap(function (section) { return section.items; })) %>
+      <% renderBullets(it.skillSections.map(function (section) { return { segments: [{ text: section.heading }], items: section.items }; })) %>
       <text:h text:style-name="SectionHeading" text:outline-level="2">Professional Experience</text:h>
       <text:list text:style-name="BulletList">
         <% it.experience.forEach(function (job) { %>

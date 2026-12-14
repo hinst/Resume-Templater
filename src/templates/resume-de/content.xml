@@ -106,7 +106,7 @@
         <% }) %>
       </text:list>
       <text:h text:style-name="SectionHeading" text:outline-level="2">Kenntnisse</text:h>
-      <% renderBullets(it.skillSections.flatMap(function (section) { return section.items; })) %>
+      <% renderBullets(it.skillSections.map(function (section) { return { segments: [{ text: section.heading }], items: section.items }; })) %>
     </office:text>
   </office:body>
 </office:document-content>

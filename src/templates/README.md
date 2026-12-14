@@ -81,7 +81,7 @@ Driven by one YAML file, parsed and validated by `src/resumeData.ts`
 | `it.experience` (loop)                       | `period ❖ company ❖ role` bullet (grey `❖` via the `Delimiter` text style; optional `company` is skipped when absent) with nested `Projekt: …` / `Project: …` and responsibility bullets |
 | `it.education` (loop)                        | `period, institution` bullet with nested degree bullet                                                                                                                                   |
 | `it.languages` (loop)                        | `name: level` bullet                                                                                                                                                                     |
-| `it.skillSections` (loop)                    | All sections' items merged into one bullet list under a single fixed heading. **en:** `Skills`, placed before Professional Experience. **de:** `Kenntnisse`, appended after Sprachen |
+| `it.skillSections` (loop)                    | Each section's heading is downgraded to a top-level bullet, its items nested as sub-bullets, under a single fixed heading. **en:** `Skills`, placed before Professional Experience. **de:** `Kenntnisse`, appended after Sprachen |
 
 In experience and education the time range gets a lightgrey `#dddddd`
 background via the `Period` text style; one space of padding on each side
