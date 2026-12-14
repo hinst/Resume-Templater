@@ -105,10 +105,17 @@
         </text:list-item>
         <% }) %>
       </text:list>
-      <% it.skillSections.forEach(function (section) { %>
-      <text:h text:style-name="SectionHeading" text:outline-level="2"><%= section.heading %></text:h>
-      <% renderBullets(section.items) %>
-      <% }) %>
+      <text:h text:style-name="SectionHeading" text:outline-level="2">Kenntnisse</text:h>
+      <text:list text:style-name="BulletList">
+        <% it.skillSections.forEach(function (section) { %>
+        <% section.items.forEach(function (item) { %>
+        <text:list-item>
+          <text:p text:style-name="BulletItem"><% renderInline(item.segments) %></text:p>
+          <% if (item.items) { renderBullets(item.items) } %>
+        </text:list-item>
+        <% }) %>
+        <% }) %>
+      </text:list>
     </office:text>
   </office:body>
 </office:document-content>

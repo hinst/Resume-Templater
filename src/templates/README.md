@@ -81,7 +81,7 @@ Driven by one YAML file, parsed and validated by `src/resumeData.ts`
 | `it.experience` (loop)                       | `period ❖ company ❖ role` bullet (grey `❖` via the `Delimiter` text style; optional `company` is skipped when absent) with nested `Projekt: …` / `Project: …` and responsibility bullets |
 | `it.education` (loop)                        | `period, institution` bullet with nested degree bullet                                                                                                                                   |
 | `it.languages` (loop)                        | `name: level` bullet                                                                                                                                                                     |
-| `it.skillSections` (loop)                    | Section heading + bullet list per section                                                                                                                                                |
+| `it.skillSections` (loop)                    | All sections' items merged into one bullet list under a single fixed heading; the per-section `heading` values are not rendered. **en:** `Skills`, placed before Professional Experience. **de:** `Kenntnisse`, appended after Sprachen (experience stays above skills) |
 
 In experience and education the time range gets a lightgrey `#dddddd`
 background via the `Period` text style; one space of padding on each side
@@ -97,10 +97,11 @@ use `BulletList` everywhere; because experience responsibilities nest one
 level below the job bullet, `BulletList` defines 4 levels (• ◦ ▪ •).
 
 Fixed per-language text: section headings (Kurzprofil / Berufserfahrung /
-Studium / Sprachen vs. About / Professional Experience / Education /
-Languages), contact labels (Telefon / E-Mail / Wohnort / Aufenthaltstitel vs.
+Studium / Sprachen / Kenntnisse vs. About / Skills / Professional Experience /
+Education / Languages), contact labels (Telefon / E-Mail / Wohnort / Aufenthaltstitel vs.
 Phone / Email / Location / Work permit) and the `Projekt:` / `Project:`
-labels. Skill-section headings come from the data.
+labels. Skill-section headings from the data are not rendered in either
+resume; each uses a single fixed heading (`Skills` / `Kenntnisse`) instead.
 
 The optional `photo` YAML key (**German resumes only**) names a JPEG or PNG
 file (relative to the YAML file). The CLI (`src/index.ts`) reads it, detects
