@@ -48,7 +48,7 @@
         </text:list-item>
         <% } %>
       </text:list>
-      <text:h text:style-name="SectionHeading" text:outline-level="2">Highlights</text:h>
+      <text:h text:style-name="SectionHeading" text:outline-level="2">About</text:h>
       <text:list text:style-name="BulletList">
         <% it.highlights.forEach(function (highlight) { %>
         <text:list-item>

@@ -77,7 +77,7 @@ Driven by one YAML file, parsed and validated by `src/resumeData.ts`
 | `it.workPermit` `it.githubUrl`               | Optional contact bullets (skipped when absent)                                                                                                                                           |
 | `it.photo`                                   | Optional photo frame on page 1 (**de only**; skipped when absent; see below)                                                                                                             |
 | `it.linkedinUrl`                             | LinkedIn bullet (hyperlink + label)                                                                                                                                                      |
-| `it.highlights` (loop)                       | Highlights bullet list                                                                                                                                                                   |
+| `it.highlights` (loop)                       | About bullet list                                                                                                                                                                   |
 | `it.experience` (loop)                       | `period ❖ company ❖ role` bullet (grey `❖` via the `Delimiter` text style; optional `company` is skipped when absent) with nested `Projekt: …` / `Project: …` and responsibility bullets |
 | `it.education` (loop)                        | `period, institution` bullet with nested degree bullet                                                                                                                                   |
 | `it.languages` (loop)                        | `name: level` bullet                                                                                                                                                                     |
@@ -97,7 +97,7 @@ use `BulletList` everywhere; because experience responsibilities nest one
 level below the job bullet, `BulletList` defines 4 levels (• ◦ ▪ •).
 
 Fixed per-language text: section headings (Kurzprofil / Berufserfahrung /
-Studium / Sprachen vs. Highlights / Professional Experience / Education /
+Studium / Sprachen vs. About / Professional Experience / Education /
 Languages), contact labels (Telefon / E-Mail / Wohnort / Aufenthaltstitel vs.
 Phone / Email / Location / Work permit) and the `Projekt:` / `Project:`
 labels. Skill-section headings come from the data.
