@@ -301,10 +301,7 @@ export function parseResumeYaml(text: string): ResumeData {
 	const photo = optionalString(obj, 'photo', '');
 	if (photo !== undefined) {
 		if (language === 'en') {
-			fail(
-				'photo',
-				'not supported for English resumes (language "en"); only German resumes include a photo',
-			);
+			fail('photo', 'not supported for English resumes');
 		}
 		data.photo = photo;
 	}

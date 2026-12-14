@@ -102,15 +102,13 @@ Languages), contact labels (Telefon / E-Mail / Wohnort / Aufenthaltstitel vs.
 Phone / Email / Location / Work permit) and the `Projekt:` / `Project:`
 labels. Skill-section headings come from the data.
 
-The optional `photo` YAML key (**German resumes only** — `parseResumeYaml`
-rejects it for `language: en`) names a
-JPEG or PNG file (relative to the YAML
-file). The CLI (`src/index.ts`) reads it, detects format and pixel dimensions
-(`src/image.ts`, no dependencies), scales it to fit the 1.5146in square at
-the right page margin (aspect ratio preserved, right-aligned, top at
-1.6075in — same placement as the source document) and passes
-`it.photo = { href, mimeType, x, y, width, height }` to the template. The
-binary is added to the package as `Pictures/photo.<ext>` via `packOdt`'s
+The optional `photo` YAML key (**German resumes only**) names a JPEG or PNG
+file (relative to the YAML file). The CLI (`src/index.ts`) reads it, detects
+format and pixel dimensions (`src/image.ts`, no dependencies), scales it to
+fit the 1.5146in square at the right page margin (aspect ratio preserved,
+right-aligned, top at 1.6075in — same placement as the source document) and
+passes `it.photo = { href, mimeType, x, y, width, height }` to the template.
+The binary is added to the package as `Pictures/photo.<ext>` via `packOdt`'s
 `extraFiles` parameter, and `META-INF/manifest.xml` gets a matching
 `<manifest:file-entry>` (both guarded by `Object.hasOwn(it, 'photo')`).
 The frame uses the `Photo` graphic style (page-anchored, run-through wrap,

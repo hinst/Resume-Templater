@@ -14,7 +14,6 @@ email: erika@example.com
 city: Berlin
 country: Germany
 workPermit: EU citizen # optional
-# Photo support is German-only (`language: de`); see resume.example.de.yaml.
 linkedinUrl: https://www.linkedin.com/in/erika-mustermann
 githubUrl: https://github.com/erika-mustermann # optional
 
