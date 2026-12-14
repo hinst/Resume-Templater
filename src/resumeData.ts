@@ -60,7 +60,10 @@ export interface ResumeData {
 	city: string;
 	country: string;
 	workPermit?: string;
-	/** Photo file path (JPEG or PNG), relative to the YAML file or absolute. */
+	/**
+	 * Photo file path (JPEG or PNG), relative to the YAML file or absolute.
+	 * German resumes only (`language: de`).
+	 */
 	photo?: string;
 	linkedinUrl: string;
 	githubUrl?: string;
@@ -297,6 +300,12 @@ export function parseResumeYaml(text: string): ResumeData {
 	}
 	const photo = optionalString(obj, 'photo', '');
 	if (photo !== undefined) {
+		if (language === 'en') {
+			fail(
+				'photo',
+				'not supported for English resumes (language "en"); only German resumes include a photo',
+			);
+		}
 		data.photo = photo;
 	}
 	return data;

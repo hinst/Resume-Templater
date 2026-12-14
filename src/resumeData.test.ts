@@ -65,11 +65,24 @@ test('parseResumeYaml parses a minimal resume', () => {
 
 test('parseResumeYaml keeps optional keys when present', () => {
 	const data = parseResumeYaml(
-		`${MINIMAL}\nworkPermit: Permanent residence\ngithubUrl: https://github.com/erika\nphoto: photo.jpg\n`,
+		`${MINIMAL}\nworkPermit: Permanent residence\ngithubUrl: https://github.com/erika\n`,
 	);
 	assert.equal(data.workPermit, 'Permanent residence');
 	assert.equal(data.githubUrl, 'https://github.com/erika');
+});
+
+test('parseResumeYaml keeps the photo for German resumes', () => {
+	const data = parseResumeYaml(
+		`${MINIMAL.replace('language: en', 'language: de')}\nphoto: photo.jpg\n`,
+	);
 	assert.equal(data.photo, 'photo.jpg');
+});
+
+test('parseResumeYaml rejects the photo for English resumes', () => {
+	assert.throws(
+		() => parseResumeYaml(`${MINIMAL}\nphoto: photo.jpg\n`),
+		messageContains('photo: not supported for English resumes'),
+	);
 });
 
 test('parseResumeYaml parses nested bullets and optional project', () => {

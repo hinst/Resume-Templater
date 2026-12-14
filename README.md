@@ -54,7 +54,8 @@ Resumes take one file (`resume-templater resume <resume.yaml>`):
   responsibility bullets; `company` is optional and the entry then reads
   `period ❖ role`).
   `language: de|en` selects the template. An optional `photo` key
-  points to a JPEG or PNG (path relative to the YAML file or absolute); it is
+  (German resumes only; rejected for `language: en`) points to a JPEG or PNG
+  (path relative to the YAML file or absolute); it is
   embedded on page 1, scaled to fit a ~1.5in square at the right margin
   (aspect ratio preserved, right-aligned). Runs of whitespace in
   bullet text collapse to single spaces; bare `http(s)://` URLs become

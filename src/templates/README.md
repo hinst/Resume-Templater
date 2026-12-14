@@ -8,7 +8,7 @@ To produce a valid `.odt`, zip the folder contents with `mimetype` as the
 
 - `cover-letter-de/` — German cover letter (DIN-5008-style layout, de-DE language)
 - `cover-letter-en/` — English cover letter
-- `resume-de/` — German resume (de-DE language, bullet lists only)
+- `resume-de/` — German resume (de-DE language, bullet lists only, optional photo)
 - `resume-en/` — English resume (bullet lists only)
 
 Resumes must fit on 2 pages (checked by the CLI after PDF export); content
@@ -75,7 +75,7 @@ Driven by one YAML file, parsed and validated by `src/resumeData.ts`
 | `it.headline`                                | Professional title under the name                                                                                                                                                        |
 | `it.phone` `it.email` `it.city` `it.country` | Contact bullet list (email is a `mailto:` link)                                                                                                                                          |
 | `it.workPermit` `it.githubUrl`               | Optional contact bullets (skipped when absent)                                                                                                                                           |
-| `it.photo`                                   | Optional photo frame on page 1 (skipped when absent; see below)                                                                                                                          |
+| `it.photo`                                   | Optional photo frame on page 1 (**de only**; skipped when absent; see below)                                                                                                             |
 | `it.linkedinUrl`                             | LinkedIn bullet (hyperlink + label)                                                                                                                                                      |
 | `it.highlights` (loop)                       | Highlights bullet list                                                                                                                                                                   |
 | `it.experience` (loop)                       | `period ❖ company ❖ role` bullet (grey `❖` via the `Delimiter` text style; optional `company` is skipped when absent) with nested `Projekt: …` / `Project: …` and responsibility bullets |
@@ -102,7 +102,9 @@ Languages), contact labels (Telefon / E-Mail / Wohnort / Aufenthaltstitel vs.
 Phone / Email / Location / Work permit) and the `Projekt:` / `Project:`
 labels. Skill-section headings come from the data.
 
-The optional `photo` YAML key names a JPEG or PNG file (relative to the YAML
+The optional `photo` YAML key (**German resumes only** — `parseResumeYaml`
+rejects it for `language: en`) names a
+JPEG or PNG file (relative to the YAML
 file). The CLI (`src/index.ts`) reads it, detects format and pixel dimensions
 (`src/image.ts`, no dependencies), scales it to fit the 1.5146in square at
 the right page margin (aspect ratio preserved, right-aligned, top at
