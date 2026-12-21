@@ -30,7 +30,7 @@
       <% } %>
       <text:h text:style-name="Name" text:outline-level="1"><%= it.firstName.toUpperCase() %> <%= it.lastName.toUpperCase() %></text:h>
       <text:p text:style-name="Separator"/>
-      <text:p text:style-name="Headline"><%= it.headline %></text:p>
+      <text:h text:style-name="Headline" text:outline-level="2"><%= it.headline %></text:h>
       <text:list text:style-name="BulletList">
         <text:list-item>
           <text:p text:style-name="BulletItem">Telefon: <%= it.phone %></text:p>

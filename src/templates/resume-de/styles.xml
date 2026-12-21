@@ -43,10 +43,7 @@
     </style:style>
     <style:style style:name="Name" style:family="paragraph" style:parent-style-name="Heading_20_1" style:class="chapter"/>
     <style:style style:name="Separator" style:family="paragraph" style:parent-style-name="Horizontal_20_Line"/>
-    <style:style style:name="Headline" style:family="paragraph" style:parent-style-name="Text_20_body">
-      <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0in" style:contextual-spacing="false"/>
-      <style:text-properties fo:font-size="12pt" style:font-size-asian="12pt" style:font-size-complex="12pt"/>
-    </style:style>
+    <style:style style:name="Headline" style:family="paragraph" style:parent-style-name="Heading_20_2" style:class="chapter"/>
     <style:style style:name="SectionHeading" style:family="paragraph" style:parent-style-name="Heading_20_2" style:class="chapter"/>
     <style:style style:name="BulletItem" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="BulletList" style:class="list">
       <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0in" style:contextual-spacing="false"/>
