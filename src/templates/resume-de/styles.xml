@@ -48,6 +48,7 @@
     <style:style style:name="BulletItem" style:family="paragraph" style:parent-style-name="Text_20_body" style:list-style-name="BulletList" style:class="list">
       <style:paragraph-properties fo:margin-top="0in" fo:margin-bottom="0in" style:contextual-spacing="false"/>
     </style:style>
+    <style:style style:name="ProjectItem" style:family="paragraph" style:parent-style-name="BulletItem" style:list-style-name="ProjectList" style:class="list"/>
     <style:style style:name="Delimiter" style:family="text">
       <style:text-properties fo:color="#AAAAAA" fo:font-weight="bold" style:font-weight-asian="bold" style:font-weight-complex="bold"/>
     </style:style>
@@ -63,6 +64,14 @@
     <style:style style:name="Bullet_20_Symbols" style:display-name="Bullet Symbols" style:family="text">
       <style:text-properties style:font-name="OpenSymbol" fo:font-family="OpenSymbol" style:font-charset="x-symbol" style:font-name-asian="OpenSymbol" style:font-family-asian="OpenSymbol" style:font-charset-asian="x-symbol" style:font-name-complex="OpenSymbol" style:font-family-complex="OpenSymbol" style:font-charset-complex="x-symbol"/>
     </style:style>
+    <text:list-style style:name="ProjectList">
+      <text:list-level-style-bullet text:level="2" text:style-name="Bullet_20_Symbols" text:bullet-char="►">
+        <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">
+          <style:list-level-label-alignment text:label-followed-by="listtab" text:list-tab-stop-position="0.75in" fo:text-indent="-0.25in" fo:margin-left="0.75in"/>
+        </style:list-level-properties>
+        <style:text-properties style:font-name="OpenSymbol"/>
+      </text:list-level-style-bullet>
+    </text:list-style>
     <text:list-style style:name="BulletList">
       <text:list-level-style-bullet text:level="1" text:style-name="Bullet_20_Symbols" loext:num-list-format="%1%" text:bullet-char="•">
         <style:list-level-properties text:list-level-position-and-space-mode="label-alignment">

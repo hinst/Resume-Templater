@@ -68,12 +68,14 @@
         <% it.experience.forEach(function (job) { %>
         <text:list-item>
           <text:p text:style-name="BulletItem"><text:span text:style-name="Period"><text:s/><%= job.period %><text:s/></text:span><text:span text:style-name="Delimiter"><text:s text:c="2"/>❖<text:s text:c="2"/></text:span><% if (job.company) { %><%= job.company %><text:span text:style-name="Delimiter"><text:s text:c="2"/>❖<text:s text:c="2"/></text:span><% } %><%= job.role %></text:p>
-          <text:list text:style-name="BulletList">
-            <% if (job.project) { %>
+          <% if (job.project) { %>
+          <text:list text:style-name="ProjectList">
             <text:list-item>
-              <text:p text:style-name="BulletItem">Projekt: <%= job.project %></text:p>
+              <text:p text:style-name="ProjectItem">Projekt: <%= job.project %></text:p>
             </text:list-item>
-            <% } %>
+          </text:list>
+          <% } %>
+          <text:list text:style-name="BulletList">
             <% job.responsibilities.forEach(function (responsibility) { %>
             <text:list-item>
               <text:p text:style-name="BulletItem"><% renderInline(responsibility.segments) %></text:p>
