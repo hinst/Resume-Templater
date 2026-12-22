@@ -2,5 +2,6 @@
 <office:document-meta xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" office:version="1.4">
   <office:meta>
     <dc:title>Resume - <%= it.firstName %> <%= it.lastName %></dc:title>
+    <% if (it.subjectXml) { %><dc:subject><%~ it.subjectXml %></dc:subject><% } %>
   </office:meta>
 </office:document-meta>

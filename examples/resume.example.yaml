@@ -5,6 +5,7 @@
 # Quote any string containing ": " (YAML would read it as a mapping).
 
 language: en
+# pdfMetadataFile: metadata.txt
 
 firstName: Erika
 lastName: Mustermann

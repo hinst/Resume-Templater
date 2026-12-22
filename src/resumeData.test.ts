@@ -39,6 +39,20 @@ function messageContains(text: string) {
 	return (err: unknown) => (err as Error).message.includes(text);
 }
 
+test('parseResumeYaml accepts a metadata path in both languages and rejects invalid paths', () => {
+	for (const language of ['en', 'de']) {
+		const yaml = MINIMAL.replace('language: en', `language: ${language}`);
+		const data = parseResumeYaml(`${yaml}\npdfMetadataFile: my notes.txt`);
+		assert.equal(data.pdfMetadataFile, 'my notes.txt');
+	}
+	for (const value of ['42', '"  "']) {
+		assert.throws(
+			() => parseResumeYaml(`${MINIMAL}\npdfMetadataFile: ${value}`),
+			messageContains('pdfMetadataFile'),
+		);
+	}
+});
+
 test('parseResumeYaml parses a minimal resume', () => {
 	const data = parseResumeYaml(MINIMAL);
 	assert.equal(data.language, 'en');

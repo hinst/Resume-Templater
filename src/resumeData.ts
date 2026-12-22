@@ -65,6 +65,8 @@ export interface ResumeData {
 	 * German resumes only (`language: de`).
 	 */
 	photo?: string;
+	/** UTF-8 text file for the PDF Subject, relative to the YAML file or absolute. */
+	pdfMetadataFile?: string;
 	linkedinUrl: string;
 	githubUrl?: string;
 	highlights: Bullet[];
@@ -196,6 +198,7 @@ const TOP_KEYS = [
 	'country',
 	'workPermit',
 	'photo',
+	'pdfMetadataFile',
 	'linkedinUrl',
 	'githubUrl',
 	'highlights',
@@ -297,6 +300,10 @@ export function parseResumeYaml(text: string): ResumeData {
 	const githubUrl = optionalString(obj, 'githubUrl', '');
 	if (githubUrl !== undefined) {
 		data.githubUrl = githubUrl;
+	}
+	const pdfMetadataFile = optionalString(obj, 'pdfMetadataFile', '');
+	if (pdfMetadataFile !== undefined) {
+		data.pdfMetadataFile = pdfMetadataFile;
 	}
 	const photo = optionalString(obj, 'photo', '');
 	if (photo !== undefined) {

@@ -10,7 +10,12 @@ import { type JobData, parseJobText } from './jobData.js';
 import { convertOdtToPdf, countPdfPages, findLibreOffice } from './libreoffice.js';
 import { packOdt, type XmlTransform } from './odt.js';
 import { parseResumeYaml } from './resumeData.js';
-import { type LocalizedString, renderTemplate, type TemplateData } from './xmlTemplate.js';
+import {
+	escapeXml,
+	type LocalizedString,
+	renderTemplate,
+	type TemplateData,
+} from './xmlTemplate.js';
 
 type PersonalData = Record<string, string | LocalizedString>;
 
@@ -60,6 +65,22 @@ function loadPhoto(
 		},
 		extraFiles: { [href]: bytes },
 	};
+}
+
+function loadSubject(resumeFile: string, path: string): string {
+	const file = resolve(dirname(resumeFile), path);
+	try {
+		const text = new TextDecoder('utf-8', { fatal: true }).decode(readFileSync(file));
+		for (const ch of text) {
+			if ((ch < ' ' && !'\t\r\n'.includes(ch)) || ch === '\ufffe' || ch === '\uffff') {
+				throw new Error('Text contains a character invalid in XML');
+			}
+		}
+		// Metadata needs literal newlines, unlike the page template's <text:line-break/>.
+		return escapeXml(text);
+	} catch (err) {
+		throw new Error(`${resumeFile}: pdfMetadataFile (${file}): ${(err as Error).message}`);
+	}
 }
 
 /** Load and validate a personal-data JSON file. */
@@ -142,18 +163,24 @@ function main(): void {
 		documentKind = 'Resume';
 		// `language` selects the template; `photo` is a file path, replaced by
 		// frame geometry + package href for the template.
-		const { language: _language, photo: photoPath, ...rest } = resume;
+		const { language: _language, photo: photoPath, pdfMetadataFile, ...rest } = resume;
 		const data: TemplateData = { ...rest };
+		const subjectXml =
+			pdfMetadataFile === undefined ? '' : loadSubject(resumeFile, pdfMetadataFile);
 		if (photoPath !== undefined) {
 			const loaded = loadPhoto(resumeFile, photoPath);
 			data.photo = loaded.photo;
 			extraFiles = loaded.extraFiles;
 		}
 		// The photo also needs a file-entry in the package manifest.
-		transform = (fileName, xml) =>
-			fileName === 'content.xml' || fileName === 'meta.xml' || fileName === 'META-INF/manifest.xml'
+		transform = (fileName, xml) => {
+			if (fileName === 'meta.xml') {
+				return renderTemplate(xml, { ...data, subjectXml });
+			}
+			return fileName === 'content.xml' || fileName === 'META-INF/manifest.xml'
 				? renderTemplate(xml, data)
 				: xml;
+		};
 		console.log(`Substituting placeholders from ${resumeFile}`);
 	} else {
 		const personalFile = firstArg;

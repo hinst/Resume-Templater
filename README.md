@@ -63,6 +63,20 @@ Resumes take one file (`resume-templater resume <resume.yaml>`):
   `": "`. Real data goes in `data/` (git-ignored); only `*.example.*` files
   belong in git.
 
+### Optional resume metadata
+
+Add a top-level field to an English or German resume YAML file:
+
+```yaml
+pdfMetadataFile: metadata.txt
+```
+
+The path can be absolute or relative to the YAML file. The CLI reads the
+UTF-8 text into the Subject property of the ODT and exported PDF. The text
+doesn't appear on the pages. Anyone with the document can inspect its
+properties, so only include information you intend to share. AI tools that
+extract only page text will miss this field.
+
 ## Scripts
 
 | Command         | Purpose                       |

@@ -2,6 +2,7 @@
 # Format notes: see resume.example.yaml.
 
 language: de
+# pdfMetadataFile: metadata.txt
 
 firstName: Erika
 lastName: Mustermann
